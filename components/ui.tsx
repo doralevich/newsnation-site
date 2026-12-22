@@ -32,8 +32,8 @@ export function CategoryLabel({ slug, link = true }: { slug: string; link?: bool
 
 export function SectionHeading({ title, href, linkLabel }: { title: string; href?: string; linkLabel?: string }) {
   return (
-    <div className="mb-6 flex items-baseline justify-between gap-4 border-t-2 border-ink pt-4">
-      <h2 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">{title}</h2>
+    <div className="mb-8 flex items-baseline justify-between gap-4 border-t-4 border-ink pt-3">
+      <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">{title}</h2>
       {href && linkLabel ? (
         <Link href={href} className="label text-primary hover:underline">
           {linkLabel}
@@ -45,11 +45,11 @@ export function SectionHeading({ title, href, linkLabel }: { title: string; href
 
 export function PageHeader({ eyebrow, title, intro }: { eyebrow?: React.ReactNode; title: string; intro?: string }) {
   return (
-    <header className="border-b border-line bg-paper-alt">
-      <Container className="py-10 sm:py-14">
-        {eyebrow ? <div className="mb-3">{eyebrow}</div> : null}
-        <h1 className="max-w-3xl font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl">{title}</h1>
-        {intro ? <p className="mt-4 max-w-2xl text-muted">{intro}</p> : null}
+    <header className="border-b border-line">
+      <Container className="py-10 sm:py-16">
+        {eyebrow ? <div className="mb-4">{eyebrow}</div> : null}
+        <h1 className="max-w-4xl font-display text-5xl font-bold leading-[0.98] tracking-tight sm:text-7xl">{title}</h1>
+        {intro ? <p className="mt-5 max-w-2xl text-xl text-muted">{intro}</p> : null}
       </Container>
     </header>
   );

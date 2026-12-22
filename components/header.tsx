@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { site } from "@/config/site";
-import { SponsorStrip } from "./sponsor";
 import { ThemeToggle } from "./theme-toggle";
 import { Container } from "./ui";
 
@@ -21,7 +20,6 @@ export function Header() {
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-card focus:bg-paper focus:px-4 focus:py-2">
         Skip to content
       </a>
-      <SponsorStrip />
       <header className="border-b border-line bg-paper">
         <Container className="flex items-center justify-between gap-2 py-3">
           <Logo />

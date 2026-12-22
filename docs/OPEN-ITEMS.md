@@ -36,6 +36,7 @@ Before phase 1 can finish:
 
 Before the phase 2 look is final:
 
+- [ ] An image source for story photographs (David wants real pictures)
 - [ ] Approve or rewrite the two sponsor ad texts in `config/site.ts`
 - [ ] A contact email address for the site (the contact page points to the publisher's website for now)
 

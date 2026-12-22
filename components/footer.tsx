@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { site, sponsorHref } from "@/config/site";
+import { site } from "@/config/site";
 import { Logo } from "./header";
+import { SponsorStrip } from "./sponsor";
 import { Container } from "./ui";
 
 function Column({ title, links }: { title: string; links: { href: string; label: string }[] }) {
@@ -48,17 +49,11 @@ export function Footer() {
         <Container className="space-y-3 py-8 text-sm text-muted">
           <p data-testid="ownership">{site.statements.ownership}</p>
           <p data-testid="independence">{site.statements.independence}</p>
+          <SponsorStrip />
           <p>
-            Sponsors:{" "}
-            {site.sponsors.map((sponsor, index) => (
-              <span key={sponsor.id}>
-                {index > 0 ? ", " : null}
-                <a href={sponsorHref(sponsor.url, "footer")} rel="sponsored noopener" target="_blank" className="underline underline-offset-2 hover:text-primary">
-                  {sponsor.name}
-                </a>
-              </span>
-            ))}
-            . Sponsors never get favorable coverage. <Link href="/sponsors" className="underline underline-offset-2 hover:text-primary">How sponsorship works</Link>.
+            <Link href="/sponsors" className="underline underline-offset-2 hover:text-primary">
+              How sponsorship works
+            </Link>
           </p>
         </Container>
       </div>

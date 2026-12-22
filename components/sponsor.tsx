@@ -1,6 +1,5 @@
 import { site, sponsorHref, type Placement, type Sponsor } from "@/config/site";
 import { hash } from "@/lib/cover";
-import { Container } from "./ui";
 
 const REL = "sponsored noopener";
 
@@ -11,22 +10,21 @@ export function pickSponsor(seed: string): Sponsor {
   return sponsor;
 }
 
-// The thin strip above the header.
+// The sponsor line in the footer, on every page.
 export function SponsorStrip() {
   return (
-    <div className="border-b border-line bg-paper-alt" data-testid="sponsor-strip">
-      <Container className="label flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 py-2 text-center text-muted">
-        <span>Sponsored by</span>
-        {site.sponsors.map((sponsor, index) => (
-          <span key={sponsor.id} className="inline-flex items-center gap-2">
-            {index > 0 ? <span>and</span> : null}
-            <a href={sponsorHref(sponsor.url, "header")} rel={REL} target="_blank" className="font-medium text-ink underline-offset-2 hover:underline">
-              {sponsor.name}
-            </a>
-          </span>
-        ))}
-      </Container>
-    </div>
+    <p data-testid="sponsor-strip">
+      Sponsored by{" "}
+      {site.sponsors.map((sponsor, index) => (
+        <span key={sponsor.id}>
+          {index > 0 ? " and " : null}
+          <a href={sponsorHref(sponsor.url, "footer")} rel={REL} target="_blank" className="font-medium text-ink underline underline-offset-2 hover:text-primary">
+            {sponsor.name}
+          </a>
+        </span>
+      ))}
+      . Sponsors never get favorable coverage.
+    </p>
   );
 }
 

@@ -62,3 +62,11 @@
   from the story slug, and one pictogram per category. The lead story sets its
   headline over the art. Card bodies stay neutral, so color still does not fill a
   whole card.
+- 2026-12-22: David rejected code-drawn cover art twice. All cover art is removed
+  from pages. The design is type-led: large serif headlines (Newsreader, in place
+  of the brief's Bricolage Grotesque), rules and a tight grid. Real photographs are
+  to be added once David approves an image source.
+- 2026-12-22: At David's request the sponsor line moved from above the header to
+  the footer, and the ownership statement was shortened. It still states the
+  common ownership on every page. The brief's footer wording and its "sponsor
+  strip first" order are superseded by this.

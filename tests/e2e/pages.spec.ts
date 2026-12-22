@@ -61,7 +61,6 @@ test.describe("with JavaScript turned off", () => {
     await expect(page.getByTestId("stamp")).toContainText(site.statements.aiDisclosure);
     await expect(page.getByTestId("stamp")).toContainText("Published");
     await expect(page.getByTestId("sample-note")).toBeVisible();
-    await expect(page.getByTestId("cover")).toBeVisible();
     await expect(page.getByTestId("sponsor-card")).toContainText("Advertisement");
   });
 

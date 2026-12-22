@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Cover } from "@/components/cover";
 import { pickSponsor, SponsorCard } from "@/components/sponsor";
 import { StoryGrid } from "@/components/story-card";
 import { Corrections, Prose, SourcesBox, Stamp } from "@/components/story-parts";
@@ -60,19 +59,19 @@ export default async function StoryPage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(storyJsonLd(story)).replace(/</g, "\\u003c") }} />
       <Container className="max-w-3xl space-y-8 py-10">
         {story.isSample ? <SampleNote>This story is made up for design work. The companies, numbers and sources in it are not real.</SampleNote> : null}
-        <header className="space-y-5">
+        <header className="space-y-6 border-t-4 border-ink pt-5">
           <CategoryLabel slug={story.category} />
-          <h1 className="font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl">{story.headline}</h1>
-          <Cover seed={story.slug} category={story.category} />
-          <Stamp story={story} />
+          <h1 className="font-display text-5xl font-bold leading-[0.98] tracking-tight sm:text-6xl">{story.headline}</h1>
+          <p className="text-2xl leading-snug text-muted" aria-labelledby="short-version">
+            <span id="short-version" className="sr-only">
+              The short version
+            </span>
+            {story.shortVersion}
+          </p>
+          <div className="border-y border-line py-3">
+            <Stamp story={story} />
+          </div>
         </header>
-
-        <section aria-labelledby="short-version" className="border-l-4 border-primary pl-5">
-          <h2 id="short-version" className="label mb-1 font-medium uppercase text-muted">
-            The short version
-          </h2>
-          <p className="text-xl font-medium leading-snug">{story.shortVersion}</p>
-        </section>
 
         <section aria-labelledby="what-changed">
           <h2 id="what-changed" className="mb-3 font-display text-2xl font-bold tracking-tight">

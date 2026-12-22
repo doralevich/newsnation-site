@@ -31,7 +31,7 @@ export const site = {
   },
   statements: {
     ownership:
-      "NewsNation.ai is published by Designs By Dave O. Apollo Claw and Designs By Dave O share an owner.",
+      "Published by Designs By Dave O, which shares an owner with our sponsor Apollo Claw.",
     independence:
       "NewsNation.ai is an independent publication. It is not affiliated with, endorsed by, or connected to NewsNation, Nexstar Media Group, Inc., or any television or cable news network.",
     aiDisclosure: "Written with AI from the sources listed below.",

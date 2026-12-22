@@ -4,7 +4,7 @@ import { SponsorCard, SponsorStrip } from "@/components/sponsor";
 import { site, sponsorHref, storyCategories } from "@/config/site";
 import { sampleStories } from "@/lib/content/samples";
 import { contrast } from "@/lib/contrast";
-import { COVER, estimateWidth, layoutHeadline, patternShapes } from "@/lib/cover";
+import { COVER, estimateWidth, layoutHeadline } from "@/lib/cover";
 
 describe("color contrast", () => {
   const light = site.colors;
@@ -38,7 +38,7 @@ describe("color contrast", () => {
   });
 });
 
-describe("generated covers", () => {
+describe("social card headlines", () => {
   const box = COVER.width - COVER.padding * 2;
   const headlines = [
     ...sampleStories.map((s) => s.headline),
@@ -55,10 +55,6 @@ describe("generated covers", () => {
     expect(layout.lines.length).toBeLessThanOrEqual(4);
     for (const line of layout.lines) expect(estimateWidth(line, layout.fontSize)).toBeLessThanOrEqual(box);
     expect(layout.lines.length * layout.lineHeight).toBeLessThanOrEqual(COVER.height - COVER.padding * 2 - 60);
-  });
-  it("draws the same pattern for the same story every time", () => {
-    expect(patternShapes("a-story", 1200, 400)).toEqual(patternShapes("a-story", 1200, 400));
-    expect(patternShapes("a-story", 1200, 400).length).toBeGreaterThan(0);
   });
 });
 
@@ -80,7 +76,7 @@ describe("sponsor markup", () => {
     expect(links.length).toBe(site.sponsors.length);
     for (const link of links) {
       expect(link).toContain('rel="sponsored noopener"');
-      expect(link).toContain("utm_campaign=header");
+      expect(link).toContain("utm_campaign=footer");
     }
   });
   it("keeps existing query strings when adding tags", () => {
