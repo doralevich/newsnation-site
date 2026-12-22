@@ -52,12 +52,8 @@ nav a:hover{color:var(--accent)}
 .item p{font-size:15px;color:var(--mute);margin-top:6px}
 .thumb{display:block;aspect-ratio:3/2;margin-bottom:12px}
 
-.bleed{position:relative;display:flex;align-items:flex-end;min-height:clamp(460px,48vw,700px);color:#fff;background:#000}
-.bleed img{position:absolute;inset:0;object-position:40% 30%}
-.bleed::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.92),rgba(0,0,0,.35) 55%,rgba(0,0,0,0) 80%)}
-.bleed .wrap{position:relative;z-index:1;width:100%;padding-bottom:48px;padding-top:200px}
-.bleed h2{font-size:clamp(28px,4vw,54px);font-weight:800;max-width:24ch}
-.bleed .kicker{color:#fff;border-left:4px solid var(--accent);padding-left:10px}
+.strip{border-top:3px solid var(--ink);border-bottom:1px solid var(--rule);padding:44px 0}
+.strip h2{font-size:clamp(24px,3vw,40px);font-weight:800;max-width:30ch}
 
 .section{display:grid;grid-template-columns:220px minmax(0,1fr);gap:32px;padding-top:56px;padding-bottom:56px;border-bottom:1px solid var(--rule);scroll-margin-top:8px}
 .section>h2{font-size:24px;font-weight:800;border-top:4px solid var(--accent);padding-top:12px;align-self:start}
@@ -71,15 +67,19 @@ nav a:hover{color:var(--accent)}
 .feature h2{font-size:clamp(28px,3.6vw,48px);font-weight:800}
 .feature p{color:var(--mute);font-size:19px;margin-top:14px}
 
-.sponsors{border-bottom:0}
-.ads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-.ad{border:1px solid var(--ink);padding:28px;display:flex;flex-direction:column;align-items:flex-start}
-.ad-label{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);border:1px solid var(--rule);padding:3px 8px;margin-bottom:18px}
-.ad .ad-name{margin-top:0;font:800 15px 'Jost',system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
-.ad h3{font-size:clamp(24px,2.4vw,32px);font-weight:800}
-.ad p{color:var(--mute);margin-top:10px}
-.ad .btn{margin-top:22px}
-.ad-note{grid-column:2;color:var(--mute);font-size:13px}
+.ad{margin-top:24px;scroll-margin-top:16px}
+.ad a{position:relative;display:flex;align-items:flex-end;aspect-ratio:4/5;color:#fff;background:#000;overflow:hidden}
+.ad img{position:absolute;inset:0;transition:transform .2s}
+.ad a:hover img{transform:scale(1.03)}
+@media (prefers-reduced-motion:reduce){.ad img{transition:none}.ad a:hover img{transform:none}}
+.ad a::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.95),rgba(0,0,0,.78) 55%,rgba(0,0,0,.45))}
+.ad-label{position:absolute;top:12px;left:12px;z-index:1;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;background:rgba(0,0,0,.7);padding:4px 8px}
+.ad-body{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:20px}
+.ad-name{font:800 12px 'Jost',system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;border-left:4px solid var(--accent);padding-left:8px}
+.ad strong{font:800 24px/1.1 'Jost',system-ui,sans-serif;letter-spacing:-.022em}
+.ad-text{font-size:14px;color:#e3e4e7}
+.ad-cta{margin-top:6px;font-weight:600;font-size:14px;background:var(--accent);padding:10px 14px;border-radius:2px}
+.ad a:hover .ad-cta{background:#fff;color:var(--ink)}
 
 .signup{background:var(--ink);color:#fff;text-align:center;padding:80px var(--pad)}
 .signup .kicker{color:#fff}
@@ -102,13 +102,12 @@ footer .fine{margin-top:16px}
   .col-l{grid-column:1;padding-right:20px}
   .col-r{grid-column:2;padding-left:20px;border-left:1px solid var(--rule)}
   .section{grid-template-columns:minmax(0,1fr);gap:22px}
-  .ad-note{grid-column:1}
 }
 @media (max-width:700px){
   .masthead{padding-top:28px;padding-bottom:24px}
   nav ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
   nav a{padding:9px 0;font-size:13px}
-  .lead,.row,.qs,.feature,.ads{grid-template-columns:minmax(0,1fr)}
+  .lead,.row,.qs,.feature{grid-template-columns:minmax(0,1fr)}
   .main,.col-l,.col-r{grid-column:1;grid-row:auto}
   .col-r{border-left:0;padding:20px 0 0;margin-top:20px}
   .col-l{padding-right:0}
