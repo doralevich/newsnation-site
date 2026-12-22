@@ -2,8 +2,11 @@
 
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { revalidateTag } from "next/cache";
 import { isApprovedEmail } from "@/lib/admin";
-import { sessionClient } from "@/lib/supabase/server";
+import { requireAdmin } from "@/lib/auth";
+import { loadSamples, removeSamples } from "@/lib/content/seed";
+import { serviceClient, sessionClient } from "@/lib/supabase/server";
 
 export type LoginState = { message: string };
 
@@ -32,4 +35,35 @@ export async function signOut(): Promise<void> {
   const supabase = await sessionClient();
   await supabase?.auth.signOut();
   redirect("/admin/login");
+}
+
+export type ContentState = { message: string };
+
+// Sample content is for design review on staging. Both actions check the
+// caller first, then use the secret key.
+async function withService(work: (db: NonNullable<ReturnType<typeof serviceClient>>) => Promise<string>): Promise<ContentState> {
+  await requireAdmin();
+  const db = serviceClient();
+  if (!db) return { message: "The database is not set up on this deployment." };
+  try {
+    const message = await work(db);
+    revalidateTag("content", "max");
+    return { message };
+  } catch (error) {
+    return { message: `That did not work. ${error instanceof Error ? error.message : ""}`.trim() };
+  }
+}
+
+export async function loadSampleContent(): Promise<ContentState> {
+  return withService(async (db) => {
+    const { stories } = await loadSamples(db);
+    return `Loaded ${stories} sample stories and the starter glossary. Pages update within a few minutes.`;
+  });
+}
+
+export async function removeSampleContent(): Promise<ContentState> {
+  return withService(async (db) => {
+    await removeSamples(db);
+    return "Sample content removed. Pages update within a few minutes.";
+  });
 }

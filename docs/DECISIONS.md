@@ -32,3 +32,28 @@
   both named `newsnation-staging` (David approved the cost). The staging Vercel
   project skips builds of `main` and `landing`, which hold the static landing page.
   The production database will be a separate Supabase project, created before launch.
+- 2026-12-22: Sample stories use made-up companies and example.com sources. Each is
+  marked SAMPLE on the page, is noindex, and is left out of the feed and sitemaps.
+  A database rule refuses a sample that is indexable, and the build runs a check.
+- 2026-12-22: Pages read the database when it is configured and fall back to the
+  built-in sample set when it is not. Pull request previews therefore show samples.
+- 2026-12-22: Sample content goes into a database through two buttons on the admin
+  page (load, remove) or `npm run seed`. Both are safe to run twice.
+- 2026-12-22: Story addresses are /category/slug. Editions are /edition/YYYY-MM-DD.
+- 2026-12-22: Covers are drawn in code as inline SVG: a pattern picked from the
+  story slug, in the category color. The headline stays real text beside the cover
+  and is drawn onto the social card, where its lines are measured to fit.
+- 2026-12-22: Category filters on the home and category pages work without
+  JavaScript (CSS only).
+- 2026-12-22: Sponsor names are set as text until logo files arrive. Sponsor ad copy
+  in the config is a first draft for David to approve.
+- 2026-12-22: Newsletter signups are stored in a `subscribers` table that the public
+  roles cannot read or write. Phase 5 syncs them to the email service.
+- 2026-12-22: The contact page points to the publisher's website until there is a
+  contact email address for this site.
+- 2026-12-22: An unknown story, topic or edition address shows the not-found page
+  marked noindex. The first visit can carry a 200 status, because the framework
+  starts sending the page before the lookup finishes. Revisit in phase 6.
+- 2026-12-22: The How We Use AI page names the three models and says plainly that
+  the site is written by a product of a company it covers, and that the publisher
+  and a sponsor sell consulting on such tools.

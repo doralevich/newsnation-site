@@ -7,7 +7,7 @@ import { Client } from "pg";
 const TABLES = [
   "sources", "clusters", "items", "stories", "facts", "story_checks", "editions",
   "topics", "story_topics", "tools", "prices", "glossary", "corrections",
-  "jobs", "runs", "costs", "settings",
+  "jobs", "runs", "costs", "settings", "subscribers",
 ];
 // Tables the public may read, and how many of the seeded rows it should see.
 const PUBLIC_ROWS: Record<string, number> = {
@@ -101,6 +101,23 @@ async function main() {
   await db.query("insert into runs (job_name, status) values ('test', 'done')");
   await db.query("insert into costs (step, model) values ('test', 'test')");
   await db.query("insert into clusters default values");
+  await db.query("insert into subscribers (email) values ('reader@example.com')");
+
+  // A sample row can never be indexable.
+  await db.query("savepoint sample");
+  let refused = false;
+  try {
+    await db.query("insert into stories (slug, category, headline, short_version, what_changed, does_it_matter, what_to_do, is_sample, noindex) values ('bad-sample', 'tech', 'h', 's', 'w', 'd', 'a', true, false)");
+  } catch {
+    refused = true;
+  }
+  await db.query("rollback to savepoint sample");
+  check("a sample story that is indexable is refused", refused);
+
+  const found = await db.query("select count(*)::int as n from stories where search @@ websearch_to_tsquery('english', 'headline')");
+  check("full text search finds stories by headline", found.rows[0].n === 3, `found ${found.rows[0].n}`);
+  const missed = await db.query("select count(*)::int as n from stories where search @@ websearch_to_tsquery('english', 'zebra')");
+  check("full text search returns nothing for a word no story has", missed.rows[0].n === 0);
 
   for (const role of ["anon", "authenticated"]) {
     await db.query(`set local role ${role}`);
@@ -114,6 +131,7 @@ async function main() {
       "update settings set value = '\"auto\"' where key = 'publish_mode'",
       "update stories set status = 'published'",
       "delete from stories",
+      "insert into subscribers (email) values ('x@example.com')",
       "insert into stories (slug, category, headline, short_version, what_changed, does_it_matter, what_to_do, status) values ('evil', 'tech', 'h', 's', 'w', 'd', 'a', 'published')",
     ]) {
       await db.query("savepoint attempt");

@@ -10,6 +10,11 @@
   --font-display: var(--font-display), system-ui, sans-serif;
   --font-sans: var(--font-body), system-ui, sans-serif;
   --font-mono: var(--font-mono), ui-monospace, monospace;
+  --radius-card: 12px;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
@@ -18,9 +23,97 @@ body {
   font-family: var(--font-body), system-ui, sans-serif;
   font-size: 18px;
   line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
 }
 
 :focus-visible {
   outline: 2px solid var(--c-primary);
   outline-offset: 3px;
+  border-radius: 4px;
+}
+
+a,
+button,
+.chip {
+  transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, opacity 160ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Small mono text for labels, dates and prices. */
+.label {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 13px;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+}
+
+/* Long-form text: 18px, 65 to 70 characters a line. */
+.prose-story {
+  max-width: 68ch;
+}
+.prose-story p + p {
+  margin-top: 1em;
+}
+.prose-story a,
+.text-link {
+  color: var(--c-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.prose-story a:hover,
+.text-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Filter chips are radio buttons, so they work with JavaScript off. */
+.chip-input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--c-border);
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.chip:hover {
+  border-color: var(--c-primary);
+}
+.chip-input:checked + .chip {
+  background: var(--c-primary);
+  border-color: var(--c-primary);
+  color: var(--c-bg);
+}
+.chip-input:focus-visible + .chip {
+  outline: 2px solid var(--c-primary);
+  outline-offset: 3px;
+}
+
+.scroll-row {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.scroll-row::-webkit-scrollbar {
+  display: none;
+}
+
+/* Without JavaScript the theme follows the device, so the switch is hidden. */
+.no-js .js-only {
+  display: none;
 }

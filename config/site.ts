@@ -7,6 +7,7 @@ export type Category = {
   name: string;
   description: string;
   color: string;
+  colorDark: string;
 };
 
 export type Sponsor = {
@@ -15,6 +16,7 @@ export type Sponsor = {
   url: string;
   cta: { label: string; href: string };
   logo: string;
+  ad: { headline: string; body: string };
 };
 
 export const site = {
@@ -57,6 +59,10 @@ export const site = {
       url: "https://apolloclaw.ai",
       cta: { label: "Book a Discovery Call", href: "https://cal.com/therealdaveo/apollo-claw" },
       logo: "/sponsors/apollo-claw.svg",
+      ad: {
+        headline: "Put AI agents to work in your business",
+        body: "Apollo Claw sets up AI agents for intake, follow-up and reporting, and trains your team to run them.",
+      },
     },
     {
       id: "dbdo",
@@ -64,19 +70,47 @@ export const site = {
       url: "https://www.designsbydaveo.com",
       cta: { label: "Schedule a Consultation", href: "https://www.designsbydaveo.com/schedule" },
       logo: "/sponsors/dbdo.svg",
+      ad: {
+        headline: "A website and marketing that bring in customers",
+        body: "Designs By Dave O builds websites, brands and marketing for small and mid-sized businesses.",
+      },
     },
   ] satisfies Sponsor[],
   categories: [
-    { slug: "models-tools", name: "Models and Tools", description: "New AI models, apps and features, and what they newly make possible", color: "#1A3FB0" },
-    { slug: "agents", name: "Agents at Work", description: "AI agents doing real jobs: intake, follow-up, reporting, support", color: "#0F766E" },
-    { slug: "costs", name: "Costs and Pricing", description: "Plan changes, usage prices, when to switch", color: "#A16207" },
-    { slug: "privacy-risk", name: "Privacy and Risk", description: "Data policies, security incidents, regulation", color: "#B91C1C" },
-    { slug: "search-marketing", name: "Search and Marketing", description: "How AI answers change the way customers find a business", color: "#7C3AED" },
-    { slug: "worth-ignoring", name: "Worth Ignoring", description: "Loud stories that change nothing for most readers, and why", color: "#475569" },
-    { slug: "tech", name: "Big Tech and Devices", description: "Phones, computers, chips, software and platform news", color: "#0369A1" },
-    { slug: "everyday", name: "For Everyday Users", description: "Tips, scams to avoid, settings to change, features to try", color: "#15803D" },
-    { slug: "resources", name: "Resources", description: "Guides, tool directory, glossary, price tracker", color: "#BE185D" },
+    { slug: "models-tools", name: "Models and Tools", description: "New AI models, apps and features, and what they newly make possible", color: "#1A3FB0", colorDark: "#8FA8FF" },
+    { slug: "agents", name: "Agents at Work", description: "AI agents doing real jobs: intake, follow-up, reporting, support", color: "#0F766E", colorDark: "#5EEAD4" },
+    { slug: "costs", name: "Costs and Pricing", description: "Plan changes, usage prices, when to switch", color: "#A16207", colorDark: "#FACC15" },
+    { slug: "privacy-risk", name: "Privacy and Risk", description: "Data policies, security incidents, regulation", color: "#B91C1C", colorDark: "#FCA5A5" },
+    { slug: "search-marketing", name: "Search and Marketing", description: "How AI answers change the way customers find a business", color: "#7C3AED", colorDark: "#C4B5FD" },
+    { slug: "worth-ignoring", name: "Worth Ignoring", description: "Loud stories that change nothing for most readers, and why", color: "#475569", colorDark: "#A3ADBF" },
+    { slug: "tech", name: "Big Tech and Devices", description: "Phones, computers, chips, software and platform news", color: "#0369A1", colorDark: "#7DD3FC" },
+    { slug: "everyday", name: "For Everyday Users", description: "Tips, scams to avoid, settings to change, features to try", color: "#15803D", colorDark: "#86EFAC" },
+    { slug: "resources", name: "Resources", description: "Guides, tool directory, glossary, price tracker", color: "#BE185D", colorDark: "#F9A8D4" },
   ] satisfies Category[],
+  // The category that gets its own band on the home page.
+  signatureCategory: "worth-ignoring",
+  resources: [
+    { slug: "tools", name: "Tool directory", description: "What each tool does, who it suits, and what it costs." },
+    { slug: "prices", name: "Price tracker", description: "AI plan and usage prices, with the date we last checked." },
+    { slug: "glossary", name: "Glossary", description: "Plain-English definitions for the terms in our stories." },
+  ],
+  trustPages: [
+    { slug: "about", name: "About" },
+    { slug: "how-we-use-ai", name: "How We Use AI" },
+    { slug: "sources", name: "Sources" },
+    { slug: "corrections", name: "Corrections" },
+    { slug: "sponsors", name: "Sponsors" },
+    { slug: "privacy", name: "Privacy" },
+    { slug: "terms", name: "Terms" },
+    { slug: "contact", name: "Contact" },
+  ],
+  newsletter: {
+    heading: "The five stories that matter, each morning",
+    pitch: "One short email on weekdays. What changed, whether it matters, and what to do. No hype.",
+    confirm: "Thanks. You are on the list.",
+  },
+  // Added to every sponsor link so leads can be counted.
+  sponsorTracking: { utm_source: "newsnation.ai", utm_medium: "sponsor" },
   models: {
     filter: "claude-haiku-5-5",
     write: "claude-sonnet-5-6",
@@ -103,6 +137,21 @@ export type Site = typeof site;
 
 export function allHeldEntities(): string[] {
   return [...site.sponsors.map((s) => s.name), ...site.heldEntities];
+}
+
+export type Placement = "header" | "home" | "story" | "footer" | "sponsors-page";
+
+// A sponsor link with tracking tags for one placement.
+export function sponsorHref(href: string, placement: Placement): string {
+  const url = new URL(href);
+  for (const [key, value] of Object.entries(site.sponsorTracking)) url.searchParams.set(key, value);
+  url.searchParams.set("utm_campaign", placement);
+  return url.toString();
+}
+
+// Categories that hold stories. Resources is a section, not a story category.
+export function storyCategories(): Category[] {
+  return site.categories.filter((c) => c.slug !== "resources");
 }
 
 export function categoryBySlug(slug: string): Category | undefined {

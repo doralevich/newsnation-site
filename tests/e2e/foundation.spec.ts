@@ -3,7 +3,7 @@ import { site } from "../../config/site";
 
 test("home page shows the brand from the config file", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByTestId("brand")).toHaveText(site.name);
+  await expect(page.getByTestId("brand").first()).toHaveText(site.name);
   await expect(page).toHaveTitle(site.name);
   await expect(page.getByTestId("ownership")).toHaveText(site.statements.ownership);
   await expect(page.getByTestId("independence")).toHaveText(site.statements.independence);
