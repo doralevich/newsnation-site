@@ -1,0 +1,34 @@
+3:"$Sreact.fragment"
+4:"/_next/static/chunks/3-tnfsmfboyis.js"
+5:I[39756,["$4"],"default"]
+6:I[37457,["$4"],"default"]
+b:"/_next/static/chunks/3yoltntimrm7-.js"
+c:I[22016,["$b"],""]
+d:I[97367,["$4"],"OutletBoundary"]
+e:"$Sreact.suspense"
+12:"ViewportBoundary"
+13:I[97367,["$4"],"$12"]
+14:"MetadataBoundary"
+15:I[97367,["$4"],"$14"]
+16:I[27201,["$4"],"IconMark"]
+8:X
+8:C
+9:X
+9:300
+9:C
+11:X
+11:C
+a:[["children",{"s":"__PAGE__","h":114850,"d":{"r":["$","$3","c",{"children":[[["$","header",null,{"className":"border-b border-line","children":["$","div",null,{"className":"mx-auto w-full px-4 sm:px-6 max-w-6xl py-10 sm:py-16","children":[null,["$","h1",null,{"className":"max-w-4xl font-display text-5xl font-bold leading-[0.98] tracking-tight sm:text-7xl","children":"About NewsNation.ai"}],["$","p",null,{"className":"mt-5 max-w-2xl text-xl text-muted","children":"AI and technology news that tells you what changed, whether it matters, and what to do."}]]}]}],["$","div",null,{"className":"mx-auto w-full px-4 sm:px-6  max-w-3xl space-y-8 py-10","children":[null,[["$","section",null,{"className":"prose-story space-y-3","children":[["$","h2",null,{"className":"font-display text-2xl font-bold tracking-tight","children":"Who this is for"}],["$","p",null,{"children":["NewsNation.ai"," is for people who use technology at work but do not follow it all day. Business owners, managers and professionals who need to know what changed and what to do about it, without reading ten articles to find out."]}]]}],["$","section",null,{"className":"prose-story space-y-3","children":[["$","h2",null,{"className":"font-display text-2xl font-bold tracking-tight","children":"What every story answers"}],[["$","ul",null,{"className":"list-disc space-y-2 pl-6","children":[["$","li","0",{"children":[["$","strong",null,{"children":"What changed."}]," The facts, with dates and numbers."]}],["$","li","1",{"children":[["$","strong",null,{"children":"Does it matter to you."}]," Who is affected, and who can skip it."]}],["$","li","2",{"children":[["$","strong",null,{"children":"What to do this week."}]," One action. Sometimes the honest answer is nothing yet."]}]]}],["$","p",null,{"children":"Every story lists the sources it was written from. We publish fewer stories so that each one is worth your time."}]]]}],["$","section",null,{"className":"prose-story space-y-3","children":[["$","h2",null,{"className":"font-display text-2xl font-bold tracking-tight","children":"How it is made"}],["$","p",null,{"children":["Stories are written with AI from published sources and checked by a second AI model before they go out. Sensitive stories wait for a person. We explain the whole process on"," ",["$","$Lc",null,{"href":"/how-we-use-ai","children":"How We Use AI"}],"."]}]]}],["$","section",null,{"className":"prose-story space-y-3","children":[["$","h2",null,{"className":"font-display text-2xl font-bold tracking-tight","children":"Who is behind it"}],[["$","p",null,{"children":"Published by Designs By Dave O, which shares an owner with our sponsor Apollo Claw."}],["$","p",null,{"children":["The sponsors pay for the site. They do not choose or review stories. More on ",["$","$Lc",null,{"href":"/sponsors","children":"Sponsors"}],"."]}],["$","p",null,{"children":"NewsNation.ai is an independent publication. It is not affiliated with, endorsed by, or connected to NewsNation, Nexstar Media Group, Inc., or any television or cable news network."}]]]}]]]}]],null,["$","$Ld",null,{"children":["$","$e",null,{"name":"Next.MetadataOutlet","children":"$@f"}]}]]}],"p":"$@10","v":"$11","s":"$9"}}]]
+2:[["children",{"s":"about","h":114754,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":"(site)","h":114690,"c":"$Q2"}]]
+18:X
+18:C
+1b:X
+1b:C
+0:{"t":{"t":{"s":"","h":114706,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L13",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#FFFFFF","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#0B1020","media":"(prefers-color-scheme: dark)"}]]}],["$","$L15",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$e",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"About | NewsNation.ai"}],["$","meta","1",{"name":"description","content":"AI and technology news that tells you what changed, whether it matters, and what to do."}],["$","link","2",{"rel":"canonical","href":"https://newsnation.ai/about"}],["$","meta","3",{"property":"og:title","content":"About | NewsNation.ai"}],["$","meta","4",{"property":"og:description","content":"AI and technology news that tells you what changed, whether it matters, and what to do."}],["$","meta","5",{"property":"og:site_name","content":"NewsNation.ai"}],["$","meta","6",{"property":"og:locale","content":"en_US"}],["$","meta","7",{"property":"og:image","content":"https://newsnation.ai/opengraph-image?97b730c274db3aaf"}],["$","meta","8",{"property":"og:image:type","content":"image/png"}],["$","meta","9",{"property":"og:image:width","content":"1200"}],["$","meta","10",{"property":"og:image:height","content":"630"}],["$","meta","11",{"property":"og:image:alt","content":"NewsNation.ai"}],["$","meta","12",{"property":"og:type","content":"website"}],["$","meta","13",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","14",{"name":"twitter:title","content":"About | NewsNation.ai"}],["$","meta","15",{"name":"twitter:description","content":"AI and technology news that tells you what changed, whether it matters, and what to do."}],["$","meta","16",{"name":"twitter:image","content":"https://newsnation.ai/opengraph-image?97b730c274db3aaf"}],["$","meta","17",{"name":"twitter:image:alt","content":"NewsNation.ai"}],["$","meta","18",{"name":"twitter:image:type","content":"image/png"}],["$","meta","19",{"name":"twitter:image:width","content":"1200"}],["$","meta","20",{"name":"twitter:image:height","content":"630"}],["$","link","21",{"rel":"icon","href":"/icon?73d74b8832884ef6","type":"image/png","sizes":"64x64"}],["$","$L16","22",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@17","v":"$18","s":"$9"}},"u":"$@19","a":"$@1a","b":"tKvkxAHqwvgZRmRlvj-Pw","r":"$1b"}
+f:null
+19:false
+1a:[]
+7:"$undefined"
+17:"$undefined"
+10:"$undefined"

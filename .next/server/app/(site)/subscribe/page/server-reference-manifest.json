@@ -1,0 +1,15 @@
+{
+  "node": {
+    "602719f8b3353388e06a53d64922a99c528e30393a": {
+      "workers": {
+        "app/(site)/subscribe/page": {
+          "moduleId": 55449,
+          "async": false
+        }
+      },
+      "exportedName": "subscribe",
+      "filename": "app/(site)/actions.ts"
+    }
+  },
+  "edge": {}
+}

@@ -1,0 +1,44 @@
+{
+  "status": 200,
+  "headers": {
+    "link": "</_next/static/media/5f7025a340c0f0da-s.p.27fa3ydrbgk29.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/73c8302d2fdfe340-s.p.30xqm3yldpj47.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/75cb990346c55dc4-s.p.40bho2kviej2o.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/9f5be66613d9c872-s.p.27korwsf9c79u.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\"",
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/(site)/layout,_N_T_/(site)/search/layout,_N_T_/(site)/search/page,_N_T_/search"
+  },
+  "postponed": "3065:[1,{\"nextSegmentId\":1,\"rootFormatContext\":{\"insertionMode\":0,\"selectedValue\":null,\"tagScope\":0,\"viewTransition\":null},\"progressiveChunkSize\":12800,\"resumableState\":{\"idPrefix\":\"\",\"nextFormID\":0,\"streamingFormat\":0,\"instructions\":96,\"hasBody\":true,\"hasHtml\":true,\"unknownResources\":{\"font\":{\"/_next/static/media/5f7025a340c0f0da-s.p.27fa3ydrbgk29.woff2\":[],\"/_next/static/media/73c8302d2fdfe340-s.p.30xqm3yldpj47.woff2\":[],\"/_next/static/media/75cb990346c55dc4-s.p.40bho2kviej2o.woff2\":[],\"/_next/static/media/9f5be66613d9c872-s.p.27korwsf9c79u.woff2\":[]}},\"dnsResources\":{},\"connectResources\":{\"default\":{},\"anonymous\":{},\"credentials\":{}},\"imageResources\":{},\"styleResources\":{\"/_next/static/chunks/0a43tl5s9ngac.css\":null},\"scriptResources\":{\"/_next/static/chunks/1oyrxi90x4jw8.js\":null,\"/_next/static/chunks/2d1pc0f_qp349.js\":null,\"/_next/static/chunks/1fvr4u9tegusz.js\":null,\"/_next/static/chunks/1rsaqwi0-sik6.js\":null,\"/_next/static/chunks/2_nb5t4eetgts.js\":null,\"/_next/static/chunks/turbopack-27u243h3tbor7.js\":null,\"/_next/static/chunks/3-tnfsmfboyis.js\":null,\"/_next/static/chunks/3yoltntimrm7-.js\":null,\"/_next/static/chunks/0hhi5mg7qngwa.js\":null},\"moduleUnknownResources\":{},\"moduleScriptResources\":{\"/_next/static/chunks/1oyrxi90x4jw8.js\":null}},\"replayNodes\":[[\"sc\",0,[[\"Context\",0,[[\"Context\",0,[[\"ServerInsertedHTMLProvider\",0,[[\"Context\",0,[[\"id\",0,[[\"aK\",0,[[\"aX\",0,[[\"aG\",0,[[\"ic\",0,[[\"Fragment\",0,[[\"Context\",2,[[\"Context\",0,[[\"Context\",0,[[\"Context\",0,[[\"Context\",0,[[\"Context\",0,[[\"Context\",0,[[\"aK\",0,[[\"aX\",0,[[\"aG\",0,[[\"au\",0,[[\"al\",0,[[\"__next_root_layout_boundary__\",1,[[\"Fragment\",\"c\",[[\"html\",1,[[\"body\",1,[[null,0,[[\"Activity\",\"(site)\",[[\"Context\",\"(site)\",[[null,2,[[\"Fragment\",0,[[\"E\",0,[[\"D\",0,[[\"Fragment\",0,[[\"n\",0,[[\"Fragment\",0,[[\"G\",0,[[\"Fragment\",0,[[null,0,[[\"m\",0,[[\"x\",0,[[\"w\",0,[[\"F\",0,[[\"Context\",0,[[\"Fragment\",\"c\",[[\"Fragment\",1,[[\"main\",1,[[null,0,[[\"Activity\",\"search\",[[\"Context\",\"search\",[[null,2,[[\"Fragment\",0,[[\"E\",0,[[\"D\",0,[[\"Fragment\",0,[[\"n\",0,[[\"Fragment\",0,[[\"G\",0,[[\"Fragment\",0,[[null,0,[[\"m\",0,[[\"x\",0,[[\"w\",0,[[\"F\",0,[[\"Context\",0,[[\"Fragment\",\"c\",[[null,1,[[\"Activity\",\"__PAGE__\",[[\"Context\",\"__PAGE__\",[[null,2,[[\"Fragment\",0,[[\"E\",0,[[\"D\",0,[[\"Fragment\",0,[[\"n\",0,[[\"Fragment\",0,[[\"G\",0,[[\"Fragment\",0,[[null,0,[[\"Fragment\",0,[[\"x\",0,[[\"w\",0,[[\"F\",0,[[\"Context\",0,[[\"Fragment\",\"c\",[[\"Fragment\",0,[[\"div\",1,[[\"Suspense\",1,[],0,[\"Suspense Fallback\",1,[],null],0]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],\"replaySlots\":null}]null",
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/_index",
+    "/!KHNpdGUp",
+    "/!KHNpdGUp/search/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 16384,
+    "slots": {
+      "children": {
+        "hints": 16384,
+        "slots": {
+          "children": {
+            "hints": 16448,
+            "slots": {
+              "children": {
+                "hints": 16544,
+                "slots": null
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/d8f2e154304e9b119034006bd66dd0182f76710025cbf41a60179870fb1074b3/$/search",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/(site)/search/page"
+    },
+    "isFallback": false
+  }
+}

@@ -1,0 +1,3 @@
+{
+  "/(site)/edition/[date]/page": "app/(site)/edition/[date]/page.js"
+}

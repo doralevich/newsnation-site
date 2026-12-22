@@ -1,0 +1,35 @@
+2:"$Sreact.fragment"
+3:"/_next/static/chunks/3-tnfsmfboyis.js"
+4:I[39756,["$3"],"default"]
+5:I[37457,["$3"],"default"]
+c:"/_next/static/chunks/2w7jirq9t4ttl.js"
+d:I[25994,["$c"],"LoginForm"]
+e:I[97367,["$3"],"OutletBoundary"]
+f:"$Sreact.suspense"
+13:"ViewportBoundary"
+14:I[97367,["$3"],"$13"]
+15:"MetadataBoundary"
+16:I[97367,["$3"],"$15"]
+17:I[27201,["$3"],"IconMark"]
+7:X
+7:C
+8:X
+8:300
+8:C
+12:X
+12:C
+b:[["children",{"s":"__PAGE__","h":114850,"d":{"r":["$","$2","c",{"children":[["$","main",null,{"className":"mx-auto flex max-w-md flex-col gap-6 px-6 py-16","children":[["$","h1",null,{"className":"font-display text-3xl font-bold","children":"Sign in"}],["$","p",null,{"className":"text-muted","children":"Admin access is limited to approved addresses."}],["$","$Ld",null,{}]]}],[["$","script","script-0",{"src":"/_next/static/chunks/2w7jirq9t4ttl.js","async":true}]],["$","$Le",null,{"children":["$","$f",null,{"name":"Next.MetadataOutlet","children":"$@10"}]}]]}],"p":"$@11","v":"$12","s":"$8"}}]]
+9:[["children",{"s":"login","h":114786,"d":{"r":["$","$2","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@a","v":"$7","s":"$8"},"c":"$Qb"}]]
+1:[["children",{"s":"admin","h":114754,"d":{"r":["$","$2","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@6","v":"$7","s":"$8"},"c":"$Q9"}]]
+19:X
+19:C
+1c:X
+1c:C
+0:{"t":{"t":{"s":"","h":114706,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L14",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#FFFFFF","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#0B1020","media":"(prefers-color-scheme: dark)"}]]}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$f",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Sign in | NewsNation.ai"}],["$","meta","1",{"name":"description","content":"AI and technology news that tells you what changed, whether it matters, and what to do."}],["$","meta","2",{"name":"robots","content":"noindex, nofollow"}],["$","link","3",{"rel":"alternate","type":"application/rss+xml","href":"https://newsnation.ai/feed.xml","title":"NewsNation.ai"}],["$","meta","4",{"property":"og:title","content":"Sign in | NewsNation.ai"}],["$","meta","5",{"property":"og:description","content":"AI and technology news that tells you what changed, whether it matters, and what to do."}],["$","meta","6",{"property":"og:site_name","content":"NewsNation.ai"}],["$","meta","7",{"property":"og:locale","content":"en_US"}],["$","meta","8",{"property":"og:image","content":"https://newsnation.ai/opengraph-image?97b730c274db3aaf"}],["$","meta","9",{"property":"og:image:type","content":"image/png"}],["$","meta","10",{"property":"og:image:width","content":"1200"}],["$","meta","11",{"property":"og:image:height","content":"630"}],["$","meta","12",{"property":"og:image:alt","content":"NewsNation.ai"}],["$","meta","13",{"property":"og:type","content":"website"}],["$","meta","14",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","15",{"name":"twitter:title","content":"Sign in | NewsNation.ai"}],["$","meta","16",{"name":"twitter:description","content":"AI and technology news that tells you what changed, whether it matters, and what to do."}],["$","meta","17",{"name":"twitter:image","content":"https://newsnation.ai/opengraph-image?97b730c274db3aaf"}],["$","meta","18",{"name":"twitter:image:alt","content":"NewsNation.ai"}],["$","meta","19",{"name":"twitter:image:type","content":"image/png"}],["$","meta","20",{"name":"twitter:image:width","content":"1200"}],["$","meta","21",{"name":"twitter:image:height","content":"630"}],["$","link","22",{"rel":"icon","href":"/icon?73d74b8832884ef6","type":"image/png","sizes":"64x64"}],["$","$L17","23",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@18","v":"$19","s":"$8"}},"u":"$@1a","a":"$@1b","b":"tKvkxAHqwvgZRmRlvj-Pw","r":"$1c"}
+10:null
+1a:false
+1b:[]
+a:"$undefined"
+6:"$undefined"
+18:"$undefined"
+11:"$undefined"

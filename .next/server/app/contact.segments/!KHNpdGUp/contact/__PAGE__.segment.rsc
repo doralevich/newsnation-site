@@ -1,0 +1,32 @@
+3:"$Sreact.fragment"
+4:"/_next/static/chunks/3-tnfsmfboyis.js"
+5:I[39756,["$4"],"default"]
+6:I[37457,["$4"],"default"]
+b:I[97367,["$4"],"OutletBoundary"]
+c:"$Sreact.suspense"
+10:"ViewportBoundary"
+11:I[97367,["$4"],"$10"]
+12:"MetadataBoundary"
+13:I[97367,["$4"],"$12"]
+14:I[27201,["$4"],"IconMark"]
+8:X
+8:C
+9:X
+9:300
+9:C
+f:X
+f:C
+a:[["children",{"s":"__PAGE__","h":114850,"d":{"r":["$","$3","c",{"children":[[["$","header",null,{"className":"border-b border-line","children":["$","div",null,{"className":"mx-auto w-full px-4 sm:px-6 max-w-6xl py-10 sm:py-16","children":[null,["$","h1",null,{"className":"max-w-4xl font-display text-5xl font-bold leading-[0.98] tracking-tight sm:text-7xl","children":"Contact"}],["$","p",null,{"className":"mt-5 max-w-2xl text-xl text-muted","children":"How to report an error, ask for removal or reach the publisher."}]]}]}],["$","div",null,{"className":"mx-auto w-full px-4 sm:px-6  max-w-3xl space-y-8 py-10","children":[null,[["$","section",null,{"className":"prose-story space-y-3","children":[["$","h2",null,{"className":"font-display text-2xl font-bold tracking-tight","children":"Reach us"}],["$","p",null,{"children":["NewsNation.ai"," is published by ","Designs By Dave O",". Write to us through the publisher's website:"," ",["$","a",null,{"href":"https://www.designsbydaveo.com","rel":"noopener","children":"www.designsbydaveo.com"}],"."]}]]}],["$","section",null,{"className":"prose-story space-y-3","children":[["$","h2",null,{"className":"font-display text-2xl font-bold tracking-tight","children":"What helps us act quickly"}],["$","ul",null,{"className":"list-disc space-y-2 pl-6","children":[["$","li","0",{"children":[["$","strong",null,{"children":"Corrections."}]," Send the story link, what is wrong, and a source that shows the right fact."]}],["$","li","1",{"children":[["$","strong",null,{"children":"Publisher removal."}]," Tell us which outlet you represent. We act within one business day."]}],["$","li","2",{"children":[["$","strong",null,{"children":"Privacy requests."}]," Tell us the email address you subscribed with."]}]]}]]}]]]}]],null,["$","$Lb",null,{"children":["$","$c",null,{"name":"Next.MetadataOutlet","children":"$@d"}]}]]}],"p":"$@e","v":"$f","s":"$9"}}]]
+2:[["children",{"s":"contact","h":114754,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":"(site)","h":114690,"c":"$Q2"}]]
+16:X
+16:C
+19:X
+19:C
+0:{"t":{"t":{"s":"","h":114706,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L11",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#FFFFFF","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#0B1020","media":"(prefers-color-scheme: dark)"}]]}],["$","$L13",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$c",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Contact | NewsNation.ai"}],["$","meta","1",{"name":"description","content":"How to report an error, ask for removal or reach the publisher."}],["$","link","2",{"rel":"canonical","href":"https://newsnation.ai/contact"}],["$","meta","3",{"property":"og:title","content":"Contact | NewsNation.ai"}],["$","meta","4",{"property":"og:description","content":"How to report an error, ask for removal or reach the publisher."}],["$","meta","5",{"property":"og:site_name","content":"NewsNation.ai"}],["$","meta","6",{"property":"og:locale","content":"en_US"}],["$","meta","7",{"property":"og:image","content":"https://newsnation.ai/opengraph-image?97b730c274db3aaf"}],["$","meta","8",{"property":"og:image:type","content":"image/png"}],["$","meta","9",{"property":"og:image:width","content":"1200"}],["$","meta","10",{"property":"og:image:height","content":"630"}],["$","meta","11",{"property":"og:image:alt","content":"NewsNation.ai"}],["$","meta","12",{"property":"og:type","content":"website"}],["$","meta","13",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","14",{"name":"twitter:title","content":"Contact | NewsNation.ai"}],["$","meta","15",{"name":"twitter:description","content":"How to report an error, ask for removal or reach the publisher."}],["$","meta","16",{"name":"twitter:image","content":"https://newsnation.ai/opengraph-image?97b730c274db3aaf"}],["$","meta","17",{"name":"twitter:image:alt","content":"NewsNation.ai"}],["$","meta","18",{"name":"twitter:image:type","content":"image/png"}],["$","meta","19",{"name":"twitter:image:width","content":"1200"}],["$","meta","20",{"name":"twitter:image:height","content":"630"}],["$","link","21",{"rel":"icon","href":"/icon?73d74b8832884ef6","type":"image/png","sizes":"64x64"}],["$","$L14","22",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@15","v":"$16","s":"$9"}},"u":"$@17","a":"$@18","b":"tKvkxAHqwvgZRmRlvj-Pw","r":"$19"}
+d:null
+17:false
+18:[]
+7:"$undefined"
+15:"$undefined"
+e:"$undefined"

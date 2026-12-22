@@ -1,0 +1,37 @@
+3:"$Sreact.fragment"
+4:"/_next/static/chunks/3-tnfsmfboyis.js"
+5:I[39756,["$4"],"default"]
+6:I[37457,["$4"],"default"]
+e:I[97367,["$4"],"OutletBoundary"]
+f:"$Sreact.suspense"
+13:"ViewportBoundary"
+14:I[97367,["$4"],"$13"]
+15:"MetadataBoundary"
+16:I[97367,["$4"],"$15"]
+8:X
+8:C
+9:X
+9:300
+12:X
+c:[["children",{"s":"__PAGE__","h":114850,"d":{"r":["$","$3","c",{"children":["$Ld",[["$","script","script-0",{"src":"/_next/static/chunks/0hhi5mg7qngwa.js","async":true}]],["$","$Le",null,{"children":["$","$f",null,{"name":"Next.MetadataOutlet","children":"$@10"}]}]]}],"p":"$@11","v":"$12","s":"$9"}}]]
+a:[["children",{"s":{"n":"slug","t":"d","k":null,"s":[]},"h":114786,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+2:[["children",{"s":{"n":"category","t":"d","k":null,"s":["about","admin","auth","contact","corrections","edition","feed.xml","how-we-use-ai","news-sitemap.xml","privacy","resources","search","sources","sponsors","subscribe","terms","topic"]},"h":114754,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":"(site)","h":114690,"c":"$Q2"}]]
+19:X
+1c:X
+0:{"t":{"t":{"s":"","h":114706,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L14",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#FFFFFF","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#0B1020","media":"(prefers-color-scheme: dark)"}]]}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$f",null,{"name":"Next.Metadata","children":"$L17"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@18","v":"$19","s":"$9"}},"u":"$@1a","a":"$@1b","b":"tKvkxAHqwvgZRmRlvj-Pw","r":"$1c"}
+1d:I[27201,["$4"],"IconMark"]
+12:T8,category19:T8,category12:T4,slug19:T4,slug9:300
+9:C
+19:C
+1c:C
+12:C
+10:null
+17:[["$","title","0",{"children":"NewsNation.ai"}],["$","meta","1",{"name":"description","content":"AI and technology news that tells you what changed, whether it matters, and what to do."}],["$","link","2",{"rel":"alternate","type":"application/rss+xml","href":"https://newsnation.ai/feed.xml","title":"NewsNation.ai"}],["$","meta","3",{"property":"og:title","content":"NewsNation.ai"}],["$","meta","4",{"property":"og:description","content":"AI and technology news that tells you what changed, whether it matters, and what to do."}],["$","meta","5",{"property":"og:site_name","content":"NewsNation.ai"}],["$","meta","6",{"property":"og:locale","content":"en_US"}],["$","meta","7",{"property":"og:image","content":"https://newsnation.ai/models-tools/no-such-story/opengraph-image-8o5kqp?9fd745f1084b764d"}],["$","meta","8",{"property":"og:image:type","content":"image/png"}],["$","meta","9",{"property":"og:image:width","content":"1200"}],["$","meta","10",{"property":"og:image:height","content":"630"}],["$","meta","11",{"property":"og:image:alt","content":"Story cover"}],["$","meta","12",{"property":"og:type","content":"website"}],["$","meta","13",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","14",{"name":"twitter:title","content":"NewsNation.ai"}],["$","meta","15",{"name":"twitter:description","content":"AI and technology news that tells you what changed, whether it matters, and what to do."}],["$","meta","16",{"name":"twitter:image","content":"https://newsnation.ai/models-tools/no-such-story/opengraph-image-8o5kqp?9fd745f1084b764d"}],["$","meta","17",{"name":"twitter:image:alt","content":"Story cover"}],["$","meta","18",{"name":"twitter:image:type","content":"image/png"}],["$","meta","19",{"name":"twitter:image:width","content":"1200"}],["$","meta","20",{"name":"twitter:image:height","content":"630"}],["$","link","21",{"rel":"icon","href":"/icon?73d74b8832884ef6","type":"image/png","sizes":"64x64"}],["$","$L1d","22",{}]]
+1a:false
+d:E{"digest":"NEXT_HTTP_ERROR_FALLBACK;404"}
+1b:[2049]
+b:"$undefined"
+7:"$undefined"
+18:"$undefined"
+11:"$undefined"

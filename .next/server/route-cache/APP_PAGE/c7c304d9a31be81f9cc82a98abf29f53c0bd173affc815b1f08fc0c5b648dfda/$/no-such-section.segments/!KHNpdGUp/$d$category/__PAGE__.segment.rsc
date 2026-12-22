@@ -1,0 +1,34 @@
+3:"$Sreact.fragment"
+4:"/_next/static/chunks/3-tnfsmfboyis.js"
+5:I[39756,["$4"],"default"]
+6:I[37457,["$4"],"default"]
+c:I[97367,["$4"],"OutletBoundary"]
+d:"$Sreact.suspense"
+11:"ViewportBoundary"
+12:I[97367,["$4"],"$11"]
+13:"MetadataBoundary"
+14:I[97367,["$4"],"$13"]
+8:X
+8:C
+9:X
+9:300
+10:X
+a:[["children",{"s":"__PAGE__","h":114850,"d":{"r":["$","$3","c",{"children":["$Lb",[["$","script","script-0",{"src":"/_next/static/chunks/0hhi5mg7qngwa.js","async":true}]],["$","$Lc",null,{"children":["$","$d",null,{"name":"Next.MetadataOutlet","children":"$@e"}]}]]}],"p":"$@f","v":"$10","s":"$9"}}]]
+2:[["children",{"s":{"n":"category","t":"d","k":null,"s":["about","admin","auth","contact","corrections","edition","feed.xml","how-we-use-ai","news-sitemap.xml","privacy","resources","search","sources","sponsors","subscribe","terms","topic"]},"h":114754,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":"(site)","h":114690,"c":"$Q2"}]]
+17:X
+1a:X
+0:{"t":{"t":{"s":"","h":114706,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L12",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#FFFFFF","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#0B1020","media":"(prefers-color-scheme: dark)"}]]}],["$","$L14",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$d",null,{"name":"Next.Metadata","children":"$L15"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@16","v":"$17","s":"$9"}},"u":"$@18","a":"$@19","b":"tKvkxAHqwvgZRmRlvj-Pw","r":"$1a"}
+1b:I[27201,["$4"],"IconMark"]
+10:T8,category17:T8,category9:C
+17:C
+1a:C
+10:C
+e:null
+15:[["$","title","0",{"children":"NewsNation.ai"}],["$","meta","1",{"name":"description","content":"AI and technology news that tells you what changed, whether it matters, and what to do."}],["$","link","2",{"rel":"alternate","type":"application/rss+xml","href":"https://newsnation.ai/feed.xml","title":"NewsNation.ai"}],["$","meta","3",{"property":"og:title","content":"NewsNation.ai"}],["$","meta","4",{"property":"og:description","content":"AI and technology news that tells you what changed, whether it matters, and what to do."}],["$","meta","5",{"property":"og:site_name","content":"NewsNation.ai"}],["$","meta","6",{"property":"og:locale","content":"en_US"}],["$","meta","7",{"property":"og:image","content":"https://newsnation.ai/opengraph-image?97b730c274db3aaf"}],["$","meta","8",{"property":"og:image:type","content":"image/png"}],["$","meta","9",{"property":"og:image:width","content":"1200"}],["$","meta","10",{"property":"og:image:height","content":"630"}],["$","meta","11",{"property":"og:image:alt","content":"NewsNation.ai"}],["$","meta","12",{"property":"og:type","content":"website"}],["$","meta","13",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","14",{"name":"twitter:title","content":"NewsNation.ai"}],["$","meta","15",{"name":"twitter:description","content":"AI and technology news that tells you what changed, whether it matters, and what to do."}],["$","meta","16",{"name":"twitter:image","content":"https://newsnation.ai/opengraph-image?97b730c274db3aaf"}],["$","meta","17",{"name":"twitter:image:alt","content":"NewsNation.ai"}],["$","meta","18",{"name":"twitter:image:type","content":"image/png"}],["$","meta","19",{"name":"twitter:image:width","content":"1200"}],["$","meta","20",{"name":"twitter:image:height","content":"630"}],["$","link","21",{"rel":"icon","href":"/icon?73d74b8832884ef6","type":"image/png","sizes":"64x64"}],["$","$L1b","22",{}]]
+18:false
+b:E{"digest":"NEXT_HTTP_ERROR_FALLBACK;404"}
+19:[1812]
+7:"$undefined"
+16:"$undefined"
+f:"$undefined"

@@ -1,0 +1,38 @@
+{
+  "status": 307,
+  "headers": {
+    "location": "/admin/login",
+    "link": "</_next/static/media/5f7025a340c0f0da-s.p.27fa3ydrbgk29.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/73c8302d2fdfe340-s.p.30xqm3yldpj47.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/75cb990346c55dc4-s.p.40bho2kviej2o.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/9f5be66613d9c872-s.p.27korwsf9c79u.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\"",
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/admin/layout,_N_T_/admin/page,_N_T_/admin"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/_index",
+    "/admin/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 114688,
+    "slots": {
+      "children": {
+        "hints": 114752,
+        "slots": {
+          "children": {
+            "hints": 114848,
+            "slots": null
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/a775f4000299ecfdc97bcc6375a505db2ead639732908faf10ab8b0f682833fc/$/admin",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/admin/page"
+    },
+    "isFallback": false
+  }
+}

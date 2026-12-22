@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>NewsNation.ai</title>
+    <link>https://newsnation.ai</link>
+    <description>AI and technology news that tells you what changed, whether it matters, and what to do.</description>
+    <language>en-us</language>
+    <atom:link href="https://newsnation.ai/feed.xml" rel="self" type="application/rss+xml" />
+
+  </channel>
+</rss>

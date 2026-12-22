@@ -1,0 +1,12 @@
+var R=require("../../chunks/[turbopack]_runtime.js")("server/app/news-sitemap.xml/route.js")
+R.c("server/chunks/[root-of-the-server]__1ao_3r9vo4-5b._.js")
+R.c("server/chunks/config_site_ts_1he1gho4f1oz8._.js")
+R.c("server/chunks/_0cwt_6mpg_dz3._.js")
+R.c("server/chunks/[root-of-the-server]__12uj0887q1ayr._.js")
+R.c("server/chunks/[root-of-the-server]__0qot88zq7gkgd._.js")
+R.c("server/chunks/node_modules_next_dist_0klys496pjls8._.js")
+R.c("server/chunks/node_modules_1u18s49wubo-m._.js")
+R.c("server/chunks/_08cz_bqhiy8lw._.js")
+R.c("server/chunks/node_modules_next_dist_01ul4vgw3527m._.js")
+R.m(69371)
+module.exports=R.m(69371).exports

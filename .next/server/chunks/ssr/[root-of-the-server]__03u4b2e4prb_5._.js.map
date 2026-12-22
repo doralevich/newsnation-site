@@ -1,0 +1,15 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 0, "column": 39}, "map": {"version":3,"sources":["../../../../.next-internal/server/app/admin/page/actions.mjs%20%28server%20actions%20loader%29"],"sourcesContent":["export {loadSampleContent as '002724b58b9b60a78cb241120c8a87c99fdc34ff68'} from 'ACTIONS_MODULE0'\nexport {signOut as '002e69de0f6af0b30f1e1ce64ae27af48bc498efa2'} from 'ACTIONS_MODULE0'\nexport {removeSampleContent as '0066dd9a43967bc40550c61974ddcd81685fd4c421'} from 'ACTIONS_MODULE0'\nexport {requestLink as '605e990967fc1c5761ca7df8f4a54e8a69edab7194'} from 'ACTIONS_MODULE0'\nexport {loadSampleContent as '002724b58b9b60a78cb241120c8a87c99fdc34ff68'} from 'ACTIONS_MODULE0'\nexport {removeSampleContent as '0066dd9a43967bc40550c61974ddcd81685fd4c421'} from 'ACTIONS_MODULE0'\n"],"names":[],"mappings":"AAAA,IAAA,EAAA,EAAA,CAAA,CAAA"}},
+    {"offset": {"line": 0, "column": 253}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 281}, "map": {"version":3,"sources":["../../../../node_modules/next/src/server/route-modules/app-page/vendored/rsc/react.ts"],"sourcesContent":["module.exports = (\n  require('../../module.compiled') as typeof import('../../module.compiled')\n).vendored['react-rsc']!.React\n"],"names":["module","exports","require","vendored","React"],"mappings":"AAAAA,EAAOC,OAAO,CACZC,EAAQ,CAAA,CAAA,IAAA,GACRC,QAAQ,CAAC,YAAY,CAAEC,KAAK","ignoreList":[0]}},
+    {"offset": {"line": 0, "column": 330}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 337}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
+    {"offset": {"line": 0, "column": 455}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 462}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
+    {"offset": {"line": 0, "column": 626}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 633}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
+    {"offset": {"line": 0, "column": 805}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}}]
+}
