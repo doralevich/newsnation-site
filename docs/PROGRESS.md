@@ -9,7 +9,7 @@
 
 ## Next
 - David reviews the design on the pull request preview.
-- Apply migration 0002 to the staging database, then load the sample set from the admin page.
+- Load the sample set into the staging database from the admin page, after this phase merges.
 - Phase 3, after David says go.
 
 ## Blocked
@@ -54,3 +54,4 @@
 | 2.14 | Lighthouse on home and a story page: performance 99 to 100, accessibility 100, best practices 100, LCP 1.1 s and 0.9 s, layout shift 0 | Pass |
 | 2.14 | Lighthouse SEO score | 63 to 66 by design: the site is closed to search engines until launch |
 | All | Unit 63 of 63, browser 90 of 90, database 93 of 93, lint, typecheck, brand and dash checks, build | Pass |
+| 2.13 | Migration 0002 on the staging Supabase project | Pass: sample flags on 5 tables, the sample rule on stories, `subscribers` with row level security and no public policy |
