@@ -1,3 +1,0 @@
-{
-  "/(site)/[category]/[slug]/page": "app/(site)/[category]/[slug]/page.js"
-}
