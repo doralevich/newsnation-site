@@ -30,7 +30,9 @@ function themeCss(): string {
   const vars = (c: Palette, mode: "light" | "dark") =>
     `color-scheme:${mode};--c-primary:${c.primary};--c-text:${c.text};--c-muted:${c.textMuted};--c-bg:${c.background};--c-bg-alt:${c.backgroundAlt};--c-border:${c.border};` +
     site.categories.map((cat) => `--cat-${cat.slug}:${mode === "light" ? cat.color : cat.colorDark};`).join("");
-  const light = vars(site.colors, "light");
+  // Cover art keeps the same saturated color in both themes.
+  const art = site.categories.map((cat) => `--art-${cat.slug}:${cat.color};`).join("");
+  const light = vars(site.colors, "light") + art;
   const dark = vars(site.colors.dark, "dark");
   return `:root{${light}}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){${dark}}}:root[data-theme="dark"]{${dark}}`;
 }

@@ -57,3 +57,8 @@
 - 2026-12-22: The How We Use AI page names the three models and says plainly that
   the site is written by a product of a company it covers, and that the publisher
   and a sponsor sell consulting on such tools.
+- 2026-12-22: David rejected the first covers as sketches. Covers are now full-color
+  art drawn in code: a saturated field in the category color, layered shapes placed
+  from the story slug, and one pictogram per category. The lead story sets its
+  headline over the art. Card bodies stay neutral, so color still does not fill a
+  whole card.

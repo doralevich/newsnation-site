@@ -32,7 +32,7 @@ export function CategoryLabel({ slug, link = true }: { slug: string; link?: bool
 
 export function SectionHeading({ title, href, linkLabel }: { title: string; href?: string; linkLabel?: string }) {
   return (
-    <div className="mb-6 flex items-baseline justify-between gap-4">
+    <div className="mb-6 flex items-baseline justify-between gap-4 border-t-2 border-ink pt-4">
       <h2 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">{title}</h2>
       {href && linkLabel ? (
         <Link href={href} className="label text-primary hover:underline">

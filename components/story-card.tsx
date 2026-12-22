@@ -21,12 +21,12 @@ function Meta({ story }: { story: Story }) {
 export function StoryCard({ story, level = "h3", cover = true }: { story: Story; level?: "h2" | "h3"; cover?: boolean }) {
   const Heading = level;
   return (
-    <article className="flex h-full flex-col rounded-card border border-line bg-paper">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-card border border-line bg-paper transition-colors duration-200 hover:border-primary">
       {cover ? <CoverBand seed={story.slug} category={story.category} /> : null}
       <div className="flex flex-1 flex-col gap-3 p-5">
-        <CategoryLabel slug={story.category} />
+        <div className="relative z-10 w-fit"><CategoryLabel slug={story.category} /></div>
         <Heading className="font-display text-xl font-bold leading-snug tracking-tight">
-          <Link href={storyPath(story)} className="hover:text-primary">
+          <Link href={storyPath(story)} className="after:absolute after:inset-0 group-hover:text-primary">
             {story.headline}
           </Link>
         </Heading>

@@ -3,8 +3,8 @@ import { Cover } from "@/components/cover";
 import { FilterList } from "@/components/filter-list";
 import { NewsletterBlock } from "@/components/newsletter-block";
 import { SponsorCard } from "@/components/sponsor";
-import { SampleTag, StoryGrid, StoryRow } from "@/components/story-card";
-import { CategoryLabel, Container, EmptyState, SampleNote, SectionHeading } from "@/components/ui";
+import { StoryGrid, StoryRow } from "@/components/story-card";
+import { Container, EmptyState, SampleNote, SectionHeading } from "@/components/ui";
 import { categoryBySlug, site, storyCategories } from "@/config/site";
 import { editionStories, getSnapshot, hasSamples, latestEdition, leadStory, storiesIn, storyPath } from "@/lib/content";
 import { dayOnly, shortDate } from "@/lib/format";
@@ -32,21 +32,20 @@ export default async function Home() {
       <Container className="grid gap-10 py-8 lg:grid-cols-3 lg:py-12">
         <section aria-label="Lead story" className="lg:col-span-2">
           {lead ? (
-            <article className="flex flex-col gap-5">
-              <Link href={storyPath(lead)} tabIndex={-1} aria-hidden="true">
-                <Cover seed={lead.slug} category={lead.category} />
-              </Link>
-              <CategoryLabel slug={lead.category} />
-              <h2 className="font-display text-3xl font-bold leading-[1.08] tracking-tight sm:text-5xl">
-                <Link href={storyPath(lead)} className="hover:text-primary">
-                  {lead.headline}
-                </Link>
-              </h2>
-              <p className="max-w-2xl text-xl text-muted">{lead.shortVersion}</p>
-              <p className="label flex items-center gap-3 text-muted">
-                <time dateTime={lead.publishedAt}>{shortDate(lead.publishedAt)}</time>
-                {lead.isSample ? <SampleTag /> : null}
-              </p>
+            <article>
+              <Cover seed={lead.slug} category={lead.category}>
+                <p className="label mb-3 flex flex-wrap items-center gap-3 font-medium uppercase tracking-wider text-white">
+                  <span className="rounded bg-white px-2 py-1 text-black">{categoryBySlug(lead.category)?.name}</span>
+                  <time dateTime={lead.publishedAt}>{shortDate(lead.publishedAt)}</time>
+                  {lead.isSample ? <span className="rounded border border-white/60 px-1.5 py-0.5">SAMPLE</span> : null}
+                </p>
+                <h2 className="max-w-3xl font-display text-3xl font-bold leading-[1.05] tracking-tight sm:text-5xl">
+                  <Link href={storyPath(lead)} className="after:absolute after:inset-0 hover:underline">
+                    {lead.headline}
+                  </Link>
+                </h2>
+                <p className="mt-3 max-w-2xl text-lg text-white/90 sm:text-xl">{lead.shortVersion}</p>
+              </Cover>
             </article>
           ) : (
             <EmptyState>No stories are published yet.</EmptyState>

@@ -63,8 +63,8 @@ export default async function StoryPage({ params }: Props) {
         <header className="space-y-5">
           <CategoryLabel slug={story.category} />
           <h1 className="font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl">{story.headline}</h1>
-          <Stamp story={story} />
           <Cover seed={story.slug} category={story.category} />
+          <Stamp story={story} />
         </header>
 
         <section aria-labelledby="short-version" className="border-l-4 border-primary pl-5">
