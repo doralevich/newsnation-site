@@ -71,6 +71,16 @@ nav a:hover{color:var(--accent)}
 .feature h2{font-size:clamp(28px,3.6vw,48px);font-weight:800}
 .feature p{color:var(--mute);font-size:19px;margin-top:14px}
 
+.sponsors{border-bottom:0}
+.ads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.ad{border:1px solid var(--ink);padding:28px;display:flex;flex-direction:column;align-items:flex-start}
+.ad-label{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);border:1px solid var(--rule);padding:3px 8px;margin-bottom:18px}
+.ad .ad-name{margin-top:0;font:800 15px 'Jost',system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.ad h3{font-size:clamp(24px,2.4vw,32px);font-weight:800}
+.ad p{color:var(--mute);margin-top:10px}
+.ad .btn{margin-top:22px}
+.ad-note{grid-column:2;color:var(--mute);font-size:13px}
+
 .signup{background:var(--ink);color:#fff;text-align:center;padding:80px var(--pad)}
 .signup .kicker{color:#fff}
 .signup h2{font-size:clamp(28px,4vw,46px);font-weight:800}
@@ -92,12 +102,13 @@ footer .fine{margin-top:16px}
   .col-l{grid-column:1;padding-right:20px}
   .col-r{grid-column:2;padding-left:20px;border-left:1px solid var(--rule)}
   .section{grid-template-columns:minmax(0,1fr);gap:22px}
+  .ad-note{grid-column:1}
 }
 @media (max-width:700px){
   .masthead{padding-top:28px;padding-bottom:24px}
   nav ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
   nav a{padding:9px 0;font-size:13px}
-  .lead,.row,.qs,.feature{grid-template-columns:minmax(0,1fr)}
+  .lead,.row,.qs,.feature,.ads{grid-template-columns:minmax(0,1fr)}
   .main,.col-l,.col-r{grid-column:1;grid-row:auto}
   .col-r{border-left:0;padding:20px 0 0;margin-top:20px}
   .col-l{padding-right:0}
