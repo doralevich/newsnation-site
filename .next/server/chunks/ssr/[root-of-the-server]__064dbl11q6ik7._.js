@@ -1,0 +1,3 @@
+module.exports=[90673,a=>{"use strict";a.i(7997),a.i(99475),a.i(95076);var b=a.i(52425);let c={contentType:"image/png",size:{width:64,height:64}};a.s(["default",0,async function(a){let{__metadata_id__:d,...e}=await a.params,f=(0,b.fillMetadataSegment)("/",e,"icon",!1);return[function(a){let b={alt:a.alt,type:a.contentType||"image/png",url:f+"?73d74b8832884ef6"},{size:c}=a;return c&&(b.sizes=`${c.width}x${c.height}`),b}(c)]}],90673)},91227,a=>{a.v(b=>Promise.all(["server/chunks/ssr/[externals]_next_dist_compiled_@vercel_og_index_node_01np1ap3ph7h4.js"].map(b=>a.l(b))).then(()=>b(21425)))},71107,function(a){a.n(a.i(90673))}];
+
+//# sourceMappingURL=%5Broot-of-the-server%5D__064dbl11q6ik7._.js.map

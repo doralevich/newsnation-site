@@ -1,0 +1,35 @@
+3:"$Sreact.fragment"
+4:"/_next/static/chunks/3-tnfsmfboyis.js"
+5:I[39756,["$4"],"default"]
+6:I[37457,["$4"],"default"]
+b:"/_next/static/chunks/3yoltntimrm7-.js"
+c:I[22016,["$b"],""]
+d:I[97367,["$4"],"OutletBoundary"]
+e:"$Sreact.suspense"
+12:"ViewportBoundary"
+13:I[97367,["$4"],"$12"]
+14:"MetadataBoundary"
+15:I[97367,["$4"],"$14"]
+16:I[27201,["$4"],"IconMark"]
+8:X
+8:C
+9:X
+9:300
+9:300
+9:C
+11:X
+11:C
+a:[["children",{"s":"__PAGE__","h":114850,"d":{"r":["$","$3","c",{"children":[[["$","header",null,{"className":"border-b border-line","children":["$","div",null,{"className":"mx-auto w-full px-4 sm:px-6 max-w-6xl py-10 sm:py-16","children":[null,["$","h1",null,{"className":"max-w-4xl font-display text-5xl font-bold leading-[0.98] tracking-tight sm:text-7xl","children":"Daily edition"}],["$","p",null,{"className":"mt-5 max-w-2xl text-xl text-muted","children":"One page each morning with the five stories that matter. It is also the email."}]]}]}],["$","div",null,{"className":"mx-auto w-full px-4 sm:px-6 max-w-6xl py-10","children":["$","ul",null,{"className":"divide-y divide-line rounded-card border border-line","children":[["$","li","2026-12-22",{"className":"p-5","children":[["$","p",null,{"className":"label text-muted","children":["Tuesday, December 22, 2026"," · SAMPLE"]}],["$","h2",null,{"className":"mt-1 font-display text-xl font-bold tracking-tight","children":["$","$Lc",null,{"href":"/edition/2026-12-22","className":"hover:text-primary","children":"Prices drop, a privacy default flips, and a scam to warn family about"}]}]]}],["$","li","2026-12-21",{"className":"p-5","children":[["$","p",null,{"className":"label text-muted","children":["Monday, December 21, 2026"," · SAMPLE"]}],["$","h2",null,{"className":"mt-1 font-display text-xl font-bold tracking-tight","children":["$","$Lc",null,{"href":"/edition/2026-12-21","className":"hover:text-primary","children":"Agents that click for you, AI in local search, and fake invoices"}]}]]}]]}]}]],null,["$","$Ld",null,{"children":["$","$e",null,{"name":"Next.MetadataOutlet","children":"$@f"}]}]]}],"p":"$@10","v":"$11","s":"$9"}}]]
+2:[["children",{"s":"edition","h":114754,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":"(site)","h":114690,"c":"$Q2"}]]
+18:X
+18:C
+1b:X
+1b:C
+0:{"t":{"t":{"s":"","h":114706,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L13",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#FFFFFF","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#0B1020","media":"(prefers-color-scheme: dark)"}]]}],["$","$L15",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$e",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Daily edition | NewsNation.ai"}],["$","meta","1",{"name":"description","content":"One page each morning with the five stories that matter."}],["$","link","2",{"rel":"canonical","href":"https://newsnation.ai/edition"}],["$","meta","3",{"property":"og:title","content":"Daily edition | NewsNation.ai"}],["$","meta","4",{"property":"og:description","content":"One page each morning with the five stories that matter."}],["$","meta","5",{"property":"og:site_name","content":"NewsNation.ai"}],["$","meta","6",{"property":"og:locale","content":"en_US"}],["$","meta","7",{"property":"og:image","content":"https://newsnation.ai/opengraph-image?97b730c274db3aaf"}],["$","meta","8",{"property":"og:image:type","content":"image/png"}],["$","meta","9",{"property":"og:image:width","content":"1200"}],["$","meta","10",{"property":"og:image:height","content":"630"}],["$","meta","11",{"property":"og:image:alt","content":"NewsNation.ai"}],["$","meta","12",{"property":"og:type","content":"website"}],["$","meta","13",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","14",{"name":"twitter:title","content":"Daily edition | NewsNation.ai"}],["$","meta","15",{"name":"twitter:description","content":"One page each morning with the five stories that matter."}],["$","meta","16",{"name":"twitter:image","content":"https://newsnation.ai/opengraph-image?97b730c274db3aaf"}],["$","meta","17",{"name":"twitter:image:alt","content":"NewsNation.ai"}],["$","meta","18",{"name":"twitter:image:type","content":"image/png"}],["$","meta","19",{"name":"twitter:image:width","content":"1200"}],["$","meta","20",{"name":"twitter:image:height","content":"630"}],["$","link","21",{"rel":"icon","href":"/icon?73d74b8832884ef6","type":"image/png","sizes":"64x64"}],["$","$L16","22",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@17","v":"$18","s":"$9"}},"u":"$@19","a":"$@1a","b":"tKvkxAHqwvgZRmRlvj-Pw","r":"$1b"}
+f:null
+19:false
+1a:[]
+7:"$undefined"
+17:"$undefined"
+10:"$undefined"

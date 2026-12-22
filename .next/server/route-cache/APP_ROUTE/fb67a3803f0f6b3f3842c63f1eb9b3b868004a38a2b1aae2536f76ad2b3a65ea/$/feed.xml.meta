@@ -1,0 +1,13 @@
+{
+  "headers": {
+    "cache-control": "public, max-age=300",
+    "content-type": "application/rss+xml; charset=utf-8",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/feed.xml/layout,_N_T_/feed.xml/route,_N_T_/feed.xml,content"
+  },
+  "status": 200,
+  "cacheControl": {
+    "revalidate": 60,
+    "expire": 3600
+  },
+  "routeCacheLastModified": 1797975937937
+}

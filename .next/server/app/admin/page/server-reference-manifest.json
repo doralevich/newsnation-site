@@ -1,0 +1,45 @@
+{
+  "node": {
+    "002724b58b9b60a78cb241120c8a87c99fdc34ff68": {
+      "workers": {
+        "app/admin/page": {
+          "moduleId": 61898,
+          "async": false
+        }
+      },
+      "exportedName": "loadSampleContent",
+      "filename": "app/admin/actions.ts"
+    },
+    "002e69de0f6af0b30f1e1ce64ae27af48bc498efa2": {
+      "workers": {
+        "app/admin/page": {
+          "moduleId": 61898,
+          "async": false
+        }
+      },
+      "exportedName": "signOut",
+      "filename": "app/admin/actions.ts"
+    },
+    "0066dd9a43967bc40550c61974ddcd81685fd4c421": {
+      "workers": {
+        "app/admin/page": {
+          "moduleId": 61898,
+          "async": false
+        }
+      },
+      "exportedName": "removeSampleContent",
+      "filename": "app/admin/actions.ts"
+    },
+    "605e990967fc1c5761ca7df8f4a54e8a69edab7194": {
+      "workers": {
+        "app/admin/page": {
+          "moduleId": 61898,
+          "async": false
+        }
+      },
+      "exportedName": "requestLink",
+      "filename": "app/admin/actions.ts"
+    }
+  },
+  "edge": {}
+}
