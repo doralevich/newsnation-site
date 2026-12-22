@@ -8,7 +8,7 @@ David decided on 2026-12-22 to keep the repository public.
 | # | Item | Where | Proposed answer |
 | --- | --- | --- | --- |
 | 1 | The newsnation-site repository is public. The brief, the prompts, the check rules, the planted-error test set and the scoring formula are readable by anyone. | GitHub | DECIDED: David keeps it public. Secrets stay in environment variables as CLAUDE.md already requires. Revisit before phase 4 if the test set or prompts should live somewhere private. |
-| 2 | Every push to `main` goes live on the production domain today. The brief says to merge a pull request per phase and also to keep the landing page live until launch. | README, phase 1 prompt | APPROVED: the landing page is on the `landing` branch. Still open: Vercel production must be pointed at `landing` before phase 1 merges. |
+| 2 | Every push to `main` goes live on the production domain. The brief says to merge a pull request per phase and also to keep the landing page live until launch. | README, phase 1 prompt | DECIDED: build on a long-lived `app` branch. `main` stays as the landing page until launch. |
 | 3 | The landing page exists twice: in newsnation-site, and generated from `landing-pages/` in the daves-design-studio repository. Edits to one do not reach the other. | Both repositories | newsnation-site is the only source from now on. Remove newsnation.ai from the generator in the other repository after launch. |
 | 4 | Cron times are given in New York time. Vercel timers run in UTC and do not follow daylight saving. | System 1 table | Timers fire in UTC on a short interval. Each job checks New York local time in code before doing work. |
 | 5 | "Hourly write and check" could run facts, a draft and an Opus check for several stories inside one function call and hit the function time limit. | System 1 | The hourly timer only queues work. A worker timer drains the jobs table one story step at a time. |
@@ -30,7 +30,6 @@ David decided on 2026-12-22 to keep the repository public.
 
 Before phase 1 can finish:
 
-- [ ] Approval of item 2 (branch and Vercel change for the landing page)
 - [ ] A new Supabase project for this site only. This costs money, so it needs a yes.
 - [ ] A second Vercel project for staging, password protected. Same.
 - [ ] The email addresses allowed into /admin
@@ -61,5 +60,4 @@ Before phase 6:
 
 ## 3. Decisions only David makes
 
-1. Item 2: how the landing page stays live during the build.
-2. Item 12: whether to soften the "who writes it" answer on the landing page now.
+1. Item 12: whether to soften the "who writes it" answer on the landing page now.

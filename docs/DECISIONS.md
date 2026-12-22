@@ -1,8 +1,13 @@
 # Decisions
 
 - 2026-12-22: The repository stays public (David).
-- 2026-12-22: The landing page moved to the `landing` branch, to be served by Vercel
-  production until launch (David approved). `main` is the new site.
+- 2026-12-22: The new site is built on a long-lived `app` branch (David approved).
+  `main` stays as the landing page and keeps serving production, so no Vercel
+  setting has to change. Each phase's pull request merges into `app`. At launch,
+  `app` merges into `main`. This replaces an earlier plan to serve the landing page
+  from a `landing` branch, which is now unused.
+- 2026-12-22: `vercel.json` on `app` sets the framework and output folder, because
+  the Vercel project itself is set up for the static landing page.
 - 2026-12-22: Next.js 16 with Cache Components, Tailwind 4, React 19. Session reads
   sit behind a Suspense boundary, as the framework's own guide directs.
 - 2026-12-22: Admin sign-in is a Supabase email link. The approved addresses come

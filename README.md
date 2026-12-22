@@ -3,8 +3,9 @@
 An automated AI and technology news site. The spec is `docs/BRIEF.md`, the plan is
 `docs/PLAN.md`, and the rules for working here are in `CLAUDE.md`.
 
-The landing page that the production domain serves until launch lives on the
-`landing` branch. This branch, `main`, is the new site.
+The new site is built on the `app` branch. `main` holds the landing page that the
+production domain serves until launch, and every push to `main` goes live. At
+launch, `app` merges into `main` in one step.
 
 ## Commands
 

@@ -1,7 +1,8 @@
 # Build plan
 
 Six phases from docs/BRIEF.md, broken into tasks. Each task names its test.
-A phase is done only when its "Done when" line passes. One pull request per phase.
+A phase is done only when its "Done when" line passes. One pull request per phase,
+merged into the `app` branch.
 Open questions and what David must supply are in docs/OPEN-ITEMS.md.
 
 Status: waiting for David's approval. No application code has been written.
@@ -10,7 +11,7 @@ Status: waiting for David's approval. No application code has been written.
 
 | # | Task | Test |
 | --- | --- | --- |
-| 1.1 | Move the landing page to a `landing` branch and repoint the Vercel production branch (after approval) | newsnation.ai still serves the landing page after `main` changes |
+| 1.1 | Create the long-lived `app` branch. `main` keeps the landing page until launch | The production domain still serves the landing page after phase 1 merges |
 | 1.2 | Scaffold Next.js 16, TypeScript strict, Tailwind 4, ESLint | `build`, `lint`, `typecheck` pass |
 | 1.3 | `config/site.ts`: name, domain, logo, colors, sponsors, model names, limits, held entities | A CI grep check finds no brand string outside config |
 | 1.4 | Supabase migrations for every table in the data model | Migrations apply cleanly to an empty database, twice |
@@ -102,7 +103,7 @@ Done when: seven days, at least 90% of drafts approved without a factual fix, co
 | 6.3 | Restore a backup once | Restored database matches |
 | 6.4 | Read-only status endpoint for the maintainer | Returns runs, costs, failed checks, source health and no secrets |
 | 6.5 | Draft the maintainer scheduled task and branch protection settings | Ready for David to switch on |
-| 6.6 | Stop. David confirms the legal answer, switches the domain and sets PUBLISH_MODE to auto | Not done by Claude Code |
+| 6.6 | Stop. David confirms the legal answer, merges `app` into `main` and sets PUBLISH_MODE to auto | Not done by Claude Code |
 
 Done when: legal answer received, off switch tested, silence alarm tested, David says go.
 
