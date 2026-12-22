@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://newsnation.ai/sitemap.xml
