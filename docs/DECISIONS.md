@@ -28,3 +28,7 @@
   in code.
 - 2026-12-22: A daily API cost cap of 10 dollars is set in the config as a starting
   value (the monthly cap divided by 30). Phase 4 sets it from measured cost.
+- 2026-12-22: Staging runs on its own Supabase project and its own Vercel project,
+  both named `newsnation-staging` (David approved the cost). The staging Vercel
+  project skips builds of `main` and `landing`, which hold the static landing page.
+  The production database will be a separate Supabase project, created before launch.

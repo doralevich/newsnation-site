@@ -28,5 +28,6 @@
 | 1.7 | Jobs do nothing when the off switch is on or settings are unreadable | Pass |
 | 1.8 | Unit 15 of 15, browser 12 of 12 at 375 and 1280 wide | Pass |
 | 1.9 | CI on pull requests, preview deploys | Pass, CI green and preview loads |
-| 1.9 | Staging project | Not done, needs a second Vercel project |
+| 1.9 | Staging project | Created (`newsnation-staging` on Vercel, behind Vercel login). First deploy comes when this phase merges into `app` |
+| 1.4 | Migration on the staging Supabase project | Pass: 17 tables, row level security on all 17, 9 read policies, no public write grants, settings seeded in review mode |
 | 1.10 | Dash check | Pass |
