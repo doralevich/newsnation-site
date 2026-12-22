@@ -1,0 +1,141 @@
+// Applies every migration twice to the database in DATABASE_URL, then checks
+// row level security as the public role. Needs a throwaway Postgres database.
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { Client } from "pg";
+
+const TABLES = [
+  "sources", "clusters", "items", "stories", "facts", "story_checks", "editions",
+  "topics", "story_topics", "tools", "prices", "glossary", "corrections",
+  "jobs", "runs", "costs", "settings",
+];
+// Tables the public may read, and how many of the seeded rows it should see.
+const PUBLIC_ROWS: Record<string, number> = {
+  stories: 1, facts: 1, corrections: 1, editions: 1, topics: 1,
+  story_topics: 1, tools: 1, prices: 1, glossary: 1,
+};
+
+let failures = 0;
+function check(name: string, ok: boolean, detail = "") {
+  console.log(`${ok ? "PASS" : "FAIL"}  ${name}${detail ? `  (${detail})` : ""}`);
+  if (!ok) failures += 1;
+}
+
+async function main() {
+  const url = process.env.DATABASE_URL;
+  if (!url) {
+    console.error("DATABASE_URL is not set. Point it at a throwaway Postgres database.");
+    process.exit(2);
+  }
+  const db = new Client({ connectionString: url });
+  await db.connect();
+
+  // Supabase provides these roles. A plain Postgres needs them created.
+  for (const role of ["anon", "authenticated"]) {
+    await db.query(
+      `do $$ begin if not exists (select 1 from pg_roles where rolname = '${role}') then create role ${role} nologin; end if; end $$`,
+    );
+  }
+
+  const dir = join(process.cwd(), "supabase", "migrations");
+  const files = readdirSync(dir).filter((f) => f.endsWith(".sql")).sort();
+  for (const pass of [1, 2]) {
+    for (const file of files) {
+      try {
+        await db.query(readFileSync(join(dir, file), "utf8"));
+        check(`migration ${file} applies, pass ${pass}`, true);
+      } catch (error) {
+        check(`migration ${file} applies, pass ${pass}`, false, String(error));
+      }
+    }
+  }
+
+  // Supabase grants the public roles broad table privileges and relies on row
+  // level security. Mirror that, so the test proves the policies do the work.
+  await db.query("grant usage on schema public to anon, authenticated");
+  await db.query("grant select on all tables in schema public to anon, authenticated");
+
+  const existing = await db.query(
+    "select tablename, rowsecurity from pg_tables where schemaname = 'public'",
+  );
+  for (const table of TABLES) {
+    const row = existing.rows.find((r) => r.tablename === table);
+    check(`table ${table} exists`, Boolean(row));
+    check(`table ${table} has row level security`, row?.rowsecurity === true);
+  }
+  const extra = existing.rows.filter((r) => !TABLES.includes(r.tablename));
+  check("no table is missing from the test list", extra.length === 0, extra.map((r) => r.tablename).join(","));
+
+  const settings = await db.query("select key, value from settings order by key");
+  check(
+    "settings seeded once, in review mode",
+    settings.rowCount === 2 &&
+      settings.rows.some((r) => r.key === "publish_mode" && r.value === "review"),
+  );
+
+  // Seed one published and one unpublished row of everything.
+  await db.query("begin");
+  const src = await db.query("insert into sources (name, tier) values ('Test source', 1) returning id");
+  const sourceId = src.rows[0].id;
+  await db.query("insert into items (source_id, headline, url, fingerprint) values ($1, 'h', 'https://example.com/a', 'fp-test')", [sourceId]);
+  const story = (status: string, slug: string) =>
+    db.query(
+      "insert into stories (slug, category, headline, short_version, what_changed, does_it_matter, what_to_do, status) values ($1, 'tech', 'Headline', 's', 'w', 'd', 'a', $2) returning id",
+      [slug, status],
+    );
+  const pub = (await story("published", "pub")).rows[0].id;
+  const draft = (await story("draft", "draft")).rows[0].id;
+  await story("held", "held");
+  for (const id of [pub, draft]) {
+    await db.query("insert into facts (story_id, statement, source_url, supporting_words) values ($1, 'f', 'https://example.com', 'w')", [id]);
+    await db.query("insert into corrections (story_id, note) values ($1, 'n')", [id]);
+    await db.query("insert into story_checks (story_id, story_version, check_name, passed) values ($1, 1, 'c', true)", [id]);
+  }
+  await db.query("insert into editions (edition_date, title, status) values ('2026-01-01', 't', 'published'), ('2026-01-02', 't', 'draft')");
+  const topics = await db.query("insert into topics (slug, name, published) values ('on', 'On', true), ('off', 'Off', false) returning id");
+  await db.query("insert into story_topics (story_id, topic_id) values ($1, $2), ($3, $2)", [pub, topics.rows[0].id, draft]);
+  await db.query("insert into tools (slug, name, what_it_does, url, published) values ('on', 'On', 'x', 'https://example.com', true), ('off', 'Off', 'x', 'https://example.com', false)");
+  await db.query("insert into prices (vendor, plan, unit, amount_usd, source_url, effective_from, published) values ('v', 'p', 'u', 1, 'https://example.com', '2026-01-01', true), ('v', 'p2', 'u', 1, 'https://example.com', '2026-01-01', false)");
+  await db.query("insert into glossary (slug, term, definition, published) values ('on', 'On', 'd', true), ('off', 'Off', 'd', false)");
+  await db.query("insert into jobs (kind) values ('test')");
+  await db.query("insert into runs (job_name, status) values ('test', 'done')");
+  await db.query("insert into costs (step, model) values ('test', 'test')");
+  await db.query("insert into clusters default values");
+
+  for (const role of ["anon", "authenticated"]) {
+    await db.query(`set local role ${role}`);
+    for (const table of TABLES) {
+      const expected = PUBLIC_ROWS[table] ?? 0;
+      const seen = await db.query(`select count(*)::int as n from ${table}`);
+      check(`${role} sees ${expected} row(s) in ${table}`, seen.rows[0].n === expected, `saw ${seen.rows[0].n}`);
+    }
+    for (const sql of [
+      "insert into settings (key, value) values ('x', 'true')",
+      "update settings set value = '\"auto\"' where key = 'publish_mode'",
+      "update stories set status = 'published'",
+      "delete from stories",
+      "insert into stories (slug, category, headline, short_version, what_changed, does_it_matter, what_to_do, status) values ('evil', 'tech', 'h', 's', 'w', 'd', 'a', 'published')",
+    ]) {
+      await db.query("savepoint attempt");
+      let denied = false;
+      try {
+        await db.query(sql);
+      } catch {
+        denied = true;
+      }
+      await db.query("rollback to savepoint attempt");
+      check(`${role} cannot run: ${sql.slice(0, 40)}`, denied);
+    }
+    await db.query("reset role");
+  }
+  await db.query("rollback");
+  await db.end();
+
+  console.log(failures === 0 ? "\nAll database checks passed." : `\n${failures} database check(s) failed.`);
+  process.exit(failures === 0 ? 0 : 1);
+}
+
+main().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});
