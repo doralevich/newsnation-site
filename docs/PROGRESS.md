@@ -4,15 +4,16 @@
 - 2026-12-22: Kickoff. Brief, CLAUDE.md, plan and open items merged.
 - 2026-12-22: `app` branch created for the build. `main` keeps serving the landing page.
 - 2026-12-22: Phase 1 code, tasks 1.2 to 1.10 (see test results).
+- 2026-12-22: Phase 1 finished. Staging is live on its own Vercel and Supabase projects, and David confirmed the approved-address sign-in works there.
+- 2026-12-22: Phase 2 code, tasks 2.1 to 2.14 (see test results). Waiting for David to approve the look.
 
 ## Next
-- Finish phase 1: task 1.9 staging and the sign-in test, both waiting on accounts.
-- Phase 2.
+- David reviews the design on the pull request preview.
+- Load the sample set into the staging database from the admin page, after this phase merges.
+- Phase 3, after David says go.
 
 ## Blocked
-- 1.4, 1.5 on the real database: no Supabase project for this site yet (costs money).
-- 1.6: "approved email gets in" cannot be tested without that project.
-- 1.9: no staging Vercel project yet (costs money).
+- Nothing. Open questions are in OPEN-ITEMS.md.
 
 ## Test results, phase 1 (2026-12-22, local)
 
@@ -24,10 +25,38 @@
 | 1.4 | Migrations apply twice to an empty Postgres 16 | Pass |
 | 1.5 | Public roles see published rows only and cannot write. 82 database checks | Pass |
 | 1.6 | Signed-out and unapproved visitors are refused (browser tests, unit tests) | Pass |
-| 1.6 | Approved email gets in | Not run, needs the Supabase project |
+| 1.6 | Approved email gets in | Pass, David signed in on staging |
 | 1.7 | Jobs do nothing when the off switch is on or settings are unreadable | Pass |
 | 1.8 | Unit 15 of 15, browser 12 of 12 at 375 and 1280 wide | Pass |
 | 1.9 | CI on pull requests, preview deploys | Pass, CI green and preview loads |
 | 1.9 | Staging project | Created (`newsnation-staging` on Vercel, behind Vercel login). First deploy comes when this phase merges into `app` |
 | 1.4 | Migration on the staging Supabase project | Pass: 17 tables, row level security on all 17, 9 read policies, no public write grants, settings seeded in review mode |
 | 1.10 | Dash check | Pass |
+
+## Test results, phase 2 (2026-12-22, local)
+
+| Task | Test | Result |
+| --- | --- | --- |
+| 2.1 | Contrast: 14 text and background pairs plus every category label, light and dark, at AA | Pass |
+| 2.2 | Cover and social card headline layout over 23 headlines, no overflow | Pass |
+| 2.3 | Header, sponsor line and footer on all 27 routes, at 375 and 1280 wide | Pass |
+| 2.4 | Home page in brief order. Screenshots at 375, 768, 1280 and 1536, light and dark, no sideways scroll | Pass |
+| 2.5 | Story page complete with JavaScript off | Pass |
+| 2.6 | Category, topic and edition pages load. Thin topics are noindex | Pass |
+| 2.7 | Tools and prices show "Last checked" on every row | Pass |
+| 2.8 | Search: results, empty state, form. Postgres full text search in the database test | Pass |
+| 2.9 | Eight trust pages return 200 with no filler text. Privacy and Terms marked DRAFT | Pass |
+| 2.10 | Sponsor cards say Advertisement above the headline, links are rel sponsored with tracking tags | Pass |
+| 2.11 | RSS, sitemap, news sitemap, article markup, social cards (unit and browser tests) | Pass |
+| 2.11 | Outside validators (W3C feed, Google rich results) | Not run, they need a public address |
+| 2.12 | Signup shows a confirmation, with and without JavaScript | Pass |
+| 2.13 | 20 sample stories, none indexable. The build stops if one could be | Pass |
+| 2.14 | Lighthouse on home and a story page: performance 99 to 100, accessibility 100, best practices 100, LCP 1.1 s and 0.9 s, layout shift 0 | Pass |
+| 2.14 | Lighthouse SEO score | 63 to 66 by design: the site is closed to search engines until launch |
+| All | Unit 63 of 63, browser 90 of 90, database 93 of 93, lint, typecheck, brand and dash checks, build | Pass |
+| 2.13 | Migration 0002 on the staging Supabase project | Pass: sample flags on 5 tables, the sample rule on stories, `subscribers` with row level security and no public policy |
+
+Design revision, 2026-12-22: cover art removed, serif headlines, real photographs
+on every sample story, sponsor line in the footer. Migration 0003 applied to
+staging. Local checks on this revision: unit 64 of 64, browser 92 of 92, database
+test passed, brand, dash and sample checks passed.

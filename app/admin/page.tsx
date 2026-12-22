@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { requireAdmin } from "@/lib/auth";
 import { loadSettings } from "@/lib/load-settings";
 import { signOut } from "./actions";
+import { ContentTools } from "./content-tools";
 
 export const metadata: Metadata = { title: "Admin", robots: { index: false, follow: false } };
 
@@ -18,6 +19,7 @@ async function Dashboard() {
         <dt>Publish mode</dt>
         <dd>{settings.publishMode}</dd>
       </dl>
+      <ContentTools />
       <form action={signOut}>
         <button className="rounded-xl border border-line px-4 py-2 text-sm" type="submit">Sign out</button>
       </form>

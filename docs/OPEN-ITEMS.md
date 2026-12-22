@@ -34,6 +34,12 @@ Before phase 1 can finish:
 - [ ] A second Vercel project for staging, password protected. Same.
 - [ ] The email addresses allowed into /admin
 
+Before the phase 2 look is final:
+
+- [ ] A Pexels key saved as a secret, so new stories can get a photograph automatically
+- [ ] Approve or rewrite the two sponsor ad texts in `config/site.ts`
+- [ ] A contact email address for the site (the contact page points to the publisher's website for now)
+
 Before phase 3:
 
 - [ ] A contact address for the crawler user agent, for example bot@newsnation.ai
