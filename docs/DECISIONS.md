@@ -70,3 +70,8 @@
   the footer, and the ownership statement was shortened. It still states the
   common ownership on every page. The brief's footer wording and its "sponsor
   strip first" order are superseded by this.
+- 2026-12-22: David approved Pexels as the source of story photographs. Stories
+  now carry an optional image (address, description, credit), added by migration
+  0003. The 20 sample photographs are stored in `public/photos` and were picked by
+  hand. Finding a photograph for each new story automatically needs a Pexels key,
+  which is not saved yet, so that part waits for the pipeline phases.

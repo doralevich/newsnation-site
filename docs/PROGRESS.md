@@ -55,3 +55,8 @@
 | 2.14 | Lighthouse SEO score | 63 to 66 by design: the site is closed to search engines until launch |
 | All | Unit 63 of 63, browser 90 of 90, database 93 of 93, lint, typecheck, brand and dash checks, build | Pass |
 | 2.13 | Migration 0002 on the staging Supabase project | Pass: sample flags on 5 tables, the sample rule on stories, `subscribers` with row level security and no public policy |
+
+Design revision, 2026-12-22: cover art removed, serif headlines, real photographs
+on every sample story, sponsor line in the footer. Migration 0003 applied to
+staging. Local checks on this revision: unit 64 of 64, browser 92 of 92, database
+test passed, brand, dash and sample checks passed.

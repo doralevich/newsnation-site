@@ -54,6 +54,7 @@ test.describe("with JavaScript turned off", () => {
   test("a story page shows everything", async ({ page }) => {
     await page.goto(storyUrl);
     await expect(page.locator("h1")).toHaveText(story.headline);
+    await expect(page.getByTestId("photo").first()).toBeVisible();
     for (const heading of ["What changed", "Does it matter to you", "What to do this week", "Sources"]) {
       await expect(page.getByRole("heading", { name: heading, exact: true })).toBeVisible();
     }
@@ -152,4 +153,16 @@ test("a story has its own social card", async ({ page, request }) => {
   const image = await page.locator('meta[property="og:image"]').getAttribute("content");
   const card = await request.get(new URL(image ?? "").pathname);
   expect(card.headers()["content-type"]).toContain("image/png");
+});
+
+test("the home page shows real photographs that load", async ({ page }) => {
+  await page.goto("/");
+  const photos = page.locator('[data-testid="photo"] img');
+  expect(await photos.count()).toBeGreaterThan(8);
+  const lead = photos.first();
+  await expect(lead).toBeVisible();
+  await expect.poll(() => lead.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
+  for (const alt of await photos.evaluateAll((imgs) => imgs.map((img) => img.getAttribute("alt")))) {
+    expect((alt ?? "").length).toBeGreaterThan(10);
+  }
 });

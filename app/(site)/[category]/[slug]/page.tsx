@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { pickSponsor, SponsorCard } from "@/components/sponsor";
-import { StoryGrid } from "@/components/story-card";
+import { Photo, StoryGrid } from "@/components/story-card";
 import { Corrections, Prose, SourcesBox, Stamp } from "@/components/story-parts";
 import { CategoryLabel, Container, SampleNote } from "@/components/ui";
 import { getSnapshot, getStory, isStoryCategory, relatedStories, storyPath, termsIn, topicsOf } from "@/lib/content";
@@ -71,6 +71,12 @@ export default async function StoryPage({ params }: Props) {
           <div className="border-y border-line py-3">
             <Stamp story={story} />
           </div>
+          {story.image ? (
+            <figure>
+              <Photo image={story.image} shape="wide" sizes="(min-width: 768px) 768px, 100vw" priority />
+              <figcaption className="label mt-2 text-muted">Photo: {story.image.credit}</figcaption>
+            </figure>
+          ) : null}
         </header>
 
         <section aria-labelledby="what-changed">

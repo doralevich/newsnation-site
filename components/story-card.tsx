@@ -1,6 +1,7 @@
+import Image from "next/image";
 import Link from "next/link";
 import { storyPath } from "@/lib/content";
-import type { Story } from "@/lib/content/types";
+import type { Story, StoryImage } from "@/lib/content/types";
 import { shortDate } from "@/lib/format";
 import { CategoryLabel } from "./ui";
 
@@ -17,11 +18,49 @@ function Meta({ story }: { story: Story }) {
   );
 }
 
-// A story in a grid: a rule, a label, a headline and one line of context.
+const SHAPES = { wide: "aspect-[16/9]", card: "aspect-[3/2]", square: "aspect-square" } as const;
+
+// A story photograph, cropped to a fixed shape so the page never jumps.
+export function Photo({
+  image,
+  shape = "card",
+  sizes,
+  priority = false,
+  className = "",
+}: {
+  image: StoryImage;
+  shape?: keyof typeof SHAPES;
+  sizes: string;
+  priority?: boolean;
+  className?: string;
+}) {
+  return (
+    <div className={`relative overflow-hidden bg-paper-alt ${SHAPES[shape]} ${className}`} data-testid="photo">
+      <Image
+        src={image.src}
+        alt={image.alt}
+        fill
+        sizes={sizes}
+        priority={priority}
+        className="object-cover transition-transform duration-200 group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+      />
+    </div>
+  );
+}
+
+// A story in a grid: a photograph, a label, a headline and one line of context.
 export function StoryCard({ story, level = "h3", size = "md" }: { story: Story; level?: "h2" | "h3"; size?: "md" | "lg" }) {
   const Heading = level;
   return (
-    <article className="group relative flex h-full flex-col gap-3 border-t border-ink pt-4">
+    <article className={`group relative flex h-full flex-col gap-3 ${story.image ? "" : "border-t border-ink pt-4"}`}>
+      {story.image ? (
+        <Photo
+          image={story.image}
+          shape={size === "lg" ? "wide" : "card"}
+          sizes={size === "lg" ? "(min-width: 1024px) 760px, 100vw" : "(min-width: 1024px) 370px, (min-width: 640px) 50vw, 100vw"}
+          className="mb-1"
+        />
+      ) : null}
       <div className="relative z-10 w-fit">
         <CategoryLabel slug={story.category} />
       </div>
@@ -35,6 +74,49 @@ export function StoryCard({ story, level = "h3", size = "md" }: { story: Story; 
         <Meta story={story} />
       </div>
     </article>
+  );
+}
+
+// A headline beside a small photograph, for the side of a feature row.
+export function StoryBrief({ story, level = "h3" }: { story: Story; level?: "h2" | "h3" }) {
+  const Heading = level;
+  return (
+    <article className="group relative flex gap-4">
+      <div className="flex min-w-0 flex-1 flex-col gap-2">
+        <div className="relative z-10 w-fit">
+          <CategoryLabel slug={story.category} />
+        </div>
+        <Heading className="font-display text-xl font-bold leading-[1.15] tracking-tight">
+          <Link href={storyPath(story)} className="after:absolute after:inset-0 group-hover:text-primary">
+            {story.headline}
+          </Link>
+        </Heading>
+        <Meta story={story} />
+      </div>
+      {story.image ? <Photo image={story.image} shape="square" sizes="112px" className="w-24 shrink-0 self-start sm:w-28" /> : null}
+    </article>
+  );
+}
+
+// One large story with two smaller ones beside it.
+export function FeatureRow({ stories, flip = false }: { stories: Story[]; flip?: boolean }) {
+  const [first, ...others] = stories;
+  if (!first) return null;
+  return (
+    <div className="grid gap-x-10 gap-y-8 lg:grid-cols-3">
+      <div className={`lg:col-span-2 ${flip ? "lg:order-2" : ""}`}>
+        <StoryCard story={first} size="lg" />
+      </div>
+      {others.length > 0 ? (
+        <ul className="flex flex-col divide-y divide-line">
+          {others.map((story) => (
+            <li key={story.slug} className="py-6 first:pt-0 last:pb-0">
+              <StoryBrief story={story} />
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </div>
   );
 }
 

@@ -91,3 +91,18 @@ describe("sample content", () => {
     for (const c of storyCategories()) expect(sampleStories.some((s) => s.category === c.slug), c.slug).toBe(true);
   });
 });
+
+describe("story photographs", () => {
+  it("gives every sample story a photograph with a description and a credit", () => {
+    for (const story of sampleStories) {
+      expect(story.image, story.slug).not.toBeNull();
+      expect(story.image?.alt.length, story.slug).toBeGreaterThan(10);
+      expect(story.image?.credit.length, story.slug).toBeGreaterThan(0);
+    }
+  });
+
+  it("uses a different photograph for every sample story", () => {
+    const files = sampleStories.map((story) => story.image?.src);
+    expect(new Set(files).size).toBe(files.length);
+  });
+});

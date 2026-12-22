@@ -4,6 +4,10 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  images: {
+    // Story photographs come from our own files or from the photo library.
+    remotePatterns: [{ protocol: "https", hostname: "images.pexels.com" }],
+  },
   turbopack: {
     rules: {
       "*.css": {

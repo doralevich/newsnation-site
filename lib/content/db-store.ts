@@ -12,7 +12,7 @@ export function publicClient(): SupabaseClient | null {
 }
 
 const STORY_COLUMNS =
-  "id, slug, category, headline, short_version, what_changed, does_it_matter, what_to_do, sources, is_sample, noindex, reviewed_by, published_at, updated_at, story_topics(topics(slug)), corrections(note, reason, corrected_at)";
+  "id, slug, category, headline, short_version, what_changed, does_it_matter, what_to_do, sources, image_url, image_alt, image_credit, is_sample, noindex, reviewed_by, published_at, updated_at, story_topics(topics(slug)), corrections(note, reason, corrected_at)";
 
 type StoryRow = {
   id: string;
@@ -24,6 +24,9 @@ type StoryRow = {
   does_it_matter: string;
   what_to_do: string;
   sources: Source[] | null;
+  image_url: string | null;
+  image_alt: string | null;
+  image_credit: string | null;
   is_sample: boolean;
   noindex: boolean;
   reviewed_by: string | null;
@@ -53,6 +56,7 @@ function toStory(row: StoryRow): Story {
     doesItMatter: row.does_it_matter,
     whatToDo: row.what_to_do,
     sources: row.sources ?? [],
+    image: row.image_url ? { src: row.image_url, alt: row.image_alt ?? "", credit: row.image_credit ?? "" } : null,
     isSample: row.is_sample,
     noindex: row.noindex || row.is_sample,
     reviewedBy: row.reviewed_by,

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { FilterList } from "@/components/filter-list";
 import { NewsletterBlock } from "@/components/newsletter-block";
 import { SponsorCard } from "@/components/sponsor";
-import { SampleTag, StoryGrid, StoryRow } from "@/components/story-card";
+import { FeatureRow, Photo, SampleTag, StoryRow } from "@/components/story-card";
 import { CategoryLabel, Container, EmptyState, SampleNote, SectionHeading } from "@/components/ui";
 import { categoryBySlug, site, storyCategories } from "@/config/site";
 import { editionStories, getSnapshot, hasSamples, latestEdition, leadStory, storiesIn, storyPath } from "@/lib/content";
@@ -31,7 +31,8 @@ export default async function Home() {
       <Container className="grid gap-x-12 gap-y-10 py-8 lg:grid-cols-3 lg:py-12">
         <section aria-label="Lead story" className="lg:col-span-2">
           {lead ? (
-            <article className="relative flex h-full flex-col gap-5 border-t-4 border-ink pt-5">
+            <article className="group relative flex h-full flex-col gap-5">
+              {lead.image ? <Photo image={lead.image} shape="wide" sizes="(min-width: 1024px) 760px, 100vw" priority /> : null}
               <p className="label flex flex-wrap items-center gap-x-4 gap-y-1 text-muted">
                 <span className="relative z-10">
                   <CategoryLabel slug={lead.category} />
@@ -39,16 +40,12 @@ export default async function Home() {
                 <time dateTime={lead.publishedAt}>{shortDate(lead.publishedAt)}</time>
                 {lead.isSample ? <SampleTag /> : null}
               </p>
-              <h2 className="font-display text-5xl font-bold leading-[0.98] tracking-tight sm:text-7xl">
-                <Link href={storyPath(lead)} className="after:absolute after:inset-0 hover:text-primary">
+              <h2 className="font-display text-4xl font-bold leading-[1.02] tracking-tight sm:text-6xl">
+                <Link href={storyPath(lead)} className="after:absolute after:inset-0 group-hover:text-primary">
                   {lead.headline}
                 </Link>
               </h2>
-              <p className="max-w-2xl text-xl leading-snug text-muted sm:text-2xl">{lead.shortVersion}</p>
-              <p className="max-w-2xl border-l-4 border-primary pl-4 text-lg">
-                <span className="label mb-1 block font-medium uppercase text-muted">What to do this week</span>
-                {lead.whatToDo}
-              </p>
+              <p className="max-w-2xl text-xl leading-snug text-muted">{lead.shortVersion}</p>
             </article>
           ) : (
             <EmptyState>No stories are published yet.</EmptyState>
@@ -116,9 +113,10 @@ export default async function Home() {
             </div>
             <ul className="grid gap-6 sm:grid-cols-2 lg:col-span-2">
               {ignoring.map((story) => (
-                <li key={story.slug} className="border-t border-paper/50 pt-4">
+                <li key={story.slug} className="group relative">
+                  {story.image ? <Photo image={story.image} sizes="(min-width: 1024px) 370px, (min-width: 640px) 50vw, 100vw" className="mb-4" /> : null}
                   <h3 className="font-display text-2xl font-bold leading-[1.15] tracking-tight">
-                    <Link href={storyPath(story)} className="hover:underline">
+                    <Link href={storyPath(story)} className="after:absolute after:inset-0 hover:underline">
                       {story.headline}
                     </Link>
                   </h3>
@@ -134,14 +132,14 @@ export default async function Home() {
         </section>
       ) : null}
 
-      <Container className="space-y-14 py-12">
-        {rows.map((category) => {
+      <Container className="space-y-16 py-14">
+        {rows.map((category, index) => {
           const stories = storiesIn(snapshot, category.slug).slice(0, 3);
           if (stories.length === 0) return null;
           return (
             <section key={category.slug} aria-label={category.name}>
               <SectionHeading title={category.name} href={`/${category.slug}`} linkLabel="All stories" />
-              <StoryGrid stories={stories} />
+              <FeatureRow stories={stories} flip={index % 2 === 1} />
             </section>
           );
         })}

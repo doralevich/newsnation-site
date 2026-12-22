@@ -2,6 +2,9 @@ export type Source = { outlet: string; title: string; url: string };
 
 export type Correction = { note: string; reason: string | null; correctedAt: string };
 
+// A photograph for a story. The credit names the source of the picture.
+export type StoryImage = { src: string; alt: string; credit: string };
+
 export type Story = {
   slug: string;
   category: string;
@@ -11,6 +14,7 @@ export type Story = {
   doesItMatter: string;
   whatToDo: string;
   sources: Source[];
+  image: StoryImage | null;
   isSample: boolean;
   noindex: boolean;
   reviewedBy: string | null;

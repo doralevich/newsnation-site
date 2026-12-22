@@ -26,6 +26,7 @@ function sample(d: Draft): Story {
 export const sampleStories: Story[] = [
   sample({
     slug: "example-labs-atlas-4-reads-spreadsheets-s01",
+    image: { src: "/photos/s01.jpg", alt: "A hand writes in a notebook beside printed charts and a laptop", credit: "Pexels" },
     category: "models-tools",
     headline: "Example Labs ships Atlas 4, which reads whole spreadsheets",
     shortVersion: "Atlas 4 can open a full workbook and answer questions about it, on every paid plan.",
@@ -44,6 +45,7 @@ export const sampleStories: Story[] = [
   }),
   sample({
     slug: "harbor-assistant-adds-voice-notes-s02",
+    image: { src: "/photos/s02.jpg", alt: "A person works on a laptop at a white desk, seen from above", credit: "Pexels" },
     category: "models-tools",
     headline: "Harbor adds voice notes that turn into task lists",
     shortVersion: "Northgate's Harbor app now turns a spoken note into a dated to-do list.",
@@ -62,6 +64,7 @@ export const sampleStories: Story[] = [
   }),
   sample({
     slug: "samplesoft-adds-draft-button-to-mail-s03",
+    image: { src: "/photos/s03.jpg", alt: "A person at a round table uses a phone and a laptop", credit: "Pexels" },
     category: "models-tools",
     headline: "Samplesoft puts a draft button in its mail app for all plans",
     shortVersion: "Every Samplesoft Mail plan now has a button that drafts a reply from the thread.",
@@ -80,6 +83,7 @@ export const sampleStories: Story[] = [
   }),
   sample({
     slug: "dental-group-agent-books-appointments-s04",
+    image: { src: "/photos/s04.jpg", alt: "Colleagues shake hands across a meeting table", credit: "Pexels" },
     category: "agents",
     headline: "A dental group let an AI agent book visits. No-shows fell",
     shortVersion: "A twelve-office dental group reports fewer missed visits after an agent took over booking texts.",
@@ -98,6 +102,7 @@ export const sampleStories: Story[] = [
   }),
   sample({
     slug: "atlas-agents-can-now-use-your-browser-s05",
+    image: { src: "/photos/s05.jpg", alt: "Hands type on a laptop in front of two monitors", credit: "Pexels" },
     category: "agents",
     headline: "Atlas agents can now click through websites for you",
     shortVersion: "Example Labs added a mode that lets Atlas fill in web forms while you watch.",
@@ -116,6 +121,7 @@ export const sampleStories: Story[] = [
   }),
   sample({
     slug: "follow-up-agent-doubles-quote-replies-s06",
+    image: { src: "/photos/s06.jpg", alt: "A team works on laptops and tablets around a wooden table, seen from above", credit: "Pexels" },
     category: "agents",
     headline: "A follow-up agent doubled replies to stale quotes, one firm says",
     shortVersion: "A roofing firm says an agent that nudges old quotes got twice as many answers as staff did.",
@@ -134,6 +140,7 @@ export const sampleStories: Story[] = [
   }),
   sample({
     slug: "example-labs-cuts-atlas-api-price-s07",
+    image: { src: "/photos/s07.jpg", alt: "A person counts dollar bills", credit: "Pexels" },
     category: "costs",
     headline: "Example Labs cuts Atlas usage prices by a third",
     shortVersion: "Atlas 4 costs $2 per million input tokens from January 1, down from $3.",
@@ -152,6 +159,7 @@ export const sampleStories: Story[] = [
   }),
   sample({
     slug: "harbor-team-plan-rises-to-30-dollars-s08",
+    image: { src: "/photos/s08.jpg", alt: "A person checks a phone next to a laptop and printed charts", credit: "Pexels" },
     category: "costs",
     headline: "Harbor's team plan rises to $30 a seat in February",
     shortVersion: "Northgate is raising its team plan from $25 to $30 per person each month.",
@@ -169,6 +177,7 @@ export const sampleStories: Story[] = [
   }),
   sample({
     slug: "when-usage-billing-beats-a-flat-plan-s09",
+    image: { src: "/photos/s09.jpg", alt: "A hand points a pen at printed bar charts", credit: "Pexels" },
     category: "costs",
     headline: "When paying by usage beats a flat AI plan",
     shortVersion: "Light users often overpay on flat plans. A quick count shows which side you are on.",
@@ -187,6 +196,7 @@ export const sampleStories: Story[] = [
   }),
   sample({
     slug: "samplesoft-changes-default-data-setting-s10",
+    image: { src: "/photos/s10.jpg", alt: "Lines of code projected across a woman's face", credit: "Pexels" },
     category: "privacy-risk",
     headline: "Samplesoft will use personal files for training unless you opt out",
     shortVersion: "Personal Samplesoft accounts are opted in to model training from January 15.",
@@ -213,6 +223,7 @@ export const sampleStories: Story[] = [
   }),
   sample({
     slug: "fake-invoice-emails-copy-real-vendors-s11",
+    image: { src: "/photos/s11.jpg", alt: "A dark monitor filled with rows of system text", credit: "Pexels" },
     category: "privacy-risk",
     headline: "Fake invoice emails now copy your real vendors' wording",
     shortVersion: "Scammers are using AI to match the tone and layout of invoices from suppliers you know.",
@@ -230,6 +241,7 @@ export const sampleStories: Story[] = [
   }),
   sample({
     slug: "state-bill-would-require-ai-labels-s12",
+    image: { src: "/photos/s12.jpg", alt: "A man studies a chess board across from a robot arm", credit: "Pexels" },
     category: "privacy-risk",
     headline: "A state bill would require labels on AI customer service",
     shortVersion: "A proposed law would make businesses tell customers when they are talking to an AI.",
@@ -247,6 +259,7 @@ export const sampleStories: Story[] = [
   }),
   sample({
     slug: "demo-search-shows-ai-answers-for-local-s13",
+    image: { src: "/photos/s13.jpg", alt: "Two women look at a laptop screen together", credit: "Pexels" },
     category: "search-marketing",
     headline: "Demo Search now shows AI answers above local results",
     shortVersion: "Searches such as plumber near me now start with an AI summary that names three businesses.",
@@ -265,6 +278,7 @@ export const sampleStories: Story[] = [
   }),
   sample({
     slug: "assistants-send-more-visitors-than-social-s14",
+    image: { src: "/photos/s14.jpg", alt: "A team reviews printed charts around a table, seen from above", credit: "Pexels" },
     category: "search-marketing",
     headline: "AI assistants now send more visitors than social for some sites",
     shortVersion: "One study of 500 small business sites found assistants passed social media as a traffic source.",
@@ -282,6 +296,7 @@ export const sampleStories: Story[] = [
   }),
   sample({
     slug: "benchmark-record-changes-nothing-s15",
+    image: { src: "/photos/s15.jpg", alt: "A robot hand and a human hand reach toward each other", credit: "Pexels" },
     category: "worth-ignoring",
     headline: "A new benchmark record that changes nothing for your business",
     shortVersion: "Example Labs topped a coding test by two points. Your work will not feel the difference.",
@@ -299,6 +314,7 @@ export const sampleStories: Story[] = [
   }),
   sample({
     slug: "ai-pin-gadget-is-not-for-you-yet-s16",
+    image: { src: "/photos/s16.jpg", alt: "A small white robot with large round eyes", credit: "Pexels" },
     category: "worth-ignoring",
     headline: "The $499 AI badge everyone is posting about is not for you yet",
     shortVersion: "A wearable assistant launched to loud praise. It does less than the phone in your pocket.",
@@ -316,6 +332,7 @@ export const sampleStories: Story[] = [
   }),
   sample({
     slug: "placeholder-phone-runs-ai-offline-s17",
+    image: { src: "/photos/s17.jpg", alt: "A close view of a computer motherboard and its processor socket", credit: "Pexels" },
     category: "tech",
     headline: "Placeholder's new phone runs its assistant with no signal",
     shortVersion: "The P9 phone handles summaries and translation on the device, without sending data out.",
@@ -333,6 +350,7 @@ export const sampleStories: Story[] = [
   }),
   sample({
     slug: "samplesoft-ends-support-for-office-2019-s18",
+    image: { src: "/photos/s18.jpg", alt: "A desk with two monitors lit in blue light", credit: "Pexels" },
     category: "tech",
     headline: "Samplesoft ends security fixes for Office 2019 in March",
     shortVersion: "Office 2019 stops getting security updates on March 31. It will keep running.",
@@ -350,6 +368,7 @@ export const sampleStories: Story[] = [
   }),
   sample({
     slug: "voice-clone-calls-pretend-to-be-family-s19",
+    image: { src: "/photos/s19.jpg", alt: "A woman stands in front of projected code", credit: "Pexels" },
     category: "everyday",
     headline: "Scam calls now copy a family member's voice. Set a code word",
     shortVersion: "A few seconds of audio from social media is enough to fake a voice on the phone.",
@@ -367,6 +386,7 @@ export const sampleStories: Story[] = [
   }),
   sample({
     slug: "three-phone-settings-worth-changing-s20",
+    image: { src: "/photos/s20.jpg", alt: "A man repairs a small device at a lit workbench", credit: "Pexels" },
     category: "everyday",
     headline: "Three phone settings worth changing before the holidays",
     shortVersion: "Ten minutes in settings makes your phone harder to break into and quieter.",
