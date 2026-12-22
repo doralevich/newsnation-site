@@ -1,7 +1,0 @@
-{
-  "version": 3,
-  "sources": [],
-  "sections": [
-    {"offset": {"line": 0, "column": 39}, "map": {"version":3,"sources":["../../../../.next-internal/server/app/%28site%29/%5Bcategory%5D/%5Bslug%5D/page/actions.mjs%20%28server%20actions%20loader%29"],"sourcesContent":["export {$$RSC_SERVER_CACHE_0 as '803fd871b49fd35b5276ba0fc26eb9bd6b7772aae2'} from 'ACTIONS_MODULE0'\nexport {$$RSC_SERVER_CACHE_1 as 'c047079a40006db399723f85aa0756071ca181e519'} from 'ACTIONS_MODULE0'\n"],"names":[],"mappings":"AAAA,IAAA,EAAA,EAAA,CAAA,CAAA"}},
-    {"offset": {"line": 0, "column": 163}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}}]
-}
