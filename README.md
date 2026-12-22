@@ -1,6 +1,7 @@
-# newsnation.ai
+# newsnation.ai landing page
 
-Single-page landing site for https://newsnation.ai. Plain static files, no build step:
-edit `index.html` and `styles.css` directly.
+This `landing` branch is what https://newsnation.ai serves until the new site launches.
+Plain static files, no build step: edit `index.html` and `styles.css` directly.
 
-Deployed on Vercel (DesignsByDaveO team). Every push to `main` goes live.
+Deployed on Vercel (DesignsByDaveO team). Every push to this branch goes live.
+The new site is built on `main`. See `docs/PLAN.md` there.
