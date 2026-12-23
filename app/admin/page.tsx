@@ -22,6 +22,16 @@ async function Dashboard() {
       </dl>
       <ul className="flex flex-wrap gap-x-6 gap-y-2 font-semibold">
         <li>
+          <Link href="/admin/review" className="text-link">
+            Review queue
+          </Link>
+        </li>
+        <li>
+          <Link href="/admin/costs" className="text-link">
+            AI spending
+          </Link>
+        </li>
+        <li>
           <Link href="/admin/sources" className="text-link">
             Source health
           </Link>

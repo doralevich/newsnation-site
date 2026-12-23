@@ -67,3 +67,24 @@ export async function removeSampleContent(): Promise<ContentState> {
     return "Sample content removed. Pages update within a few minutes.";
   });
 }
+
+export type ReviewState = { message: string };
+
+// Approving publishes a held story. Rejecting closes it. Both check the
+// caller first and only ever touch a story that is still waiting.
+export async function reviewStory(_prev: ReviewState, form: FormData): Promise<ReviewState> {
+  await requireAdmin();
+  const db = serviceClient();
+  if (!db) return { message: "The database is not set up on this deployment." };
+  const id = String(form.get("id") ?? "");
+  const decision = String(form.get("decision") ?? "");
+  const reviewer = String(form.get("reviewer") ?? "").trim().slice(0, 80);
+  if (!/^[0-9a-f-]{36}$/.test(id) || (decision !== "approve" && decision !== "reject")) return { message: "That did not work." };
+  const now = new Date().toISOString();
+  const change = decision === "approve" ? { status: "published", published_at: now, updated_at: now, reviewed_by: reviewer || null, hold_reason: null } : { status: "rejected", updated_at: now };
+  const { data, error } = await db.from("stories").update(change).eq("id", id).eq("status", "held").select("id");
+  if (error) return { message: `That did not work. ${error.message}` };
+  if (!data || data.length === 0) return { message: "That story is no longer waiting." };
+  revalidateTag("content", "max");
+  return { message: decision === "approve" ? "Published. Pages update within a few minutes." : "Rejected." };
+}

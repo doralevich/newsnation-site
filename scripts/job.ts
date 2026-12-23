@@ -1,5 +1,5 @@
 // Entry point for the job commands. Each job checks the off switch first.
-// The collect and group jobs are built. The other job bodies arrive in phases 3 to 5.
+// Collect, group, score and write are built. The daily edition arrives in phase 5.
 import { randomUUID } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
 import { site } from "../config/site";
@@ -10,6 +10,7 @@ import { runCollect, summarize } from "../lib/collect/job";
 import { dbGroupStore } from "../lib/group/db-store";
 import { runGroup, summarizeGroup } from "../lib/group/job";
 import { runJob } from "../lib/jobs/guard";
+import { scoreNow, writeNow } from "../lib/newsroom/run";
 import { parseSettings, type Settings, type SettingsRow } from "../lib/settings";
 
 const PHASE: Record<string, number> = { collect: 3, group: 3, score: 3, write: 4, edition: 5 };
@@ -39,6 +40,11 @@ async function main() {
       return summarize(await runCollect(dbCollectStore(database()), fetcher, launchSources));
     }
     if (name === "group") return summarizeGroup(await runGroup(dbGroupStore(database()), randomUUID));
+    if (name === "score" || name === "write") {
+      const key = process.env.ANTHROPIC_API_KEY;
+      if (!key) throw new Error("the AI key is not set");
+      return name === "score" ? scoreNow(database(), key) : writeNow(database(), key, await loadSettings(), 10 * 60 * 1000);
+    }
     throw new Error(`job "${name}" is not built yet. It arrives in phase ${PHASE[name]}.`);
   });
   console.log(JSON.stringify(result));
