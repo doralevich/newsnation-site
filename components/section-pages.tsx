@@ -1,3 +1,5 @@
+import { photoFor } from "@/lib/photos";
+import { Photo } from "./story-card";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -102,6 +104,7 @@ export async function SectionPage({ groupSlug, slug }: { groupSlug: string; slug
   const section = sectionBySlug(groupSlug, slug);
   if (!group || !section) notFound();
   const items = headlinesFor(await getHeadlinePool(), section);
+  const used = new Set<string>();
   return (
     <>
       <PageHeader
@@ -122,7 +125,22 @@ export async function SectionPage({ groupSlug, slug }: { groupSlug: string; slug
           <p className="text-sm text-muted">From around the web. Each headline opens the original article.</p>
         </div>
         {items.length > 0 ? (
-          <HeadlineList items={items} />
+          <>
+            <ul className="mb-8 grid gap-x-8 gap-y-8 sm:grid-cols-3" data-testid="section-top">
+              {items.slice(0, 3).map((item, index) => (
+                <li key={item.url} className="group relative flex flex-col gap-3">
+                  <Photo image={photoFor(item.headline, used)} sizes="(min-width: 640px) 33vw, 100vw" priority={index === 0} />
+                  <p className="text-xs font-semibold uppercase tracking-widest text-primary">{item.source}</p>
+                  <h3>
+                    <a href={item.url} target="_blank" rel="noopener" className="font-display text-2xl font-bold leading-tight tracking-tight after:absolute after:inset-0 group-hover:text-primary">
+                      {item.headline}
+                    </a>
+                  </h3>
+                </li>
+              ))}
+            </ul>
+            {items.length > 3 ? <HeadlineList items={items.slice(3)} /> : null}
+          </>
         ) : (
           <EmptyState>Nothing on this yet. Our own briefings for this section are on the way.</EmptyState>
         )}
