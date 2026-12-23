@@ -89,3 +89,4 @@
 - Collected items are not public rows, so the public database roles still cannot read them. The server reads them with the secret key and shows only the headline, link, date and source name.
 - The timer address works without a secret, so staging needs no new key. Its protection is that it does nothing within ten minutes of the last run and returns only counts. When CRON_SECRET is set, only the timer can call it. Set it before the app goes live.
 - Collecting uses no AI model. Each run is recorded with a cost of zero.
+- Section matching was tightened after the first real run: loose words such as "servers", "job" and "lawsuit" were dropped, the Perplexity section matches the capitalized name only, and "What's hot" shows press stories only when the headline mentions AI. Proper sorting by topic arrives with the scoring step.

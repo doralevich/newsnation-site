@@ -13,7 +13,13 @@ import { serviceClient } from "@/lib/supabase/server";
 // Only the headline, link, source and date are kept, and every headline links
 // to the original article. Feed text is untrusted and is shown as plain text.
 
-export type Headline = { headline: string; url: string; source: string; tier: 1 | 2 | 3; publishedAt: string };
+export type Headline = {
+  headline: string;
+  url: string;
+  source: string;
+  tier: 1 | 2 | 3;
+  publishedAt: string;
+};
 
 const PER_SOURCE = 3;
 const TOTAL = 12;
@@ -52,7 +58,11 @@ export function pickHeadlines(bySource: Headline[][], now: number): Headline[] {
 }
 
 // Every recent item from the feeds, newest first, with repeats removed.
-export function poolHeadlines(bySource: Headline[][], now: number, maxAgeMs: number = MAX_AGE_MS): Headline[] {
+export function poolHeadlines(
+  bySource: Headline[][],
+  now: number,
+  maxAgeMs: number = MAX_AGE_MS,
+): Headline[] {
   const seen = new Set<string>();
   return bySource
     .flat()
@@ -75,11 +85,22 @@ function escape(text: string): string {
 }
 
 // The headlines that belong in a section, newest first.
-export function headlinesFor(pool: Headline[], section: Pick<Section, "match">, limit = 18): Headline[] {
+export function headlinesFor(
+  pool: Headline[],
+  section: Pick<Section, "match">,
+  limit = 18,
+): Headline[] {
   const match = section.match;
-  if ("tier" in match) return pool.filter((item) => item.tier === match.tier).slice(0, limit);
-  const words = new RegExp(`(^|[^a-z0-9])(${match.keywords.map(escape).join("|")})([^a-z0-9]|$)`, "i");
-  return pool.filter((item) => words.test(item.headline)).slice(0, limit);
+  const words = match.keywords
+    ? new RegExp(
+        `(^|[^A-Za-z0-9])(${match.keywords.map(escape).join("|")})([^A-Za-z0-9]|$)`,
+        "exact" in match && match.exact ? "" : "i",
+      )
+    : null;
+  return pool
+    .filter((item) => !("tier" in match) || item.tier === match.tier)
+    .filter((item) => !words || words.test(item.headline))
+    .slice(0, limit);
 }
 
 // What the collect job has saved. Empty when there is no database or nothing saved yet.
@@ -101,13 +122,33 @@ export async function getHeadlinePool(): Promise<Headline[]> {
   const saved = await savedPool(Date.now());
   if (saved.length > 0) return saved;
   // Nothing saved yet: read the feeds directly.
-  const fetcher = createFetcher({ agentName: site.crawler.name, contactUrl: `${site.url}${site.crawler.contactPath}`, timeoutMs: 6000, minGapMs: 250 });
+  const fetcher = createFetcher({
+    agentName: site.crawler.name,
+    contactUrl: `${site.url}${site.crawler.contactPath}`,
+    timeoutMs: 6000,
+    minGapMs: 250,
+  });
   const feeds = launchSources.filter((source) => source.tier <= 2);
   const bySource = await Promise.all(
     feeds.map(async (source): Promise<Headline[]> => {
       try {
-        const items = parseFeed(await fetcher.get(source.feedUrl), source.feedUrl);
-        return items.flatMap((item) => (item.publishedAt ? [{ headline: tidy(item.headline), url: item.url, source: source.name, tier: source.tier, publishedAt: item.publishedAt }] : []));
+        const items = parseFeed(
+          await fetcher.get(source.feedUrl),
+          source.feedUrl,
+        );
+        return items.flatMap((item) =>
+          item.publishedAt
+            ? [
+                {
+                  headline: tidy(item.headline),
+                  url: item.url,
+                  source: source.name,
+                  tier: source.tier,
+                  publishedAt: item.publishedAt,
+                },
+              ]
+            : [],
+        );
       } catch {
         return [];
       }
@@ -123,6 +164,7 @@ export async function getHeadlines(): Promise<Headline[]> {
   cacheTag(HEADLINES_TAG);
   const pool = await getHeadlinePool();
   const bySource = new Map<string, Headline[]>();
-  for (const item of pool) bySource.set(item.source, [...(bySource.get(item.source) ?? []), item]);
+  for (const item of pool)
+    bySource.set(item.source, [...(bySource.get(item.source) ?? []), item]);
   return pickHeadlines([...bySource.values()], Date.now());
 }
