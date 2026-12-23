@@ -6,7 +6,7 @@ import { shortDate } from "@/lib/format";
 import { CategoryLabel } from "./ui";
 
 export function SampleTag() {
-  return <span className="label rounded border border-line px-1.5 py-0.5 text-muted">SAMPLE</span>;
+  return <span className="label border border-line px-1.5 py-0.5 text-muted">SAMPLE</span>;
 }
 
 function Meta({ story }: { story: Story }) {

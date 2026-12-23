@@ -75,10 +75,10 @@ Done on branch `claude/app-takeover`:
 - Section pages: AI companies (Anthropic, OpenAI, Gemini, Perplexity), new and hot (What's new, What's hot, Wearables, VPS) and AI for your profession (law firms, accounting firms, insurance agents, real estate agents, medical practices, students, recruiters). Each lists matching headlines from the feeds. They are left out of the sitemap until they carry our own stories.
 - The collect job is connected to the database. It adds the launch feeds to the sources table, saves new items, records each run with a cost of zero, checks the off switch first and refuses to run twice within ten minutes. A timer calls it every 15 minutes on production deployments. The headline lists read saved items from the past 90 days, and fall back to the live feeds when nothing is saved.
 - First real run on staging, December 23, 2026: 428 items saved from 14 feeds in about 18 seconds, and a repeat run a minute later was refused as too soon. One feed, The Decoder, does not allow our crawler in its robots file, so it is skipped.
+- The new look on story, category and trust pages: square corners, plain labels, photo ads beside the lead story and beside each story, and one row of links across the trust pages.
 
 Still to do before the switch:
 - Our own stories on the section pages. For now they list other outlets' headlines.
-- Carry the new look through the story, category and trust pages and check each one.
 - Set a timer secret (CRON_SECRET) on the production project, so only the timer can start jobs.
 - Grouping and scoring of collected items, and the source health page (rest of phase 3).
 - Written stories (phase 4). This needs a paid AI key and David's approval of the cost.
