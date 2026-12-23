@@ -91,3 +91,4 @@
 - Collecting uses no AI model. Each run is recorded with a cost of zero.
 - Section matching was tightened after the first real run: loose words such as "servers", "job" and "lawsuit" were dropped, the Perplexity section matches the capitalized name only, and "What's hot" shows press stories only when the headline mentions AI. Proper sorting by topic arrives with the scoring step.
 - The new look now runs through story, category and trust pages: square corners, plain text labels in place of the typewriter style, photo ads in place of tinted boxes, and trust pages share one row of links. Category label colors stay as set in the config.
+- Story page layout: David chose on December 23, 2026 to keep the article lined up with the page header with a photo ad beside it on wide screens, and a photo banner below the story on phones. This replaces the single centered column with a sponsor card below that the brief describes.
