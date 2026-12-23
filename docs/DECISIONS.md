@@ -95,3 +95,19 @@
 - Grouping starts as a free word-match pass, with no AI model. Two headlines join one group when they come from different sources, were published within three days of each other, share at least two meaningful words, and score 0.17 or higher on a rare-word match. Two headlines from the same source join only when they are nearly identical. The numbers were tuned on real headlines from staging: looser settings started pairing unrelated posts. The brief gives grouping to the small AI model; that model can refine these groups in the scoring step, which keeps its bill lower. Category and score stay empty until then.
 - Grouping is saved through one database function, so a group never exists half made, and an item that already has a group is never moved. That makes the job safe to run twice.
 - Source health uses fixed rules: failing after three failed reads in a row, stale after six hours with no good read, quiet when a source reads fine but sent nothing in seven days.
+
+## December 23, 2026: scoring and writing
+
+- David approved AI spending for articles on December 23, 2026, within the caps already in the settings file: 10 dollars a day and 300 dollars a month, with an alert level of 150. The caps are checked in code before every model call. A hard limit in the provider account is the second brake, and David sets that himself.
+- The AI key lives only in the hosting environment. Without it the score and write jobs answer "not-configured" and spend nothing.
+- Model prices sit in the settings file next to the model names. Every call is recorded with its tokens and cost, including calls whose answer could not be used.
+- Only groups with an item from the past 48 hours are scored or written. Older groups are closed without a model call, so the backlog costs nothing.
+- A story is written at most two per hourly run and 15 per day. Scoring judges up to 60 groups per run.
+- Source pages are read with the same polite reader as the feeds: robots rules respected, a pause between requests. Page text is used once to pull facts and is never saved. When a page cannot be read, the feed summary is used.
+- A fact is kept only when its supporting words appear word for word in the named source. Code checks this, not a model. A story with fewer than four such facts is not written.
+- The writer sees only the checked facts, never the raw page. The checker is a different model from the writer, as the brief asks.
+- If a model declines or gives an unusable answer, the story is skipped. There is no automatic switch to another model, so a different model never writes or checks a story without anyone knowing.
+- The checking model needs the provider account to keep data for 30 days, which is the default. An account set to keep no data would need a different checking model.
+- In review mode every story waits for a person, with the reason shown. Stories on sensitive topics or that name a held company wait for a person in auto mode too. A story from a single press outlet is still written but fails the source check, so it can never publish by itself.
+- Photos come from the photo library by search when its key is set, and only from the library's own image address with a description. Otherwise a story gets one of our own licensed photos.
+- Approving a story in the review queue publishes it. The reviewer's name is optional and fills the "Reviewed by" line.

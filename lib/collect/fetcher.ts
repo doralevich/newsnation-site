@@ -39,7 +39,7 @@ export function createFetcher(options: FetcherOptions): Fetcher {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
     try {
-      return await doFetch(url, { headers: { "user-agent": userAgent, accept: "application/rss+xml, application/atom+xml, application/xml, text/xml, text/plain;q=0.8" }, signal: controller.signal, redirect: "follow" });
+      return await doFetch(url, { headers: { "user-agent": userAgent, accept: "application/rss+xml, application/atom+xml, application/xml, text/xml, text/html;q=0.9, text/plain;q=0.8" }, signal: controller.signal, redirect: "follow" });
     } finally {
       clearTimeout(timer);
     }

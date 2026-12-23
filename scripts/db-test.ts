@@ -162,6 +162,17 @@ async function main() {
     }
     await db.query("rollback to savepoint grouping");
     check(`${role} cannot run assign_clusters`, blocked);
+    for (const call of ["cost_since(now())", "skip_stale_clusters(now())"]) {
+      await db.query("savepoint newsroom");
+      let refused = false;
+      try {
+        await db.query(`select ${call}`);
+      } catch {
+        refused = true;
+      }
+      await db.query("rollback to savepoint newsroom");
+      check(`${role} cannot run ${call.split("(")[0]}`, refused);
+    }
     await db.query("reset role");
   }
 
@@ -184,6 +195,20 @@ async function main() {
   check("assign_clusters removes a group left with no items", stray.rows[0].n === 0);
   const health = await db.query("select items_day, items_week from source_health where id = $1", [feed.rows[0].id]);
   check("source_health counts a source's items", Number(health.rows[0].items_day) === 2 && Number(health.rows[0].items_week) === 2);
+
+  // Newsroom: old groups close without a model, and the cost total adds up.
+  const oldGroup = "00000000-0000-4000-8000-000000000003";
+  await db.query("insert into clusters (id) values ($1)", [oldGroup]);
+  await db.query("insert into items (source_id, headline, url, fingerprint, cluster_id, published_at) values ($1, 'Old', 'https://group.example/3', 'gt3', $2, now() - interval '9 days')", [feed.rows[0].id, oldGroup]);
+  const closed = await db.query("select skip_stale_clusters(now() - interval '2 days') as n");
+  const states = await db.query("select id, status from clusters where id = any($1)", [[g1, oldGroup]]);
+  const stateOf = (id: string) => states.rows.find((r) => r.id === id)?.status;
+  check("skip_stale_clusters closes only groups with nothing recent", closed.rows[0].n >= 1 && stateOf(oldGroup) === "skipped" && stateOf(g1) === "new", `closed ${closed.rows[0].n}`);
+  await db.query("insert into costs (step, model, input_tokens, output_tokens, usd) values ('draft', 'test-model', 1000, 100, 0.25), ('check', 'test-model', 1000, 100, 0.5)");
+  const total = await db.query("select cost_since(now() - interval '1 hour') as usd");
+  const steps = await db.query("select step, calls from cost_by_step(now() - interval '1 hour') where model = 'test-model' order by step");
+  check("cost_since adds up recent spending", Number(total.rows[0].usd) === 0.75, `got ${total.rows[0].usd}`);
+  check("cost_by_step lists each step", steps.rows.length === 2 && steps.rows[0].step === "check" && Number(steps.rows[0].calls) === 1);
   await db.query("rollback");
   await db.end();
 

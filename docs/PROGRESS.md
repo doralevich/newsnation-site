@@ -80,11 +80,18 @@ Done on branch `claude/app-takeover`:
 - Story grouping, with no AI model and no cost: a job every 30 minutes puts items about the same event into one group by matching the rare words in their headlines. Run it by hand with `npm run job:group`.
 - Source health page at /admin/sources and story groups page at /admin/groups, both behind the admin sign-in.
 
+- Sponsor logos in the photo ads.
+- Scoring and writing, approved by David on December 23, 2026 within the caps in the settings file. The score job (every 30 minutes) has the small model pick a category and score each fresh group. The write job (hourly, 6 am to 10 pm New York) takes the best groups scoring 65 or more, reads their sources, pulls facts, drafts from the facts alone, runs the code checks and has a different model check every claim. Run them by hand with `npm run job:score` and `npm run job:write`.
+- Every model call is recorded with its cost. Jobs stop at the daily and monthly caps.
+- Review queue at /admin/review: each waiting story with its photo, checks, facts and sources, and Approve or Reject. Spending page at /admin/costs.
+- First grouping run on staging: of 10 groups with two or more items, 6 were right. The fact step is told to drop any source about a different event, which covers this for now.
+
 Still to do before the switch:
+- David adds the AI key (ANTHROPIC_API_KEY) to the staging project. Until then the score and write jobs answer "not-configured" and spend nothing. A photo library key (PEXELS_API_KEY) is optional. Without it stories use our own licensed photos.
+- The 40-story test set with planted errors (phase 4 exit test). The unit tests plant made-up facts, wrong numbers and copied text, but the full set is not built.
+- Automatic pause after three failed stories in a row.
+- Tighter grouping. The brief asks for 45 of 50 groups to be right.
 - Our own stories on the section pages. For now they list other outlets' headlines.
 - Set a timer secret (CRON_SECRET) on the production project, so only the timer can start jobs.
-- Scoring of grouped items (rest of phase 3). This is the first step that uses a paid AI model.
-- Hand check of 50 groups on the story groups page. The brief asks for 45 or more to be right.
-- Written stories (phase 4). This needs a paid AI key and David's approval of the cost.
 - Repeat the speed check on the real address at launch, since a local build does not show network time.
 - The hosting switch itself: a production domain change that only David approves.

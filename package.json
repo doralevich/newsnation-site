@@ -24,6 +24,7 @@
     "sources:check": "tsx scripts/not-built.ts sources:check 3"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.121.0",
     "fast-xml-parser": "^5.12.1",

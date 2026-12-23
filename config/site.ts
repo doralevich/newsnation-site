@@ -124,6 +124,13 @@ export const site = {
     write: "claude-sonnet-5-6",
     check: "claude-opus-5-6",
   },
+  // What each model costs, in US dollars per million tokens. Check these
+  // against the provider's price page whenever a model name above changes.
+  modelPrices: {
+    "claude-haiku-5-5": { input: 0.1, output: 0.5 },
+    "claude-sonnet-5-6": { input: 2, output: 10 },
+    "claude-opus-5-6": { input: 4, output: 20 },
+  } as Record<string, { input: number; output: number }>,
   limits: {
     maxBriefsPerDay: 15,
     draftScoreThreshold: 65,
@@ -134,6 +141,18 @@ export const site = {
     duplicateWindowDays: 14,
     maxMatchingWords: 8,
     heldStoryExpiryHours: 48,
+    // Only events this recent are scored or written.
+    freshHours: 48,
+    // How many groups one scoring call judges, and how many calls one run makes.
+    scoreBatchSize: 20,
+    scoreBatchesPerRun: 3,
+    // How many stories one hourly run may write.
+    storiesPerRun: 2,
+    // A story needs at least this many facts that were found in its sources.
+    minFacts: 4,
+    // How many sources one story reads, and how much of each.
+    sourcesPerStory: 4,
+    sourceCharsPerStory: 12000,
   },
   // Stories that mention any of these always wait for a person.
   // The sponsors are added automatically. David supplies the competitor list.
