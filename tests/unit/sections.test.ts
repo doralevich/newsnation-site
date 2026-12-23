@@ -5,21 +5,36 @@ vi.mock("next/cache", () => ({ cacheLife: () => undefined }));
 
 import { sectionGroups, sectionBySlug, sectionPath } from "@/config/sections";
 import { site } from "@/config/site";
-import { headlinesFor, poolHeadlines, tidy, type Headline } from "@/lib/headlines";
+import {
+  headlinesFor,
+  poolHeadlines,
+  tidy,
+  type Headline,
+} from "@/lib/headlines";
 
 const NOW = Date.parse("2026-12-22T12:00:00Z");
 
 function item(headline: string, extra: Partial<Headline> = {}): Headline {
-  return { headline, url: `https://example.com/${encodeURIComponent(headline)}`, source: "Example", tier: 2, publishedAt: "2026-12-22T10:00:00.000Z", ...extra };
+  return {
+    headline,
+    url: `https://example.com/${encodeURIComponent(headline)}`,
+    source: "Example",
+    tier: 2,
+    publishedAt: "2026-12-22T10:00:00.000Z",
+    ...extra,
+  };
 }
 
 describe("sections", () => {
   it("gives every section its own address that no category already uses", () => {
-    const paths = sectionGroups.flatMap((group) => group.sections.map((section) => sectionPath(group, section)));
+    const paths = sectionGroups.flatMap((group) =>
+      group.sections.map((section) => sectionPath(group, section)),
+    );
     expect(new Set(paths).size).toBe(paths.length);
     expect(paths).toHaveLength(15);
     const categories = new Set<string>(site.categories.map((c) => c.slug));
-    for (const group of sectionGroups) expect(categories.has(group.slug)).toBe(false);
+    for (const group of sectionGroups)
+      expect(categories.has(group.slug)).toBe(false);
   });
 
   it("finds a section by its group and slug", () => {
@@ -31,14 +46,16 @@ describe("sections", () => {
 describe("headlines for a section", () => {
   const pool = [
     item("Claude can now read spreadsheets"),
-    item("A lawsuit over training data moves ahead"),
+    item("A law firm tests an AI research tool"),
     item("Flawless victory for chip makers"),
     item("New model from a lab", { tier: 1 }),
   ];
 
   it("matches whole words, not parts of words", () => {
     const law = sectionBySlug("ai-for", "law-firms");
-    expect(law && headlinesFor(pool, law).map((h) => h.headline)).toEqual(["A lawsuit over training data moves ahead"]);
+    expect(law && headlinesFor(pool, law).map((h) => h.headline)).toEqual([
+      "A law firm tests an AI research tool",
+    ]);
   });
 
   it("matches a company by its product names", () => {
@@ -49,13 +66,49 @@ describe("headlines for a section", () => {
   it("splits company news from press coverage by the kind of source", () => {
     const fresh = sectionBySlug("trending", "whats-new");
     const hot = sectionBySlug("trending", "whats-hot");
-    expect(fresh && headlinesFor(pool, fresh).map((h) => h.headline)).toEqual(["New model from a lab"]);
-    expect(hot && headlinesFor(pool, hot)).toHaveLength(3);
+    expect(fresh && headlinesFor(pool, fresh).map((h) => h.headline)).toEqual([
+      "New model from a lab",
+    ]);
+    expect(hot && headlinesFor(pool, hot).map((h) => h.headline)).toEqual(["Claude can now read spreadsheets", "A law firm tests an AI research tool", "Flawless victory for chip makers"]);
   });
 
   it("respects the limit", () => {
     const hot = sectionBySlug("trending", "whats-hot");
-    expect(hot && headlinesFor(pool, hot, 2)).toHaveLength(2);
+    expect(hot && headlinesFor(pool, hot, 1)).toHaveLength(1);
+  });
+
+  it("keeps headlines that only share a loose word out of a section", () => {
+    const loose = [
+      item("Why your fine-tuning job takes longer than expected"),
+      item("Scraping strains servers at a nonprofit"),
+      item("A lawsuit over training data moves ahead"),
+      item("Researchers say perplexity could put a speed limit on AI"),
+      item("Congress weighs a trade truce"),
+    ];
+    for (const [group, slug] of [
+      ["ai-for", "recruiters"],
+      ["trending", "vps"],
+      ["ai-for", "law-firms"],
+      ["companies", "perplexity"],
+    ] as const) {
+      const section = sectionBySlug(group, slug);
+      expect(section && headlinesFor(loose, section), slug).toEqual([]);
+    }
+    const hot = sectionBySlug("trending", "whats-hot");
+    expect(hot && headlinesFor(loose, hot).map((h) => h.headline)).toEqual([
+      "Researchers say perplexity could put a speed limit on AI",
+    ]);
+  });
+
+  it("matches the company by its capitalized name", () => {
+    const section = sectionBySlug("companies", "perplexity");
+    expect(
+      section &&
+        headlinesFor(
+          [item("Perplexity adds shopping to its answers")],
+          section,
+        ),
+    ).toHaveLength(1);
   });
 });
 
@@ -63,8 +116,18 @@ describe("the headline pool", () => {
   it("drops old items, unsafe links and repeats, newest first", () => {
     const pool = poolHeadlines(
       [
-        [item("Old", { publishedAt: "2026-11-01T00:00:00.000Z" }), item("A", { url: "https://example.com/a", publishedAt: "2026-12-21T00:00:00.000Z" })],
-        [item("A again", { url: "https://www.example.com/a?utm_source=x" }), item("Plain", { url: "http://example.com/plain" }), item("B", { url: "https://example.com/b" })],
+        [
+          item("Old", { publishedAt: "2026-11-01T00:00:00.000Z" }),
+          item("A", {
+            url: "https://example.com/a",
+            publishedAt: "2026-12-21T00:00:00.000Z",
+          }),
+        ],
+        [
+          item("A again", { url: "https://www.example.com/a?utm_source=x" }),
+          item("Plain", { url: "http://example.com/plain" }),
+          item("B", { url: "https://example.com/b" }),
+        ],
       ],
       NOW,
     );
