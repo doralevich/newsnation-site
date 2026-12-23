@@ -17,6 +17,7 @@
     "evals": "tsx scripts/not-built.ts evals 4",
     "seed": "tsx scripts/seed.ts",
     "job:collect": "tsx scripts/job.ts collect",
+    "job:group": "tsx scripts/job.ts group",
     "job:score": "tsx scripts/job.ts score",
     "job:write": "tsx scripts/job.ts write",
     "job:edition": "tsx scripts/job.ts edition",

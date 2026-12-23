@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
 import { requireAdmin } from "@/lib/auth";
 import { loadSettings } from "@/lib/load-settings";
@@ -19,6 +20,18 @@ async function Dashboard() {
         <dt>Publish mode</dt>
         <dd>{settings.publishMode}</dd>
       </dl>
+      <ul className="flex flex-wrap gap-x-6 gap-y-2 font-semibold">
+        <li>
+          <Link href="/admin/sources" className="text-link">
+            Source health
+          </Link>
+        </li>
+        <li>
+          <Link href="/admin/groups" className="text-link">
+            Story groups
+          </Link>
+        </li>
+      </ul>
       <ContentTools />
       <form action={signOut}>
         <button className="rounded-xl border border-line px-4 py-2 text-sm" type="submit">Sign out</button>
