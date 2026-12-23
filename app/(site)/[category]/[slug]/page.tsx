@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { pickSponsor, SponsorCard } from "@/components/sponsor";
+import { pickSponsor, SponsorCard, SponsorTile } from "@/components/sponsor";
 import { Photo, StoryGrid } from "@/components/story-card";
 import { Corrections, Prose, SourcesBox, Stamp } from "@/components/story-parts";
 import { CategoryLabel, Container, SampleNote } from "@/components/ui";
@@ -57,7 +57,8 @@ export default async function StoryPage({ params }: Props) {
   return (
     <article>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(storyJsonLd(story)).replace(/</g, "\\u003c") }} />
-      <Container className="max-w-3xl space-y-8 py-10">
+      <Container className="grid gap-x-12 gap-y-10 py-10 lg:grid-cols-[minmax(0,1fr)_300px]">
+        <div className="max-w-3xl space-y-8">
         {story.isSample ? <SampleNote>This story is made up for design work. The companies, numbers and sources in it are not real.</SampleNote> : null}
         <header className="space-y-6 border-t-4 border-ink pt-5">
           <CategoryLabel slug={story.category} />
@@ -93,7 +94,7 @@ export default async function StoryPage({ params }: Props) {
           <Prose text={story.doesItMatter} />
         </section>
 
-        <section aria-labelledby="what-to-do" className="rounded-card border border-line p-6">
+        <section aria-labelledby="what-to-do" className="border-l-4 border-primary bg-paper-alt p-6">
           <h2 id="what-to-do" className="mb-3 font-display text-2xl font-bold tracking-tight">
             What to do this week
           </h2>
@@ -127,6 +128,12 @@ export default async function StoryPage({ params }: Props) {
             ) : null}
           </section>
         ) : null}
+        </div>
+        <div className="hidden lg:block">
+          <div className="sticky top-6">
+            <SponsorTile sponsor={pickSponsor(story.slug)} placement="story" />
+          </div>
+        </div>
       </Container>
 
       {related.length > 0 ? (
@@ -140,7 +147,7 @@ export default async function StoryPage({ params }: Props) {
         </section>
       ) : null}
 
-      <Container className="max-w-3xl py-10">
+      <Container className="py-10 lg:hidden">
         <SponsorCard sponsor={pickSponsor(story.slug)} placement="story" />
       </Container>
     </article>

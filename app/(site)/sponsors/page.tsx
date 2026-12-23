@@ -25,7 +25,7 @@ export default function SponsorsPage() {
         <Bullets
           items={[
             "A sponsor line sits in the footer of every page.",
-            "Sponsor cards are labeled Advertisement, above the headline, and have a border and a tint so they do not look like stories.",
+            "Sponsor ads are labeled Advertisement, above the headline, and sit on a dark photo so they do not look like stories.",
             "The daily email has one sponsor block, labeled the same way.",
             "Sponsor links are marked as sponsored for search engines and carry tracking tags so the sponsor can count visits.",
           ]}

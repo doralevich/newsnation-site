@@ -29,25 +29,22 @@ export function SponsorStrip() {
   );
 }
 
-// One labeled card. The label sits above the headline, with a border and tint.
+// One labeled banner across a page: a photo, the label, and one link.
 export function SponsorCard({ sponsor, placement }: { sponsor: Sponsor; placement: Placement }) {
   return (
-    <aside aria-label="Advertisement" className="rounded-card border border-primary/40 bg-primary/5 p-6 sm:p-8" data-testid="sponsor-card">
-      <p className="label mb-3 font-medium uppercase text-muted">Advertisement</p>
-      <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-        <div className="max-w-xl">
-          <p className="font-display text-2xl font-bold leading-tight tracking-tight">{sponsor.ad.headline}</p>
-          <p className="mt-2 text-base text-muted">{sponsor.ad.body}</p>
-        </div>
-        <a
-          href={sponsorHref(sponsor.cta.href, placement)}
-          rel={REL}
-          target="_blank"
-          className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-card bg-primary px-5 font-semibold text-paper hover:opacity-90"
-        >
-          {sponsor.cta.label}
-        </a>
-      </div>
+    <aside aria-label="Advertisement" data-testid="sponsor-card">
+      <a href={sponsorHref(sponsor.cta.href, placement)} rel={REL} target="_blank" className="group relative flex min-h-56 flex-col justify-end overflow-hidden bg-[#0b0b0c] p-6 pt-12 text-white sm:p-8 sm:pt-12">
+        <Image src={sponsor.photo.src} alt={sponsor.photo.alt} fill sizes="(min-width: 1024px) 1100px, 100vw" className="object-cover opacity-45 transition-opacity group-hover:opacity-35" />
+        <span className="absolute left-0 top-0 bg-[#0b0b0c] px-3 py-1 text-[11px] font-semibold uppercase tracking-widest">Advertisement</span>
+        <span className="relative flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+          <span className="max-w-xl">
+            <span className="block text-xs font-semibold uppercase tracking-widest">{sponsor.name}</span>
+            <span className="mt-1 block font-display text-3xl font-bold leading-tight">{sponsor.ad.headline}</span>
+            <span className="mt-2 block text-base leading-snug">{sponsor.ad.body}</span>
+          </span>
+          <span className="inline-flex min-h-11 shrink-0 items-center self-start bg-[#c7350b] px-5 text-sm font-semibold sm:self-auto">{sponsor.cta.label}</span>
+        </span>
+      </a>
     </aside>
   );
 }

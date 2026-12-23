@@ -57,12 +57,12 @@ export function PageHeader({ eyebrow, title, intro }: { eyebrow?: React.ReactNod
 
 export function SampleNote({ children }: { children: React.ReactNode }) {
   return (
-    <p className="label rounded-card border border-dashed border-line bg-paper-alt px-4 py-3 text-muted" data-testid="sample-note">
+    <p className="label border-l-4 border-ink bg-paper-alt px-4 py-3 text-muted" data-testid="sample-note">
       <strong className="font-medium text-ink">SAMPLE.</strong> {children}
     </p>
   );
 }
 
 export function EmptyState({ children }: { children: React.ReactNode }) {
-  return <p className="rounded-card border border-line bg-paper-alt px-5 py-8 text-center text-muted">{children}</p>;
+  return <p className="border-l-4 border-primary bg-paper-alt px-5 py-6 text-muted">{children}</p>;
 }

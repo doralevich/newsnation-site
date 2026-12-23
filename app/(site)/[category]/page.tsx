@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { FilterList } from "@/components/filter-list";
+import { pickSponsor, SponsorTile } from "@/components/sponsor";
 import { StoryCard } from "@/components/story-card";
 import { CategoryLabel, Container, EmptyState, PageHeader } from "@/components/ui";
 import { categoryBySlug, storyCategories } from "@/config/site";
@@ -33,8 +34,11 @@ export default async function CategoryPage({ params }: Props) {
       <PageHeader eyebrow={<CategoryLabel slug={slug} link={false} />} title={category.name} intro={`${category.description}.`} />
       <Container className="space-y-12 py-10">
         {lead ? (
-          <div className="max-w-4xl">
-            <StoryCard story={lead} level="h2" size="lg" />
+          <div className="grid gap-x-10 gap-y-8 lg:grid-cols-3">
+            <div className="lg:col-span-2">
+              <StoryCard story={lead} level="h2" size="lg" />
+            </div>
+            <SponsorTile sponsor={pickSponsor(slug)} placement="category" />
           </div>
         ) : (
           <EmptyState>No stories in this category yet.</EmptyState>
