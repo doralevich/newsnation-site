@@ -13,6 +13,7 @@
 - Phase 3, after David says go.
 
 ## Blocked
+- The collect job cannot write on staging: the value saved as SUPABASE_SECRET_KEY on the staging hosting project is the publishable key. David needs to replace it with the secret key. Until then the job answers "not-configured" and headline lists read the live feeds.
 - Nothing. Open questions are in OPEN-ITEMS.md.
 
 ## Test results, phase 1 (2026-12-22, local)

@@ -14,7 +14,7 @@ const PHASE: Record<string, number> = { collect: 3, score: 3, write: 4, edition:
 function database() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.SUPABASE_SECRET_KEY;
-  if (!url || !key) throw new Error("database is not configured");
+  if (!url || !key || key.startsWith("sb_publishable_")) throw new Error("database is not configured: the secret key is missing or is not a secret key");
   return createClient(url, key, { auth: { persistSession: false } });
 }
 
