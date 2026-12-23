@@ -73,11 +73,13 @@ Done on branch `claude/app-takeover`:
 - Photo advertisements for both sponsors on the home page.
 - The feed reader, robots check and collect job from the start of phase 3.
 - Section pages: AI companies (Anthropic, OpenAI, Gemini, Perplexity), new and hot (What's new, What's hot, Wearables, VPS) and AI for your profession (law firms, accounting firms, insurance agents, real estate agents, medical practices, students, recruiters). Each lists matching headlines from the feeds. They are left out of the sitemap until they carry our own stories.
+- The collect job is connected to the database. It adds the launch feeds to the sources table, saves new items, records each run with a cost of zero, checks the off switch first and refuses to run twice within ten minutes. A timer calls it every 15 minutes on production deployments. The headline lists read saved items from the past 90 days, and fall back to the live feeds when nothing is saved.
 
 Still to do before the switch:
 - Our own stories on the section pages. For now they list other outlets' headlines.
 - Carry the new look through the story, category and trust pages and check each one.
-- Connect the collect job to the database and a timer.
+- Set a timer secret (CRON_SECRET) on the production project, so only the timer can start jobs.
+- Grouping and scoring of collected items, and the source health page (rest of phase 3).
 - Written stories (phase 4). This needs a paid AI key and David's approval of the cost.
 - Speed and accessibility checks on the new look.
 - The hosting switch itself: a production domain change that only David approves.

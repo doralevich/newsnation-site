@@ -124,7 +124,7 @@ export async function SectionPage({ groupSlug, slug }: { groupSlug: string; slug
         {items.length > 0 ? (
           <HeadlineList items={items} />
         ) : (
-          <EmptyState>Nothing on this in the past two weeks. Our own briefings for this section are on the way.</EmptyState>
+          <EmptyState>Nothing on this yet. Our own briefings for this section are on the way.</EmptyState>
         )}
       </Container>
     </>

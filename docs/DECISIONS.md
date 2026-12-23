@@ -82,3 +82,10 @@
 - Until our own stories exist, the home page lists recent headlines from the launch feeds. Only the headline, link, source and date are shown, and each links to the original article.
 - Weather comes from the US National Weather Service, which is free and needs no key. It uses the hosting platform's rough location, so visitors are never asked for theirs. Visitors outside the US see no weather.
 - David considered a news ticker and decided against it, so the brief's rule against tickers stands.
+
+## December 23, 2026: the collect job and saved headlines
+
+- Tier 1 and tier 2 launch feeds start as active sources, because they were tested through the live headline reader. Tier 3 feeds are saved as candidates and are not read until someone activates them. The job never changes a source that is already saved, so a paused source stays paused.
+- Collected items are not public rows, so the public database roles still cannot read them. The server reads them with the secret key and shows only the headline, link, date and source name.
+- The timer address works without a secret, so staging needs no new key. Its protection is that it does nothing within ten minutes of the last run and returns only counts. When CRON_SECRET is set, only the timer can call it. Set it before the app goes live.
+- Collecting uses no AI model. Each run is recorded with a cost of zero.
