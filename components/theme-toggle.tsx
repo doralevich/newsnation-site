@@ -20,7 +20,7 @@ export function ThemeToggle() {
       type="button"
       onClick={toggle}
       aria-label="Switch between light and dark mode"
-      className="js-only inline-flex h-11 w-11 items-center justify-center rounded-card border border-line hover:border-primary"
+      className="js-only inline-flex h-11 w-11 items-center justify-center rounded-card hover:opacity-80"
     >
       <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
         <circle cx="12" cy="12" r="4.5" />

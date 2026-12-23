@@ -127,7 +127,7 @@ test("legal pages are marked as drafts", async ({ page }) => {
 
 test("sponsor links are labeled and tagged on the home page", async ({ page }) => {
   await page.goto("/");
-  const card = page.getByTestId("sponsor-card");
+  const card = page.getByTestId("sponsor-tile").first();
   await expect(card).toContainText("Advertisement");
   await expect(card.getByRole("link")).toHaveAttribute("rel", /sponsored/);
   await expect(card.getByRole("link")).toHaveAttribute("href", /utm_medium=sponsor/);

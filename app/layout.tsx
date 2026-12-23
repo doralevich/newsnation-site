@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, Inter, Newsreader } from "next/font/google";
+import { IBM_Plex_Mono, Jost, Open_Sans } from "next/font/google";
 import { site } from "@/config/site";
 import "./globals.css";
 
-// Headlines are set in a news serif.
-const display = Newsreader({ variable: "--font-display", subsets: ["latin"], display: "swap" });
-const body = Inter({ variable: "--font-body", subsets: ["latin"], display: "swap" });
+// Headlines are set in a bold geometric sans, body text in a plain one.
+const display = Jost({ variable: "--font-display", subsets: ["latin"], display: "swap" });
+const body = Open_Sans({ variable: "--font-body", subsets: ["latin"], display: "swap" });
 const mono = IBM_Plex_Mono({ variable: "--font-mono", subsets: ["latin"], weight: ["400", "500"], display: "swap" });
 
 export const metadata: Metadata = {

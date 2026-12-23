@@ -7,7 +7,7 @@
   --color-paper: var(--c-bg);
   --color-paper-alt: var(--c-bg-alt);
   --color-line: var(--c-border);
-  --font-display: var(--font-display), Georgia, "Times New Roman", serif;
+  --font-display: var(--font-display), "Century Gothic", system-ui, sans-serif;
   --font-sans: var(--font-body), system-ui, sans-serif;
   --font-mono: var(--font-mono), ui-monospace, monospace;
   --radius-card: 12px;
