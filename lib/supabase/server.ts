@@ -2,7 +2,7 @@ import "server-only";
 import { createServerClient } from "@supabase/ssr";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
-import { supabaseEnv } from "./env";
+import { secretKey, supabaseEnv } from "./env";
 
 // A client that acts as the signed-in visitor. Row level security applies.
 export async function sessionClient(): Promise<SupabaseClient | null> {
@@ -27,7 +27,7 @@ export async function sessionClient(): Promise<SupabaseClient | null> {
 // only on the server, only after the caller has been checked.
 export function serviceClient(): SupabaseClient | null {
   const env = supabaseEnv();
-  const secret = process.env.SUPABASE_SECRET_KEY;
+  const secret = secretKey();
   if (!env || !secret) return null;
   return createClient(env.url, secret, { auth: { persistSession: false } });
 }

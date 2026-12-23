@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { sectionGroups } from "@/config/sections";
 import { site } from "@/config/site";
 import { MastDate, MastWeather } from "./mast-clock";
 import { ThemeToggle } from "./theme-toggle";
@@ -49,6 +50,13 @@ export function Header() {
         <nav aria-label="Categories" className="border-y border-line border-b-[3px] border-b-ink">
           <Container className="scroll-row">
             <ul className="mx-auto flex w-max gap-x-6 whitespace-nowrap py-3 text-[13px] font-semibold">
+              {sectionGroups.map((group) => (
+                <li key={group.slug}>
+                  <Link href={`/${group.slug}`} className="text-primary hover:underline">
+                    {group.name}
+                  </Link>
+                </li>
+              ))}
               {site.categories.map((category) => (
                 <li key={category.slug}>
                   <Link href={`/${category.slug}`} className="hover:text-primary">

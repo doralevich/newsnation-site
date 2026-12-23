@@ -21,3 +21,17 @@ describe("parseSettings", () => {
     expect(parseSettings([{ key: "publish_mode", value: "auto" }]).publishMode).toBe("auto");
   });
 });
+
+describe("the secret key", () => {
+  it("is refused when a publishable key was saved in its place", async () => {
+    const { secretKey } = await import("@/lib/supabase/env");
+    const before = { ...process.env };
+    process.env.SUPABASE_SECRET_KEY = "sb_publishable_example";
+    expect(secretKey()).toBeNull();
+    process.env.SUPABASE_SECRET_KEY = "sb_secret_example";
+    expect(secretKey()).toBe("sb_secret_example");
+    delete process.env.SUPABASE_SECRET_KEY;
+    expect(secretKey()).toBeNull();
+    process.env = before;
+  });
+});

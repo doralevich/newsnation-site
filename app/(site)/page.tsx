@@ -2,6 +2,7 @@ import Link from "next/link";
 import { FilterList } from "@/components/filter-list";
 import { NewsletterBlock } from "@/components/newsletter-block";
 import { Headlines } from "@/components/headlines";
+import { SectionIndex } from "@/components/section-pages";
 import { SponsorTile } from "@/components/sponsor";
 import {
   FeatureRow,
@@ -73,6 +74,10 @@ export default async function Home() {
       ) : null}
 
       <Headlines />
+
+      <Container className="py-6">
+        <SectionIndex />
+      </Container>
 
       {empty ? null : (
         <>
