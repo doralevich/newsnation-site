@@ -15,7 +15,8 @@ export type Sponsor = {
   name: string;
   url: string;
   cta: { label: string; href: string };
-  logo: string;
+  // A light version of the logo for dark photo ads, or null to show the name as text.
+  logo: { src: string; width: number; height: number; showHeight: number } | null;
   photo: { src: string; alt: string };
   ad: { headline: string; body: string };
 };
@@ -63,7 +64,7 @@ export const site = {
       name: "Apollo Claw",
       url: "https://apolloclaw.ai",
       cta: { label: "Book a Discovery Call", href: "https://cal.com/therealdaveo/apollo-claw" },
-      logo: "/sponsors/apollo-claw.svg",
+      logo: { src: "/sponsors/apollo-claw.svg", width: 2091, height: 264, showHeight: 24 },
       photo: { src: "/sponsors/apollo-claw.jpg", alt: "A small team working together at a laptop" },
       ad: {
         headline: "Put AI agents to work in your business",
@@ -75,7 +76,7 @@ export const site = {
       name: "Designs By Dave O",
       url: "https://www.designsbydaveo.com",
       cta: { label: "Schedule a Consultation", href: "https://www.designsbydaveo.com/schedule" },
-      logo: "/sponsors/dbdo.svg",
+      logo: { src: "/sponsors/dbdo.png", width: 800, height: 236, showHeight: 64 },
       photo: { src: "/sponsors/dbdo.jpg", alt: "A designer's desk with a laptop and sketches" },
       ad: {
         headline: "A website and marketing that bring in customers",
