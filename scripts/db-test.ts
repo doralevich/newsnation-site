@@ -144,8 +144,46 @@ async function main() {
       await db.query("rollback to savepoint attempt");
       check(`${role} cannot run: ${sql.slice(0, 40)}`, denied);
     }
+    await db.query("savepoint health");
+    let seen = -1;
+    try {
+      seen = (await db.query("select count(*)::int as n from source_health")).rows[0].n;
+    } catch {
+      seen = 0;
+    }
+    await db.query("rollback to savepoint health");
+    check(`${role} sees no rows in source_health`, seen === 0, `saw ${seen}`);
+    await db.query("savepoint grouping");
+    let blocked = false;
+    try {
+      await db.query("select assign_clusters('[]'::jsonb)");
+    } catch {
+      blocked = true;
+    }
+    await db.query("rollback to savepoint grouping");
+    check(`${role} cannot run assign_clusters`, blocked);
     await db.query("reset role");
   }
+
+  // Grouping: items join groups in one step, and a second run changes nothing.
+  const feed = await db.query("insert into sources (name, feed_url, tier, kind, status) values ('Group test', 'https://group.example/feed', 1, 'official', 'active') returning id");
+  const made = await db.query(
+    "insert into items (source_id, headline, url, fingerprint) values ($1, 'One', 'https://group.example/1', 'gt1'), ($1, 'Two', 'https://group.example/2', 'gt2') returning id",
+    [feed.rows[0].id],
+  );
+  const [one, two] = made.rows.map((r) => r.id);
+  const g1 = "00000000-0000-4000-8000-000000000001";
+  const g2 = "00000000-0000-4000-8000-000000000002";
+  const pairs = JSON.stringify([{ item_id: one, cluster_id: g1 }, { item_id: two, cluster_id: g1 }]);
+  const first = await db.query("select assign_clusters($1::jsonb) as n", [pairs]);
+  check("assign_clusters groups two items", first.rows[0].n === 2, `changed ${first.rows[0].n}`);
+  const second = await db.query("select assign_clusters($1::jsonb) as n", [JSON.stringify([{ item_id: one, cluster_id: g2 }])]);
+  const kept = await db.query("select cluster_id from items where id = $1", [one]);
+  const stray = await db.query("select count(*)::int as n from clusters where id = $1", [g2]);
+  check("assign_clusters leaves a grouped item alone", second.rows[0].n === 0 && kept.rows[0].cluster_id === g1);
+  check("assign_clusters removes a group left with no items", stray.rows[0].n === 0);
+  const health = await db.query("select items_day, items_week from source_health where id = $1", [feed.rows[0].id]);
+  check("source_health counts a source's items", Number(health.rows[0].items_day) === 2 && Number(health.rows[0].items_week) === 2);
   await db.query("rollback");
   await db.end();
 

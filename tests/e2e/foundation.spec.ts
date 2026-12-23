@@ -20,6 +20,13 @@ test("the site is closed to search engines before launch", async ({ request }) =
   expect(robots).toContain("Disallow: /");
 });
 
+for (const path of ["/admin/sources", "/admin/groups"]) {
+  test(`${path} sends a signed-out visitor to the login page`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page).toHaveURL(/\/admin\/login$/);
+  });
+}
+
 test("admin sends a signed-out visitor to the login page", async ({ page }) => {
   await page.goto("/admin");
   await expect(page).toHaveURL(/\/admin\/login$/);

@@ -36,7 +36,7 @@ export default async function CategoryPage({ params }: Props) {
         {lead ? (
           <div className="grid gap-x-10 gap-y-8 lg:grid-cols-3">
             <div className="lg:col-span-2">
-              <StoryCard story={lead} level="h2" size="lg" />
+              <StoryCard story={lead} level="h2" size="lg" first />
             </div>
             <SponsorTile sponsor={pickSponsor(slug)} placement="category" />
           </div>

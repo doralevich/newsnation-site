@@ -49,7 +49,8 @@ export function Photo({
 }
 
 // A story in a grid: a photograph, a label, a headline and one line of context.
-export function StoryCard({ story, level = "h3", size = "md" }: { story: Story; level?: "h2" | "h3"; size?: "md" | "lg" }) {
+// "first" marks the main photo of a page, so the browser loads it early.
+export function StoryCard({ story, level = "h3", size = "md", first = false }: { story: Story; level?: "h2" | "h3"; size?: "md" | "lg"; first?: boolean }) {
   const Heading = level;
   return (
     <article className={`group relative flex h-full flex-col gap-3 ${story.image ? "" : "border-t border-ink pt-4"}`}>
@@ -59,6 +60,7 @@ export function StoryCard({ story, level = "h3", size = "md" }: { story: Story; 
           shape={size === "lg" ? "wide" : "card"}
           sizes={size === "lg" ? "(min-width: 1024px) 760px, 100vw" : "(min-width: 1024px) 370px, (min-width: 640px) 50vw, 100vw"}
           className="mb-1"
+          priority={first}
         />
       ) : null}
       <div className="relative z-10 w-fit">

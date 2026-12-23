@@ -1,15 +1,18 @@
 // Entry point for the job commands. Each job checks the off switch first.
-// The collect job is built. The other job bodies arrive in phases 3 to 5.
+// The collect and group jobs are built. The other job bodies arrive in phases 3 to 5.
+import { randomUUID } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
 import { site } from "../config/site";
 import { launchSources } from "../config/sources";
 import { dbCollectStore } from "../lib/collect/db-store";
 import { createFetcher } from "../lib/collect/fetcher";
 import { runCollect, summarize } from "../lib/collect/job";
+import { dbGroupStore } from "../lib/group/db-store";
+import { runGroup, summarizeGroup } from "../lib/group/job";
 import { runJob } from "../lib/jobs/guard";
 import { parseSettings, type Settings, type SettingsRow } from "../lib/settings";
 
-const PHASE: Record<string, number> = { collect: 3, score: 3, write: 4, edition: 5 };
+const PHASE: Record<string, number> = { collect: 3, group: 3, score: 3, write: 4, edition: 5 };
 
 function database() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -35,6 +38,7 @@ async function main() {
       const fetcher = createFetcher({ agentName: site.crawler.name, contactUrl: `${site.url}${site.crawler.contactPath}`, timeoutMs: 5000 });
       return summarize(await runCollect(dbCollectStore(database()), fetcher, launchSources));
     }
+    if (name === "group") return summarizeGroup(await runGroup(dbGroupStore(database()), randomUUID));
     throw new Error(`job "${name}" is not built yet. It arrives in phase ${PHASE[name]}.`);
   });
   console.log(JSON.stringify(result));
