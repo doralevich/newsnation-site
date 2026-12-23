@@ -60,3 +60,23 @@ Design revision, 2026-12-22: cover art removed, serif headlines, real photograph
 on every sample story, sponsor line in the footer. Migration 0003 applied to
 staging. Local checks on this revision: unit 64 of 64, browser 92 of 92, database
 test passed, brand, dash and sample checks passed.
+
+## Preparing the app to take over the live site
+
+David asked for this on December 22, 2026. The landing page stays live until he approves the switch.
+
+Done on branch `claude/app-takeover`:
+- The look of the live landing page: Jost headlines, Open Sans body text, black and orange-red colors, centered logo.
+- Date, local time and US weather beside the logo.
+- Latest AI headlines on the home page, read from the tier 1 and tier 2 launch feeds. Each links to the original article.
+- A launch note in place of empty story sections when no stories are published.
+- Photo advertisements for both sponsors on the home page.
+- The feed reader, robots check and collect job from the start of phase 3.
+
+Still to do before the switch:
+- Pages for the AI companies, new and hot, and profession sections.
+- Carry the new look through the story, category and trust pages and check each one.
+- Connect the collect job to the database and a timer.
+- Written stories (phase 4). This needs a paid AI key and David's approval of the cost.
+- Speed and accessibility checks on the new look.
+- The hosting switch itself: a production domain change that only David approves.

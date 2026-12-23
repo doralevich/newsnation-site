@@ -16,6 +16,7 @@ export type Sponsor = {
   url: string;
   cta: { label: string; href: string };
   logo: string;
+  photo: { src: string; alt: string };
   ad: { headline: string; body: string };
 };
 
@@ -24,7 +25,11 @@ export const site = {
   domain: "newsnation.ai",
   url: "https://newsnation.ai",
   tagline: "AI and technology news that tells you what changed, whether it matters, and what to do.",
-  logo: { mark: "N/", file: "/logo.svg" },
+  // Shown under the logo at the top of every page.
+  masthead: "The AI briefing for people who run businesses",
+  logo: { mark: "N/", file: "/logo.svg", word: "NewsNation", suffix: ".ai" },
+  // How our feed reader names itself to the sites it reads.
+  crawler: { name: "NewsNationBot", contactPath: "/sources" },
   publisher: {
     name: "Designs By Dave O",
     url: "https://www.designsbydaveo.com",
@@ -37,19 +42,19 @@ export const site = {
     aiDisclosure: "Written with AI from the sources listed below.",
   },
   colors: {
-    primary: "#1A3FB0",
-    text: "#0F172A",
-    textMuted: "#475569",
+    primary: "#C7350B",
+    text: "#0B0B0C",
+    textMuted: "#55575D",
     background: "#FFFFFF",
-    backgroundAlt: "#F5F7FA",
-    border: "#E2E8F0",
+    backgroundAlt: "#F4F4F5",
+    border: "#DEDFE2",
     dark: {
-      primary: "#8FA8FF",
-      text: "#E6EAF2",
-      textMuted: "#A3ADBF",
-      background: "#0B1020",
-      backgroundAlt: "#121A2E",
-      border: "#243049",
+      primary: "#FF8A5C",
+      text: "#F2F2F3",
+      textMuted: "#A9ABB1",
+      background: "#0B0B0C",
+      backgroundAlt: "#17171A",
+      border: "#2C2D31",
     },
   },
   sponsors: [
@@ -59,6 +64,7 @@ export const site = {
       url: "https://apolloclaw.ai",
       cta: { label: "Book a Discovery Call", href: "https://cal.com/therealdaveo/apollo-claw" },
       logo: "/sponsors/apollo-claw.svg",
+      photo: { src: "/sponsors/apollo-claw.jpg", alt: "A small team working together at a laptop" },
       ad: {
         headline: "Put AI agents to work in your business",
         body: "Apollo Claw sets up AI agents for intake, follow-up and reporting, and trains your team to run them.",
@@ -70,6 +76,7 @@ export const site = {
       url: "https://www.designsbydaveo.com",
       cta: { label: "Schedule a Consultation", href: "https://www.designsbydaveo.com/schedule" },
       logo: "/sponsors/dbdo.svg",
+      photo: { src: "/sponsors/dbdo.jpg", alt: "A designer's desk with a laptop and sketches" },
       ad: {
         headline: "A website and marketing that bring in customers",
         body: "Designs By Dave O builds websites, brands and marketing for small and mid-sized businesses.",
@@ -79,7 +86,7 @@ export const site = {
   categories: [
     { slug: "models-tools", name: "Models and Tools", description: "New AI models, apps and features, and what they newly make possible", color: "#1A3FB0", colorDark: "#8FA8FF" },
     { slug: "agents", name: "Agents at Work", description: "AI agents doing real jobs: intake, follow-up, reporting, support", color: "#0F766E", colorDark: "#5EEAD4" },
-    { slug: "costs", name: "Costs and Pricing", description: "Plan changes, usage prices, when to switch", color: "#A16207", colorDark: "#FACC15" },
+    { slug: "costs", name: "Costs and Pricing", description: "Plan changes, usage prices, when to switch", color: "#8F5606", colorDark: "#FACC15" },
     { slug: "privacy-risk", name: "Privacy and Risk", description: "Data policies, security incidents, regulation", color: "#B91C1C", colorDark: "#FCA5A5" },
     { slug: "search-marketing", name: "Search and Marketing", description: "How AI answers change the way customers find a business", color: "#7C3AED", colorDark: "#C4B5FD" },
     { slug: "worth-ignoring", name: "Worth Ignoring", description: "Loud stories that change nothing for most readers, and why", color: "#475569", colorDark: "#A3ADBF" },

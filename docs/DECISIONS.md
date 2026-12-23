@@ -75,3 +75,10 @@
   0003. The 20 sample photographs are stored in `public/photos` and were picked by
   hand. Finding a photograph for each new story automatically needs a Pexels key,
   which is not saved yet, so that part waits for the pipeline phases.
+
+## December 22, 2026: the app takes the landing page's look, and shows other outlets' headlines
+
+- David approved the landing page design, so the app moves from the serif look to Jost, Open Sans and the black and orange-red colors.
+- Until our own stories exist, the home page lists recent headlines from the launch feeds. Only the headline, link, source and date are shown, and each links to the original article.
+- Weather comes from the US National Weather Service, which is free and needs no key. It uses the hosting platform's rough location, so visitors are never asked for theirs. Visitors outside the US see no weather.
+- David considered a news ticker and decided against it, so the brief's rule against tickers stands.
