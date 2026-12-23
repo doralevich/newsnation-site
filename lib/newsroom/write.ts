@@ -95,7 +95,7 @@ function draftSystem(): string {
   ].join("\n");
 }
 
-function draftUser(event: string, category: string, facts: Fact[], sources: SourceText[], fix: string[]): string {
+function draftUser(event: string, category: string, facts: Fact[], sources: SourceText[], fix: string[], last?: Draft): string {
   const outlet = new Map(sources.map((s) => [s.url, s.outlet]));
   const section = categoryBySlug(category);
   return [
@@ -104,6 +104,7 @@ function draftUser(event: string, category: string, facts: Fact[], sources: Sour
     "",
     "Checked facts:",
     ...facts.map((f, i) => `${i + 1}. ${f.statement} (${outlet.get(f.sourceUrl) ?? "source"}) Supporting words: "${f.supportingWords}"`),
+    ...(last ? ["", "LAST DRAFT START", storyText(last), "LAST DRAFT END"] : []),
     ...(fix.length ? ["", "Your last draft broke these rules. Fix them in this draft:", ...fix.map((p) => `- ${p}`)] : []),
   ].join("\n");
 }
@@ -114,8 +115,8 @@ function toDraft(answer: unknown): Draft {
   return { headline: s("headline"), shortVersion: s("short_version"), whatChanged: s("what_changed"), doesItMatter: s("does_it_matter"), whatToDo: s("what_to_do"), photoSearch: s("photo_search") };
 }
 
-export async function writeDraft(ask: Ask, event: string, category: string, facts: Fact[], sources: SourceText[], fix: string[] = []): Promise<Draft> {
-  return toDraft(await ask({ step: "draft", model: site.models.write, system: draftSystem(), user: draftUser(event, category, facts, sources, fix), schema: draftSchema, maxTokens: 8000, effort: "medium" }));
+export async function writeDraft(ask: Ask, event: string, category: string, facts: Fact[], sources: SourceText[], fix: string[] = [], last?: Draft): Promise<Draft> {
+  return toDraft(await ask({ step: "draft", model: site.models.write, system: draftSystem(), user: draftUser(event, category, facts, sources, fix, last), schema: draftSchema, maxTokens: 8000, effort: "medium" }));
 }
 
 // Step 3: the fact check, by a different model.
@@ -142,13 +143,16 @@ function checkSystem(): string {
   ].join("\n");
 }
 
-export async function factCheck(ask: Ask, draft: Draft, facts: Fact[]): Promise<Check> {
+export type Verdict = { check: Check; problems: string[] };
+
+export async function factCheck(ask: Ask, draft: Draft, facts: Fact[]): Promise<Verdict> {
   const user = ["Checked facts:", ...facts.map((f, i) => `${i + 1}. ${f.statement}`), "", "DRAFT START", storyText(draft), "DRAFT END"].join("\n");
   const answer = (await ask({ step: "check", model: site.models.check, system: checkSystem(), user, schema: checkSchema, maxTokens: 12000, effort: "medium" })) as { problems?: unknown; summary?: unknown };
   const problems = Array.isArray(answer.problems) ? (answer.problems as Record<string, unknown>[]).filter((p) => typeof p?.sentence === "string" && typeof p?.problem === "string") : null;
-  if (problems === null) return { name: "fact-check", passed: false, reason: "The fact checker gave no usable answer." };
-  if (problems.length === 0) return { name: "fact-check", passed: true, reason: typeof answer.summary === "string" ? answer.summary : "Every claim is backed by a fact." };
-  return { name: "fact-check", passed: false, reason: problems.map((p) => `"${String(p.sentence).slice(0, 160)}": ${String(p.problem).slice(0, 200)}`).join(" | ") };
+  if (problems === null) return { check: { name: "fact-check", passed: false, reason: "The fact checker gave no usable answer." }, problems: [] };
+  if (problems.length === 0) return { check: { name: "fact-check", passed: true, reason: typeof answer.summary === "string" ? answer.summary : "Every claim is backed by a fact." }, problems: [] };
+  const notes = problems.map((p) => `"${String(p.sentence).slice(0, 300)}": ${String(p.problem).slice(0, 300)}`);
+  return { check: { name: "fact-check", passed: false, reason: notes.join(" | ").slice(0, 1500) }, problems: notes };
 }
 
 // The whole path for one group.
@@ -183,16 +187,31 @@ export async function buildStory(ask: Ask, cluster: Cluster, sources: SourceText
   // A duplicate is not worth the cost of a fact check.
   if (checks.some((c) => c.name === "duplicate" && !c.passed)) return { status: "skipped", reason: checks.find((c) => c.name === "duplicate")?.reason ?? "Duplicate." };
 
-  checks.push(await factCheck(ask, draft, pulled.facts));
+  let verdict = await factCheck(ask, draft, pulled.facts);
+  if (verdict.problems.length > 0) {
+    // One fix-up pass: the writer corrects what the checker flagged, and the
+    // corrected draft goes through every check again.
+    const notes = verdict.problems.map((p) => `The fact checker flagged this sentence. Fix it or cut it, and change nothing that was not flagged. ${p}`);
+    const revised = await writeDraft(ask, pulled.event, category, pulled.facts, used, notes, draft);
+    const revisedChecks = codeChecks({ draft: revised, category, facts: pulled.facts, sources: used, recentHeadlines });
+    // Keep the correction only if it did not break a rule the first draft met.
+    if (revisedChecks.filter((c) => !c.passed).length <= checks.filter((c) => !c.passed).length) {
+      draft = revised;
+      checks = revisedChecks;
+      verdict = await factCheck(ask, draft, pulled.facts);
+      if (verdict.check.passed) verdict.check.reason = `Passed after one correction. ${verdict.check.reason}`;
+    }
+  }
+  checks.push(verdict.check);
   return { status: "written", draft, category, facts: pulled.facts, sources: used, checks };
 }
 
 // Checks that only say a person must look. They never block a reviewer.
 const REVIEW_ONLY = new Set(["sensitive", "held-names"]);
 
-export type Verdict = { status: "published" | "held"; holdReason: string | null };
+export type Decision = { status: "published" | "held"; holdReason: string | null };
 
-export function decide(checks: Check[], mode: "review" | "auto"): Verdict {
+export function decide(checks: Check[], mode: "review" | "auto"): Decision {
   const failed = checks.filter((c) => !c.passed);
   const broken = failed.filter((c) => !REVIEW_ONLY.has(c.name));
   if (failed.length === 0 && mode === "auto") return { status: "published", holdReason: null };

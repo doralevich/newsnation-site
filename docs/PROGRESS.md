@@ -82,12 +82,14 @@ Done on branch `claude/app-takeover`:
 
 - Sponsor logos in the photo ads.
 - Scoring and writing, approved by David on December 23, 2026 within the caps in the settings file. The score job (every 30 minutes) has the small model pick a category and score each fresh group. The write job (hourly, 6 am to 10 pm New York) takes the best groups scoring 65 or more, reads their sources, pulls facts, drafts from the facts alone, runs the code checks and has a different model check every claim. Run them by hand with `npm run job:score` and `npm run job:write`.
+- First real run on staging, December 23, 2026: 60 groups scored and 2 stories written for 16 cents in total, about 8 cents a story. Both were held, each for one sentence the checker flagged.
+- A fix-up pass: the writer corrects what the checker flags, once, and the story is checked again.
 - Every model call is recorded with its cost. Jobs stop at the daily and monthly caps.
 - Review queue at /admin/review: each waiting story with its photo, checks, facts and sources, and Approve or Reject. Spending page at /admin/costs.
 - First grouping run on staging: of 10 groups with two or more items, 6 were right. The fact step is told to drop any source about a different event, which covers this for now.
 
 Still to do before the switch:
-- David adds the AI key (ANTHROPIC_API_KEY) to the staging project. Until then the score and write jobs answer "not-configured" and spend nothing. A photo library key (PEXELS_API_KEY) is optional. Without it stories use our own licensed photos.
+- A photo library key (PEXELS_API_KEY) on staging is optional. Without it stories use our own licensed photos.
 - The 40-story test set with planted errors (phase 4 exit test). The unit tests plant made-up facts, wrong numbers and copied text, but the full set is not built.
 - Automatic pause after three failed stories in a row.
 - Tighter grouping. The brief asks for 45 of 50 groups to be right.

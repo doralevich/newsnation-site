@@ -110,4 +110,5 @@
 - The checking model needs the provider account to keep data for 30 days, which is the default. An account set to keep no data would need a different checking model.
 - In review mode every story waits for a person, with the reason shown. Stories on sensitive topics or that name a held company wait for a person in auto mode too. A story from a single press outlet is still written but fails the source check, so it can never publish by itself.
 - Photos come from the photo library by search when its key is set, and only from the library's own image address with a description. Otherwise a story gets one of our own licensed photos.
+- When the checker flags sentences, the writer gets one chance to correct them and the corrected story goes through every check again. David asked for this on December 23, 2026 after the first two stories were each held for one loose sentence. The correction is kept only if it breaks no rule the first draft met. A story still flagged after that waits for a person.
 - Approving a story in the review queue publishes it. The reviewer's name is optional and fills the "Reviewed by" line.
