@@ -64,6 +64,15 @@ nav a:hover{color:var(--accent)}
 .row .item:first-child{border-left:0;padding-left:0}
 .row .item:last-child{padding-right:0}
 
+.news{border-top:3px solid var(--ink);padding-top:36px;padding-bottom:44px}
+.news-head{display:flex;align-items:baseline;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+.news-head h2{font-size:clamp(26px,3vw,38px);font-weight:800}
+.news-head p{color:var(--mute);font-size:15px}
+.news-list{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px}
+.news-list li{border-top:1px solid var(--rule);padding:16px 0 18px}
+.news-list span{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.news-list a{font-family:"Jost",sans-serif;font-weight:600;font-size:20px;line-height:1.25;color:var(--ink);text-decoration:none}
+.news-list a:hover{text-decoration:underline}
 .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 24px}
 .grid4 .item{border-top:3px solid var(--ink);padding:12px 0 0}
 .who p{font-size:19px;max-width:60ch}
@@ -112,9 +121,11 @@ footer .fine{margin-top:16px}
   .col-r{grid-column:2;padding-left:20px;border-left:1px solid var(--rule)}
   .section{grid-template-columns:minmax(0,1fr);gap:22px}
   .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .news-list{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:700px){
   .grid4{grid-template-columns:minmax(0,1fr)}
+  .news-list{grid-template-columns:minmax(0,1fr)}
   .masthead{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 16px;padding-top:20px;padding-bottom:24px}
   .mast-mid{grid-column:1/-1;grid-row:2}
   .mast-side{font-size:12px;min-height:0}
@@ -128,3 +139,4 @@ footer .fine{margin-top:16px}
   .row .item:first-child{border-top:0;padding-top:0}
   .cta .btn{flex:1 1 100%;text-align:center}
 }
+[hidden]{display:none!important}

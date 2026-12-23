@@ -43,7 +43,7 @@
 </header>
 
 <nav aria-label="Sections">
-  <ul class="wrap"><li><a href="#covers">Coverage</a></li><li><a href="#companies">AI companies</a></li><li><a href="#trending">New and hot</a></li><li><a href="#ai-for">AI for your profession</a></li><li><a href="#who">Who is behind this</a></li><li><a href="#faq">FAQ</a></li></ul>
+  <ul class="wrap"><li><a href="#news">Latest</a></li><li><a href="#covers">Coverage</a></li><li><a href="#companies">AI companies</a></li><li><a href="#trending">New and hot</a></li><li><a href="#ai-for">AI for your profession</a></li><li><a href="#who">Who is behind this</a></li><li><a href="#faq">FAQ</a></li></ul>
 </nav>
 
 <main id="main">
@@ -88,6 +88,11 @@
     </aside>
   </div>
 </div>
+
+<section class="wrap news" id="news" hidden>
+  <div class="news-head"><h2>Latest AI headlines</h2><p>From around the web, updated through the day. Each headline opens the original article.</p></div>
+  <ol class="news-list" id="news-list"></ol>
+</section>
 
 <section class="wrap section" id="companies">
   <h2>The AI companies</h2>
@@ -157,6 +162,19 @@
     if (!w || typeof w.temperature !== "number") return;
     document.getElementById("weather-place").textContent = w.place || "Your weather";
     document.getElementById("weather-now").textContent = Math.round(w.temperature) + "\u00b0" + w.unit + (w.summary ? ", " + w.summary : "");
+  }).catch(function () {});
+  fetch("/api/news").then(function (r) { return r.ok ? r.json() : null; }).then(function (data) {
+    if (!data || !data.items || !data.items.length) return;
+    var list = document.getElementById("news-list");
+    data.items.forEach(function (item) {
+      if (typeof item.url !== "string" || item.url.indexOf("https://") !== 0) return;
+      var li = document.createElement("li"), a = document.createElement("a"), meta = document.createElement("span");
+      a.href = item.url; a.rel = "noopener"; a.target = "_blank"; a.textContent = item.headline;
+      var when = new Date(item.publishedAt);
+      meta.textContent = item.source + " \u00b7 " + when.toLocaleDateString(undefined, { month: "short", day: "numeric" });
+      li.appendChild(meta); li.appendChild(a); list.appendChild(li);
+    });
+    if (list.children.length) document.getElementById("news").hidden = false;
   }).catch(function () {});
 })();
 </script>
