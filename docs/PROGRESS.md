@@ -76,11 +76,12 @@ Done on branch `claude/app-takeover`:
 - The collect job is connected to the database. It adds the launch feeds to the sources table, saves new items, records each run with a cost of zero, checks the off switch first and refuses to run twice within ten minutes. A timer calls it every 15 minutes on production deployments. The headline lists read saved items from the past 90 days, and fall back to the live feeds when nothing is saved.
 - First real run on staging, December 23, 2026: 428 items saved from 14 feeds in about 18 seconds, and a repeat run a minute later was refused as too soon. One feed, The Decoder, does not allow our crawler in its robots file, so it is skipped.
 - The new look on story, category and trust pages: square corners, plain labels, photo ads beside the lead story and beside each story, and one row of links across the trust pages.
+- Speed and accessibility checks on the new look, December 23, 2026, run on a local build with sample stories at phone settings. Lighthouse on six page types: accessibility 100 and best practices 100 on all, performance 97 to 100 on five, and 94 to 99 across three runs on the home page. Largest content loads in 0.8 to 1.3 seconds after the category lead photo was set to load early (it was 2.3 seconds). The search score reads low only because robots.txt blocks all crawlers until launch. An axe scan of 13 pages in light and dark at 375 and 1280 wide found no WCAG 2.2 AA violations.
 
 Still to do before the switch:
 - Our own stories on the section pages. For now they list other outlets' headlines.
 - Set a timer secret (CRON_SECRET) on the production project, so only the timer can start jobs.
 - Grouping and scoring of collected items, and the source health page (rest of phase 3).
 - Written stories (phase 4). This needs a paid AI key and David's approval of the cost.
-- Speed and accessibility checks on the new look.
+- Repeat the speed check on the real address at launch, since a local build does not show network time.
 - The hosting switch itself: a production domain change that only David approves.
