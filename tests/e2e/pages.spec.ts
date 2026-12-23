@@ -166,3 +166,33 @@ test("the home page shows real photographs that load", async ({ page }) => {
     expect((alt ?? "").length).toBeGreaterThan(10);
   }
 });
+
+for (const path of ["/companies", "/trending", "/ai-for"]) {
+  test(`${path} lists its sections`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    expect(await page.getByRole("main").getByRole("heading", { level: 2 }).count()).toBeGreaterThan(3);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+  });
+}
+
+for (const path of ["/companies/anthropic", "/trending/whats-new", "/ai-for/law-firms"]) {
+  test(`${path} loads with links to its sibling sections`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Latest headlines" })).toBeVisible();
+    await expect(page.getByRole("main").locator('[aria-current="page"]')).toHaveCount(1);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+  });
+}
+
+test("an unknown section shows the not-found page and is hidden from search engines", async ({ page }) => {
+  await page.goto("/ai-for/astronauts");
+  await expect(page.getByTestId("not-found")).toBeVisible();
+  await expect(page.locator('meta[name="robots"]').first()).toHaveAttribute("content", /noindex/);
+});
+
+test("the home page links to every section", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByTestId("section-index").getByRole("link")).toHaveCount(18);
+});

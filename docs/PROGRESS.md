@@ -72,9 +72,10 @@ Done on branch `claude/app-takeover`:
 - A launch note in place of empty story sections when no stories are published.
 - Photo advertisements for both sponsors on the home page.
 - The feed reader, robots check and collect job from the start of phase 3.
+- Section pages: AI companies (Anthropic, OpenAI, Gemini, Perplexity), new and hot (What's new, What's hot, Wearables, VPS) and AI for your profession (law firms, accounting firms, insurance agents, real estate agents, medical practices, students, recruiters). Each lists matching headlines from the feeds. They are left out of the sitemap until they carry our own stories.
 
 Still to do before the switch:
-- Pages for the AI companies, new and hot, and profession sections.
+- Our own stories on the section pages. For now they list other outlets' headlines.
 - Carry the new look through the story, category and trust pages and check each one.
 - Connect the collect job to the database and a timer.
 - Written stories (phase 4). This needs a paid AI key and David's approval of the cost.

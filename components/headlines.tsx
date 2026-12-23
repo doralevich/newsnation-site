@@ -1,8 +1,25 @@
-import { getHeadlines } from "@/lib/headlines";
+import { getHeadlines, type Headline } from "@/lib/headlines";
 import { Container } from "./ui";
 
 function day(iso: string): string {
   return new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" }).format(new Date(iso));
+}
+
+export function HeadlineList({ items }: { items: Headline[] }) {
+  return (
+    <ol className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3" data-testid="headline-list">
+      {items.map((item) => (
+        <li key={item.url} className="border-t border-line py-4">
+          <p className="mb-1 text-xs font-semibold uppercase tracking-widest text-primary">
+            {item.source} &middot; <time dateTime={item.publishedAt}>{day(item.publishedAt)}</time>
+          </p>
+          <a href={item.url} target="_blank" rel="noopener" className="font-display text-xl font-semibold leading-tight hover:underline">
+            {item.headline}
+          </a>
+        </li>
+      ))}
+    </ol>
+  );
 }
 
 // Other outlets' headlines, each linking to the original article.
@@ -18,18 +35,7 @@ export async function Headlines() {
           </h2>
           <p className="text-sm text-muted">From around the web, updated through the day. Each headline opens the original article.</p>
         </div>
-        <ol className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map((item) => (
-            <li key={item.url} className="border-t border-line py-4">
-              <p className="mb-1 text-xs font-semibold uppercase tracking-widest text-primary">
-                {item.source} &middot; <time dateTime={item.publishedAt}>{day(item.publishedAt)}</time>
-              </p>
-              <a href={item.url} target="_blank" rel="noopener" className="font-display text-xl font-semibold leading-tight hover:underline">
-                {item.headline}
-              </a>
-            </li>
-          ))}
-        </ol>
+        <HeadlineList items={items} />
       </Container>
     </section>
   );

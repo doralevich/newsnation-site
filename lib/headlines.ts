@@ -1,6 +1,7 @@
 import "server-only";
 import { cacheLife } from "next/cache";
 import { site } from "@/config/site";
+import type { Section } from "@/config/sections";
 import { launchSources } from "@/config/sources";
 import { parseFeed } from "@/lib/collect/feed";
 import { createFetcher } from "@/lib/collect/fetcher";
@@ -10,7 +11,7 @@ import { fingerprint } from "@/lib/collect/fingerprint";
 // Only the headline, link, source and date are kept, and every headline links
 // to the original article. Feed text is untrusted and is shown as plain text.
 
-export type Headline = { headline: string; url: string; source: string; publishedAt: string };
+export type Headline = { headline: string; url: string; source: string; tier: 1 | 2 | 3; publishedAt: string };
 
 const PER_SOURCE = 3;
 const TOTAL = 12;
@@ -44,7 +45,38 @@ export function pickHeadlines(bySource: Headline[][], now: number): Headline[] {
     .slice(0, TOTAL);
 }
 
-export async function getHeadlines(): Promise<Headline[]> {
+// Every recent item from the feeds, newest first, with repeats removed.
+export function poolHeadlines(bySource: Headline[][], now: number): Headline[] {
+  const seen = new Set<string>();
+  return bySource
+    .flat()
+    .filter((item) => item.url.startsWith("https://"))
+    .filter((item) => {
+      const age = now - Date.parse(item.publishedAt);
+      return age > -3600000 && age < MAX_AGE_MS;
+    })
+    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
+    .filter((item) => {
+      const print = fingerprint(item.url);
+      if (seen.has(print)) return false;
+      seen.add(print);
+      return true;
+    });
+}
+
+function escape(text: string): string {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+// The headlines that belong in a section, newest first.
+export function headlinesFor(pool: Headline[], section: Pick<Section, "match">, limit = 18): Headline[] {
+  const match = section.match;
+  if ("tier" in match) return pool.filter((item) => item.tier === match.tier).slice(0, limit);
+  const words = new RegExp(`(^|[^a-z0-9])(${match.keywords.map(escape).join("|")})([^a-z0-9]|$)`, "i");
+  return pool.filter((item) => words.test(item.headline)).slice(0, limit);
+}
+
+export async function getHeadlinePool(): Promise<Headline[]> {
   "use cache";
   cacheLife("minutes");
   const fetcher = createFetcher({ agentName: site.crawler.name, contactUrl: `${site.url}${site.crawler.contactPath}`, timeoutMs: 6000, minGapMs: 250 });
@@ -53,11 +85,21 @@ export async function getHeadlines(): Promise<Headline[]> {
     feeds.map(async (source): Promise<Headline[]> => {
       try {
         const items = parseFeed(await fetcher.get(source.feedUrl), source.feedUrl);
-        return items.flatMap((item) => (item.publishedAt ? [{ headline: tidy(item.headline), url: item.url, source: source.name, publishedAt: item.publishedAt }] : []));
+        return items.flatMap((item) => (item.publishedAt ? [{ headline: tidy(item.headline), url: item.url, source: source.name, tier: source.tier, publishedAt: item.publishedAt }] : []));
       } catch {
         return [];
       }
     }),
   );
-  return pickHeadlines(bySource, Date.now());
+  return poolHeadlines(bySource, Date.now());
+}
+
+// The home page mix: a few from each source, so no one outlet fills the list.
+export async function getHeadlines(): Promise<Headline[]> {
+  "use cache";
+  cacheLife("minutes");
+  const pool = await getHeadlinePool();
+  const bySource = new Map<string, Headline[]>();
+  for (const item of pool) bySource.set(item.source, [...(bySource.get(item.source) ?? []), item]);
+  return pickHeadlines([...bySource.values()], Date.now());
 }
