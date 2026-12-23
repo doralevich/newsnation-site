@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { FilterList } from "@/components/filter-list";
 import { NewsletterBlock } from "@/components/newsletter-block";
-import { Headlines } from "@/components/headlines";
+import { FrontPage } from "@/components/front-page";
 import { SectionIndex } from "@/components/section-pages";
 import { SponsorTile } from "@/components/sponsor";
 import {
@@ -58,22 +58,7 @@ export default async function Home() {
         </Container>
       ) : null}
 
-      {empty ? (
-        <Container className="py-10 lg:py-14" data-testid="launch-note">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-primary">
-            Launching soon
-          </p>
-          <p className="max-w-4xl font-display text-4xl font-extrabold leading-[1.02] tracking-tight sm:text-6xl">
-            The AI news that matters to your business. Nothing else.
-          </p>
-          <p className="mt-5 max-w-2xl text-xl leading-snug text-muted">
-            Our own briefings are on the way. Until then, here is what the AI
-            companies and the technology press are reporting today.
-          </p>
-        </Container>
-      ) : null}
-
-      <Headlines />
+      <FrontPage />
 
       <Container className="py-6">
         <SectionIndex />

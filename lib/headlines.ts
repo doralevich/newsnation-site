@@ -168,3 +168,54 @@ export async function getHeadlines(): Promise<Headline[]> {
     bySource.set(item.source, [...(bySource.get(item.source) ?? []), item]);
   return pickHeadlines([...bySource.values()], Date.now());
 }
+
+// The day's top news: one headline per scored story group, best score first.
+// Falls back to the newest headlines when nothing has been scored yet.
+export type TopHeadline = Headline & { score: number };
+
+type TopRow = {
+  score: number | null;
+  items: { headline: string; url: string; published_at: string | null; created_at: string; sources: { name: string; tier: number; status: string } | { name: string; tier: number; status: string }[] | null }[] | null;
+};
+
+export function pickTop(rows: TopRow[], now: number, limit: number): TopHeadline[] {
+  const result: TopHeadline[] = [];
+  for (const row of rows) {
+    const items = (row.items ?? []).flatMap((item) => {
+      const source = Array.isArray(item.sources) ? item.sources[0] : item.sources;
+      if (!source || source.status !== "active" || !item.url.startsWith("https://")) return [];
+      return [{ headline: tidy(item.headline), url: item.url, source: source.name, tier: source.tier as 1 | 2 | 3, publishedAt: new Date(item.published_at ?? item.created_at).toISOString() }];
+    });
+    // Press headlines read better than a company's own announcement title.
+    const best = items.sort((a, b) => (a.tier === 2 ? 0 : 1) - (b.tier === 2 ? 0 : 1) || b.publishedAt.localeCompare(a.publishedAt))[0];
+    if (!best || now - Date.parse(best.publishedAt) > TOP_AGE_MS) continue;
+    result.push({ ...best, score: row.score ?? 0 });
+  }
+  return result.sort((a, b) => b.score - a.score || b.publishedAt.localeCompare(a.publishedAt)).slice(0, limit);
+}
+
+const TOP_AGE_MS = 4 * 24 * 60 * 60 * 1000;
+
+export async function getTopHeadlines(limit = 9): Promise<TopHeadline[]> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag(HEADLINES_TAG);
+  const now = Date.now();
+  const db = serviceClient();
+  if (db) {
+    try {
+      const { data, error } = await db
+        .from("clusters")
+        .select("score, items(headline, url, published_at, created_at, sources(name, tier, status))")
+        .gte("score", 30)
+        .gte("updated_at", new Date(now - TOP_AGE_MS).toISOString())
+        .order("score", { ascending: false })
+        .limit(60);
+      const top = error ? [] : pickTop((data ?? []) as TopRow[], now, limit);
+      if (top.length >= 5) return top;
+    } catch {
+      // Fall through to the newest headlines.
+    }
+  }
+  return (await getHeadlines()).slice(0, limit).map((item) => ({ ...item, score: 0 }));
+}

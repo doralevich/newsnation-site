@@ -97,3 +97,10 @@ Still to do before the switch:
 - Set a timer secret (CRON_SECRET) on the production project, so only the timer can start jobs.
 - Repeat the speed check on the real address at launch, since a local build does not show network time.
 - The hosting switch itself: a production domain change that only David approves.
+
+## Front page from real news
+
+- The home page now opens with the day's top news from the feeds: a lead story with a photo, four more beside it, a row of four photo cards, then a band for each section that has news (Anthropic, OpenAI, Gemini and so on), then more headlines.
+- Top news is ranked by the score the score job gives each story group. Until groups are scored, the newest headlines are used.
+- Section pages show their first three headlines with photos.
+- Every headline names its outlet and opens the original article. Photos are our licensed stock, matched to the headline by topic, never the outlet's picture.
