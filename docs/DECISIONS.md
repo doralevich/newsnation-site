@@ -120,3 +120,15 @@ The front page is built from feed headlines until our own stories are approved. 
 ## One story per category before the usual bar
 
 Only four of eight categories had a group scoring 65 or more, so four categories had no story of ours. The write job now takes the best group of each category that has no story yet today, as long as it scores 45 or more (`categoryFloorScore` in `config/site.ts`). Every check still runs and review mode still holds each story for approval.
+
+## One accent color
+
+David asked for white with black and red only. The light theme's second background is now white, and every category uses the brand red instead of its own color. The dark theme keeps its own values.
+
+## A sponsor section on the front page
+
+The first sponsor gets a full section on the front page. Its text lives in `config/site.ts` under `feature`. It carries the "Advertisement" label and its link is marked as sponsored, the same as every other ad.
+
+## Staging publishes automatically
+
+- 2026-12-24: David asked for auto publish on the staging site. The `publish_mode` setting there is now `auto`: a story that passes every check publishes when it is written, and a story that fails any check stays held. Production is unchanged and still waits on the legal answer.

@@ -110,3 +110,10 @@ Still to do before the switch:
 - The front page has a band for each story category that has news, ahead of the company and topic bands.
 - Each category page shows "In the news": the category's top headlines with photos, each linking to the original.
 - The write job now covers every category. The best group in a category with no story yet today is written first, down to a score of 45. After that the usual bar of 65 applies. Daily and monthly cost caps and the 15 a day limit are unchanged.
+
+## Front page in three columns, one accent color
+
+- The top of the front page is three columns, as on the landing page: the lead story in the middle, top stories and an advertisement on each side. Type sizes follow the landing page.
+- White background, black type, one red accent. The grey bands are gone and every category label is the same red.
+- "AI for your profession" sits right under the top block, with a photo, a line and the newest headline for each profession.
+- The first sponsor has its own section on the front page, labeled as an advertisement.

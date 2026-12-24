@@ -41,16 +41,16 @@ function SponsorName({ sponsor, className = "" }: { sponsor: Sponsor; className?
 export function SponsorCard({ sponsor, placement }: { sponsor: Sponsor; placement: Placement }) {
   return (
     <aside aria-label="Advertisement" data-testid="sponsor-card">
-      <a href={sponsorHref(sponsor.cta.href, placement)} rel={REL} target="_blank" className="group relative flex min-h-56 flex-col justify-end overflow-hidden bg-[#0b0b0c] p-6 pt-12 text-white sm:p-8 sm:pt-12">
+      <a href={sponsorHref(sponsor.cta.href, placement)} rel={REL} target="_blank" className="group relative flex min-h-56 flex-col justify-end overflow-hidden rounded-card bg-[#0b0b0c] p-6 pt-12 text-white sm:p-8 sm:pt-12">
         <Image src={sponsor.photo.src} alt={sponsor.photo.alt} fill sizes="(min-width: 1024px) 1100px, 100vw" className="object-cover opacity-45 transition-opacity group-hover:opacity-35" />
-        <span className="absolute left-0 top-0 bg-[#0b0b0c] px-3 py-1 text-[11px] font-semibold uppercase tracking-widest">Advertisement</span>
+        <span className="absolute left-0 top-0 rounded-br-card bg-[#0b0b0c] px-3 py-1 text-[11px] font-semibold uppercase tracking-widest">Advertisement</span>
         <span className="relative flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <span className="max-w-xl">
             <SponsorName sponsor={sponsor} />
             <span className="mt-3 block font-display text-3xl font-bold leading-tight">{sponsor.ad.headline}</span>
             <span className="mt-2 block text-base leading-snug">{sponsor.ad.body}</span>
           </span>
-          <span className="inline-flex min-h-11 shrink-0 items-center self-start bg-[#c7350b] px-5 text-sm font-semibold sm:self-auto">{sponsor.cta.label}</span>
+          <span className="inline-flex min-h-11 shrink-0 items-center self-start rounded-card bg-[#c7350b] px-5 text-sm font-semibold sm:self-auto">{sponsor.cta.label}</span>
         </span>
       </a>
     </aside>
@@ -61,14 +61,44 @@ export function SponsorCard({ sponsor, placement }: { sponsor: Sponsor; placemen
 export function SponsorTile({ sponsor, placement }: { sponsor: Sponsor; placement: Placement }) {
   return (
     <aside aria-label="Advertisement" data-testid="sponsor-tile">
-      <a href={sponsorHref(sponsor.cta.href, placement)} rel={REL} target="_blank" className="group relative flex min-h-80 flex-col justify-end overflow-hidden bg-[#0b0b0c] p-5 text-white">
+      <a href={sponsorHref(sponsor.cta.href, placement)} rel={REL} target="_blank" className="group relative flex min-h-80 flex-col justify-end overflow-hidden rounded-card bg-[#0b0b0c] p-5 text-white">
         <Image src={sponsor.photo.src} alt={sponsor.photo.alt} fill sizes="(min-width: 1024px) 320px, 100vw" className="object-cover opacity-55 transition-opacity group-hover:opacity-45" />
-        <span className="absolute left-0 top-0 bg-[#0b0b0c] px-3 py-1 text-[11px] font-semibold uppercase tracking-widest">Advertisement</span>
+        <span className="absolute left-0 top-0 rounded-br-card bg-[#0b0b0c] px-3 py-1 text-[11px] font-semibold uppercase tracking-widest">Advertisement</span>
         <SponsorName sponsor={sponsor} className="relative" />
         <span className="relative mt-3 font-display text-2xl font-bold leading-tight">{sponsor.ad.headline}</span>
         <span className="relative mt-2 text-sm leading-snug">{sponsor.ad.body}</span>
-        <span className="relative mt-4 inline-flex min-h-11 items-center self-start bg-[#c7350b] px-4 text-sm font-semibold">{sponsor.cta.label}</span>
+        <span className="relative mt-4 inline-flex min-h-11 items-center self-start rounded-card bg-[#c7350b] px-4 text-sm font-semibold">{sponsor.cta.label}</span>
       </a>
+    </aside>
+  );
+}
+
+// A sponsor's own section on the front page. It is labeled as an
+// advertisement and every link in it is marked as sponsored.
+export function SponsorFeature({ sponsor, placement }: { sponsor: Sponsor; placement: Placement }) {
+  if (!sponsor.feature) return null;
+  const href = sponsorHref(sponsor.cta.href, placement);
+  return (
+    <aside aria-label={`Advertisement from ${sponsor.name}`} className="bg-[#0b0b0c] text-white" data-testid="sponsor-feature">
+      <div className="mx-auto grid w-full max-w-[1360px] gap-x-12 gap-y-8 px-[clamp(18px,4vw,48px)] py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:py-16">
+        <div>
+          <p className="mb-5 text-[11px] font-semibold uppercase tracking-widest">Advertisement</p>
+          <SponsorName sponsor={sponsor} />
+          <h2 className="mt-6 font-display text-[clamp(28px,3.6vw,48px)] font-extrabold leading-[1.05] tracking-tight">{sponsor.feature.headline}</h2>
+          <p className="mt-4 max-w-xl text-lg leading-snug">{sponsor.feature.body}</p>
+          <a href={href} rel={REL} target="_blank" className="mt-7 inline-flex min-h-12 items-center rounded-card bg-[#c7350b] px-5 text-base font-semibold hover:bg-white hover:text-[#0b0b0c]">
+            {sponsor.cta.label}
+          </a>
+        </div>
+        <ul className="grid gap-x-8 gap-y-7 self-center sm:grid-cols-2">
+          {sponsor.feature.points.map((point) => (
+            <li key={point.title} className="border-t-[3px] border-[#c7350b] pt-3">
+              <h3 className="font-display text-[22px] font-bold leading-tight">{point.title}</h3>
+              <p className="mt-1.5 text-[15px] leading-snug">{point.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
     </aside>
   );
 }

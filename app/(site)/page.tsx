@@ -1,9 +1,8 @@
 import Link from "next/link";
 import { FilterList } from "@/components/filter-list";
 import { NewsletterBlock } from "@/components/newsletter-block";
-import { FrontPage } from "@/components/front-page";
+import { FallbackAds, FrontPage } from "@/components/front-page";
 import { SectionIndex } from "@/components/section-pages";
-import { SponsorTile } from "@/components/sponsor";
 import {
   FeatureRow,
   Photo,
@@ -281,11 +280,7 @@ export default async function Home() {
 
       <Container className="space-y-8 py-12">
         <NewsletterBlock source="home" id="subscribe" />
-        <div className="grid gap-6 sm:grid-cols-2">
-          {site.sponsors.map((sponsor) => (
-            <SponsorTile key={sponsor.id} sponsor={sponsor} placement="home" />
-          ))}
-        </div>
+        <FallbackAds />
       </Container>
     </>
   );
