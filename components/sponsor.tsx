@@ -72,3 +72,33 @@ export function SponsorTile({ sponsor, placement }: { sponsor: Sponsor; placemen
     </aside>
   );
 }
+
+// A sponsor's own section on the front page. It is labeled as an
+// advertisement and every link in it is marked as sponsored.
+export function SponsorFeature({ sponsor, placement }: { sponsor: Sponsor; placement: Placement }) {
+  if (!sponsor.feature) return null;
+  const href = sponsorHref(sponsor.cta.href, placement);
+  return (
+    <aside aria-label={`Advertisement from ${sponsor.name}`} className="bg-[#0b0b0c] text-white" data-testid="sponsor-feature">
+      <div className="mx-auto grid w-full max-w-[1360px] gap-x-12 gap-y-8 px-[clamp(18px,4vw,48px)] py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:py-16">
+        <div>
+          <p className="mb-5 text-[11px] font-semibold uppercase tracking-widest">Advertisement</p>
+          <SponsorName sponsor={sponsor} />
+          <h2 className="mt-6 font-display text-[clamp(28px,3.6vw,48px)] font-extrabold leading-[1.05] tracking-tight">{sponsor.feature.headline}</h2>
+          <p className="mt-4 max-w-xl text-lg leading-snug">{sponsor.feature.body}</p>
+          <a href={href} rel={REL} target="_blank" className="mt-7 inline-flex min-h-12 items-center bg-[#c7350b] px-5 text-base font-semibold hover:bg-white hover:text-[#0b0b0c]">
+            {sponsor.cta.label}
+          </a>
+        </div>
+        <ul className="grid gap-x-8 gap-y-7 self-center sm:grid-cols-2">
+          {sponsor.feature.points.map((point) => (
+            <li key={point.title} className="border-t-[3px] border-[#c7350b] pt-3">
+              <h3 className="font-display text-[22px] font-bold leading-tight">{point.title}</h3>
+              <p className="mt-1.5 text-[15px] leading-snug">{point.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </aside>
+  );
+}

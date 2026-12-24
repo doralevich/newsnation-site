@@ -19,6 +19,8 @@ export type Sponsor = {
   logo: { src: string; width: number; height: number; showHeight: number } | null;
   photo: { src: string; alt: string };
   ad: { headline: string; body: string };
+  // A full section on the front page, labeled as an advertisement.
+  feature?: { headline: string; body: string; points: { title: string; text: string }[] };
 };
 
 export const site = {
@@ -47,7 +49,7 @@ export const site = {
     text: "#0B0B0C",
     textMuted: "#55575D",
     background: "#FFFFFF",
-    backgroundAlt: "#F4F4F5",
+    backgroundAlt: "#FFFFFF",
     border: "#DEDFE2",
     dark: {
       primary: "#FF8A5C",
@@ -70,6 +72,16 @@ export const site = {
         headline: "Put AI agents to work in your business",
         body: "Apollo Claw sets up AI agents for intake, follow-up and reporting, and trains your team to run them.",
       },
+      feature: {
+        headline: "AI agents that do the follow-up your team never has time for",
+        body: "Apollo Claw sets up AI agents inside your business and trains your team to run them.",
+        points: [
+          { title: "Intake", text: "Every new lead gets an answer and the right questions, day or night." },
+          { title: "Follow-up", text: "Reminders, check-ins and next steps go out on time." },
+          { title: "Reporting", text: "The numbers you ask for each week, ready without the spreadsheet work." },
+          { title: "Training", text: "Your team learns to run the agents, so you are not locked in." },
+        ],
+      },
     },
     {
       id: "dbdo",
@@ -85,15 +97,15 @@ export const site = {
     },
   ] satisfies Sponsor[],
   categories: [
-    { slug: "models-tools", name: "Models and Tools", description: "New AI models, apps and features, and what they newly make possible", color: "#1A3FB0", colorDark: "#8FA8FF" },
-    { slug: "agents", name: "Agents at Work", description: "AI agents doing real jobs: intake, follow-up, reporting, support", color: "#0F766E", colorDark: "#5EEAD4" },
-    { slug: "costs", name: "Costs and Pricing", description: "Plan changes, usage prices, when to switch", color: "#8F5606", colorDark: "#FACC15" },
-    { slug: "privacy-risk", name: "Privacy and Risk", description: "Data policies, security incidents, regulation", color: "#B91C1C", colorDark: "#FCA5A5" },
-    { slug: "search-marketing", name: "Search and Marketing", description: "How AI answers change the way customers find a business", color: "#7C3AED", colorDark: "#C4B5FD" },
-    { slug: "worth-ignoring", name: "Worth Ignoring", description: "Loud stories that change nothing for most readers, and why", color: "#475569", colorDark: "#A3ADBF" },
-    { slug: "tech", name: "Big Tech and Devices", description: "Phones, computers, chips, software and platform news", color: "#0369A1", colorDark: "#7DD3FC" },
-    { slug: "everyday", name: "For Everyday Users", description: "Tips, scams to avoid, settings to change, features to try", color: "#15803D", colorDark: "#86EFAC" },
-    { slug: "resources", name: "Resources", description: "Guides, tool directory, glossary, price tracker", color: "#BE185D", colorDark: "#F9A8D4" },
+    { slug: "models-tools", name: "Models and Tools", description: "New AI models, apps and features, and what they newly make possible", color: "#C7350B", colorDark: "#FF8A5C" },
+    { slug: "agents", name: "Agents at Work", description: "AI agents doing real jobs: intake, follow-up, reporting, support", color: "#C7350B", colorDark: "#FF8A5C" },
+    { slug: "costs", name: "Costs and Pricing", description: "Plan changes, usage prices, when to switch", color: "#C7350B", colorDark: "#FF8A5C" },
+    { slug: "privacy-risk", name: "Privacy and Risk", description: "Data policies, security incidents, regulation", color: "#C7350B", colorDark: "#FF8A5C" },
+    { slug: "search-marketing", name: "Search and Marketing", description: "How AI answers change the way customers find a business", color: "#C7350B", colorDark: "#FF8A5C" },
+    { slug: "worth-ignoring", name: "Worth Ignoring", description: "Loud stories that change nothing for most readers, and why", color: "#C7350B", colorDark: "#FF8A5C" },
+    { slug: "tech", name: "Big Tech and Devices", description: "Phones, computers, chips, software and platform news", color: "#C7350B", colorDark: "#FF8A5C" },
+    { slug: "everyday", name: "For Everyday Users", description: "Tips, scams to avoid, settings to change, features to try", color: "#C7350B", colorDark: "#FF8A5C" },
+    { slug: "resources", name: "Resources", description: "Guides, tool directory, glossary, price tracker", color: "#C7350B", colorDark: "#FF8A5C" },
   ] satisfies Category[],
   // The category that gets its own band on the home page.
   signatureCategory: "worth-ignoring",
