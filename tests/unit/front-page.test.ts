@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 vi.mock("server-only", () => ({}));
 vi.mock("next/cache", () => ({ cacheLife: () => {}, cacheTag: () => {} }));
 
-import { pickTop } from "@/lib/headlines";
+import { pickByCategory, pickTop } from "@/lib/headlines";
 import { LIBRARY, photoFor } from "@/lib/photos";
 
 const now = Date.parse("2026-12-23T20:00:00Z");
@@ -64,5 +64,23 @@ describe("photos for headlines", () => {
 
   it("every photo has alt text", () => {
     for (const photo of LIBRARY) expect(photo.alt.length).toBeGreaterThan(10);
+  });
+});
+
+describe("news by category", () => {
+  it("files each story group under its category, best score first", () => {
+    const at = "2026-12-23T10:00:00Z";
+    const news = pickByCategory(
+      [
+        { category: "agents", score: 40, items: [item("Second", "https://a.example/1", "A", 2, at)] },
+        { category: "agents", score: 55, items: [item("First", "https://a.example/2", "A", 2, at)] },
+        { category: "tech", score: 30, items: [item("Chips", "https://a.example/3", "A", 2, at)] },
+        { category: null, score: 90, items: [item("Unfiled", "https://a.example/4", "A", 2, at)] },
+      ],
+      now,
+      5,
+    );
+    expect(Object.keys(news).sort()).toEqual(["agents", "tech"]);
+    expect(news.agents?.map((n) => n.headline)).toEqual(["First", "Second"]);
   });
 });

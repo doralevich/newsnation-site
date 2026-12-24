@@ -94,6 +94,11 @@ export function dbWriteStore(db: SupabaseClient): WriteStore {
       return result.count ?? 0;
     },
 
+    async categoriesSince(sinceIso) {
+      const rows = must("category read", await db.from("stories").select("category").eq("is_sample", false).gte("created_at", sinceIso).limit(200)) as { category: string }[];
+      return [...new Set(rows.map((r) => r.category))];
+    },
+
     async recentHeadlines(sinceIso) {
       const rows = must("headline read", await db.from("stories").select("headline").eq("is_sample", false).neq("status", "rejected").gte("created_at", sinceIso).limit(500)) as { headline: string }[];
       return rows.map((r) => r.headline);
