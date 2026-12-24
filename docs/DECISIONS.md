@@ -128,3 +128,7 @@ David asked for white with black and red only. The light theme's second backgrou
 ## A sponsor section on the front page
 
 The first sponsor gets a full section on the front page. Its text lives in `config/site.ts` under `feature`. It carries the "Advertisement" label and its link is marked as sponsored, the same as every other ad.
+
+## Staging publishes automatically
+
+- 2026-12-24: David asked for auto publish on the staging site. The `publish_mode` setting there is now `auto`: a story that passes every check publishes when it is written, and a story that fails any check stays held. Production is unchanged and still waits on the legal answer.
