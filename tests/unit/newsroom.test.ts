@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { site } from "@/config/site";
 import { codeChecks, duplicateOf, longestSharedRun, quoteFound, sensitiveTopics, sourceRule, styleProblems } from "@/lib/newsroom/checks";
-import { runScore, runWrite, summarizeNewsroom, type ScoreStore, type StoryInput, type WriteStore } from "@/lib/newsroom/jobs";
+import { orderForCoverage, runScore, runWrite, summarizeNewsroom, type ScoreStore, type StoryInput, type WriteStore } from "@/lib/newsroom/jobs";
 import { BudgetStop, capReached, costUsd, createAsk, ModelFailed, periodStart, type Call, type CostRow, type Ledger, type Reply } from "@/lib/newsroom/model";
 import { htmlToText } from "@/lib/newsroom/page";
 import { pickPhoto, STOCK } from "@/lib/newsroom/photo";
@@ -392,6 +392,7 @@ function writeStore(clusters: Cluster[], storiesToday = 0) {
     ...book.log,
     scoredClusters: async () => clusters.filter((c) => status.get(c.id) === "scored"),
     storiesSince: async () => storiesToday + saved.length,
+    categoriesSince: async () => [],
     recentHeadlines: async () => [],
     claim: async (id) => (status.get(id) === "scored" ? (status.set(id, "drafting"), true) : false),
     release: async (id) => void status.set(id, "scored"),
@@ -482,5 +483,19 @@ describe("write job", () => {
     expect(status.get("c1")).toBe("skipped");
     expect(status.get("c2")).toBe("drafted");
     expect(saved).toHaveLength(1);
+  });
+});
+
+describe("covering every category", () => {
+  const group = (id: string, category: string | null, score: number): Cluster => ({ ...CLUSTER, id, category, score });
+
+  it("puts the best group of each uncovered category first, then the rest above the bar", () => {
+    const pool = [group("a", "models-tools", 80), group("b", "models-tools", 70), group("c", "agents", 50), group("d", "agents", 47), group("e", "tech", 66)];
+    expect(orderForCoverage(pool, ["tech"], 65).map((c) => c.id)).toEqual(["a", "c", "b", "e"]);
+  });
+
+  it("leaves out low scores in categories that already have a story today", () => {
+    const pool = [group("a", "agents", 50), group("b", null, 90)];
+    expect(orderForCoverage(pool, ["agents"], 65).map((c) => c.id)).toEqual(["b"]);
   });
 });

@@ -194,7 +194,7 @@ export function pickTop(rows: TopRow[], now: number, limit: number): TopHeadline
   return result.sort((a, b) => b.score - a.score || b.publishedAt.localeCompare(a.publishedAt)).slice(0, limit);
 }
 
-const TOP_AGE_MS = 4 * 24 * 60 * 60 * 1000;
+const TOP_AGE_MS = 6 * 24 * 60 * 60 * 1000;
 
 export async function getTopHeadlines(limit = 9): Promise<TopHeadline[]> {
   "use cache";
@@ -218,4 +218,36 @@ export async function getTopHeadlines(limit = 9): Promise<TopHeadline[]> {
     }
   }
   return (await getHeadlines()).slice(0, limit).map((item) => ({ ...item, score: 0 }));
+}
+
+// The news in each story category, best score first, one headline per story
+// group. The score job files each group under a category.
+export type CategoryRow = TopRow & { category: string | null };
+
+export function pickByCategory(rows: CategoryRow[], now: number, perCategory: number): Record<string, TopHeadline[]> {
+  const groups = new Map<string, CategoryRow[]>();
+  for (const row of rows) if (row.category) groups.set(row.category, [...(groups.get(row.category) ?? []), row]);
+  return Object.fromEntries([...groups].map(([category, list]) => [category, pickTop(list, now, perCategory)]));
+}
+
+export async function getCategoryHeadlines(perCategory = 12): Promise<Record<string, TopHeadline[]>> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag(HEADLINES_TAG);
+  const now = Date.now();
+  const db = serviceClient();
+  if (!db) return {};
+  try {
+    const { data, error } = await db
+      .from("clusters")
+      .select("category, score, items(headline, url, published_at, created_at, sources(name, tier, status))")
+      .not("category", "is", null)
+      .gte("score", 15)
+      .gte("updated_at", new Date(now - TOP_AGE_MS).toISOString())
+      .order("score", { ascending: false })
+      .limit(300);
+    return error ? {} : pickByCategory((data ?? []) as CategoryRow[], now, perCategory);
+  } catch {
+    return {};
+  }
 }

@@ -104,3 +104,9 @@ Still to do before the switch:
 - Top news is ranked by the score the score job gives each story group. Until groups are scored, the newest headlines are used.
 - Section pages show their first three headlines with photos.
 - Every headline names its outlet and opens the original article. Photos are our licensed stock, matched to the headline by topic, never the outlet's picture.
+
+## News and stories in every category
+
+- The front page has a band for each story category that has news, ahead of the company and topic bands.
+- Each category page shows "In the news": the category's top headlines with photos, each linking to the original.
+- The write job now covers every category. The best group in a category with no story yet today is written first, down to a score of 45. After that the usual bar of 65 applies. Daily and monthly cost caps and the 15 a day limit are unchanged.

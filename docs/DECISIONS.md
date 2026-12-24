@@ -116,3 +116,7 @@
 ## Front page shows other outlets' headlines with our own photos
 
 The front page is built from feed headlines until our own stories are approved. We show only the headline, the outlet name and the time, and link to the original. Photos come from our licensed stock library and are picked by topic words in the headline. No headline appears twice on the page, and no photo repeats until all have been used.
+
+## One story per category before the usual bar
+
+Only four of eight categories had a group scoring 65 or more, so four categories had no story of ours. The write job now takes the best group of each category that has no story yet today, as long as it scores 45 or more (`categoryFloorScore` in `config/site.ts`). Every check still runs and review mode still holds each story for approval.

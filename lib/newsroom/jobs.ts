@@ -37,6 +37,8 @@ export type ScoreStore = RunLog & {
 export type WriteStore = RunLog & {
   scoredClusters: (minScore: number, limit: number) => Promise<Cluster[]>;
   storiesSince: (sinceIso: string) => Promise<number>;
+  // The categories that already have a story written since then.
+  categoriesSince: (sinceIso: string) => Promise<string[]>;
   recentHeadlines: (sinceIso: string) => Promise<string[]>;
   // True when this run now owns the group. False when another run took it.
   claim: (clusterId: string) => Promise<boolean>;
@@ -84,6 +86,22 @@ export async function runScore(store: ScoreStore, makeAsk: MakeAsk, now: number 
   }
 }
 
+// Which groups to write, in order. The best group of each category that has
+// no story yet today comes first, so every category gets covered. Those may
+// score below the usual bar. After them come the rest that clear the bar.
+export function orderForCoverage(pool: Cluster[], covered: string[], threshold: number): Cluster[] {
+  const byScore = [...pool].sort((a, b) => (b.score ?? 0) - (a.score ?? 0));
+  const seen = new Set(covered);
+  const first: Cluster[] = [];
+  for (const cluster of byScore) {
+    if (!cluster.category || seen.has(cluster.category)) continue;
+    seen.add(cluster.category);
+    first.push(cluster);
+  }
+  const taken = new Set(first.map((c) => c.id));
+  return [...first, ...byScore.filter((c) => !taken.has(c.id) && (c.score ?? 0) >= threshold)];
+}
+
 export type WriteDeps = {
   makeAsk: MakeAsk;
   readSources: (cluster: Cluster) => Promise<SourceText[]>;
@@ -110,7 +128,9 @@ export async function runWrite(store: WriteStore, deps: WriteDeps, now: number =
     const room = Math.min(site.limits.storiesPerRun, site.limits.maxBriefsPerDay - today);
     if (room <= 0) report.stopped = "The daily story limit is reached";
     const fresh = now - site.limits.freshHours * HOUR;
-    const candidates = room > 0 ? (await store.scoredClusters(site.limits.draftScoreThreshold, 40)).filter((c) => c.items.length > 0 && newestAt(c) >= fresh) : [];
+    const floor = Math.min(site.limits.categoryFloorScore, site.limits.draftScoreThreshold);
+    const pool = room > 0 ? (await store.scoredClusters(floor, 60)).filter((c) => c.items.length > 0 && newestAt(c) >= fresh) : [];
+    const candidates = orderForCoverage(pool, room > 0 ? await store.categoriesSince(periodStart(now, "day")) : [], site.limits.draftScoreThreshold);
     const recent = room > 0 ? await store.recentHeadlines(new Date(now - site.limits.duplicateWindowDays * 24 * HOUR).toISOString()) : [];
 
     for (const cluster of candidates) {

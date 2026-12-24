@@ -134,6 +134,8 @@ export const site = {
   limits: {
     maxBriefsPerDay: 15,
     draftScoreThreshold: 65,
+    // A category with no story yet today may take its best group down to this score.
+    categoryFloorScore: 45,
     scoreWeights: { readerEffect: 35, sourceQuality: 25, novelty: 20, usefulness: 20 },
     monthlyCostAlertUsd: 150,
     monthlyCostCapUsd: 300,
