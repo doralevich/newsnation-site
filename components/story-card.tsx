@@ -35,7 +35,7 @@ export function Photo({
   className?: string;
 }) {
   return (
-    <div className={`relative overflow-hidden bg-paper-alt ${SHAPES[shape]} ${className}`} data-testid="photo">
+    <div className={`relative overflow-hidden rounded-card bg-paper-alt ${SHAPES[shape]} ${className}`} data-testid="photo">
       <Image
         src={image.src}
         alt={image.alt}
