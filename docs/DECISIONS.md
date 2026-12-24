@@ -132,3 +132,7 @@ The first sponsor gets a full section on the front page. Its text lives in `conf
 ## Staging publishes automatically
 
 - 2026-12-24: David asked for auto publish on the staging site. The `publish_mode` setting there is now `auto`: a story that passes every check publishes when it is written, and a story that fails any check stays held. Production is unchanged and still waits on the legal answer.
+
+## A lower bar for writing
+
+- 2026-12-24: With auto publish on, the writer found nothing to write: the best group left scored 60 and the bar was 65. The bar is now 45, and 40 for a category with no story yet today. Every story still has to pass every check before it publishes, and the spending caps are unchanged.
