@@ -124,3 +124,5 @@ Still to do before the switch:
 
 - 2026-12-25: Profession pages use their picture as the background of the page title, so the headlines sit higher.
 - 2026-12-25: Footer inverted: black background, white and red writing.
+- 2026-12-25: Top bar is black with white writing and carries the date and time on the left.
+- 2026-12-25: Sidebar ad redrawn: sharp photo on top, the sponsor logo large on black below.

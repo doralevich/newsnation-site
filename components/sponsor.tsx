@@ -57,17 +57,26 @@ export function SponsorCard({ sponsor, placement }: { sponsor: Sponsor; placemen
   );
 }
 
-// A photo advertisement for a side column. The whole tile is one link.
+// An advertisement for a side column: a sharp photo on top, then the
+// sponsor's logo, large, on black. The whole tile is one link.
 export function SponsorTile({ sponsor, placement }: { sponsor: Sponsor; placement: Placement }) {
   return (
     <aside aria-label="Advertisement" data-testid="sponsor-tile">
-      <a href={sponsorHref(sponsor.cta.href, placement)} rel={REL} target="_blank" className="group relative flex min-h-80 flex-col justify-end overflow-hidden rounded-card bg-[#0b0b0c] p-5 text-white">
-        <Image src={sponsor.photo.src} alt={sponsor.photo.alt} fill sizes="(min-width: 1024px) 320px, 100vw" className="object-cover opacity-55 transition-opacity group-hover:opacity-45" />
-        <span className="absolute left-0 top-0 rounded-br-card bg-[#0b0b0c] px-3 py-1 text-[11px] font-semibold uppercase tracking-widest">Advertisement</span>
-        <SponsorName sponsor={sponsor} className="relative" />
-        <span className="relative mt-3 font-display text-xl font-semibold leading-tight">{sponsor.ad.headline}</span>
-        <span className="relative mt-2 text-sm leading-snug">{sponsor.ad.body}</span>
-        <span className="relative mt-4 inline-flex min-h-11 items-center self-start rounded-card bg-[#c7350b] px-4 text-sm font-semibold">{sponsor.cta.label}</span>
+      <a href={sponsorHref(sponsor.cta.href, placement)} rel={REL} target="_blank" className="group flex flex-col overflow-hidden rounded-card bg-[#0b0b0c] text-white">
+        <span className="relative block aspect-[16/9]">
+          <Image src={sponsor.photo.src} alt={sponsor.photo.alt} fill sizes="(min-width: 1024px) 320px, 100vw" className="object-cover" />
+          <span className="absolute left-0 top-0 rounded-br-card bg-[#0b0b0c] px-3 py-1 text-[11px] font-semibold uppercase tracking-widest">Advertisement</span>
+        </span>
+        <span className="flex flex-col border-t-[3px] border-[#c7350b] p-5">
+          {sponsor.logo ? (
+            <Image src={sponsor.logo.src} alt={sponsor.name} width={sponsor.logo.width} height={sponsor.logo.height} unoptimized className="block h-auto w-full max-w-[240px]" data-testid="sponsor-logo" />
+          ) : (
+            <span className="font-display text-2xl font-semibold tracking-tight">{sponsor.name}</span>
+          )}
+          <span className="mt-4 font-display text-xl font-semibold leading-tight">{sponsor.ad.headline}</span>
+          <span className="mt-2 text-sm leading-snug text-white/85">{sponsor.ad.body}</span>
+          <span className="mt-4 inline-flex min-h-11 items-center self-start rounded-card bg-[#c7350b] px-4 text-sm font-semibold group-hover:opacity-90">{sponsor.cta.label}</span>
+        </span>
       </a>
     </aside>
   );
