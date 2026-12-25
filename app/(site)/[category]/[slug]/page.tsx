@@ -5,7 +5,7 @@ import { pickSponsor, SponsorCard, SponsorTile } from "@/components/sponsor";
 import { Photo, StoryGrid } from "@/components/story-card";
 import { Corrections, Prose, SourcesBox, Stamp } from "@/components/story-parts";
 import { CategoryLabel, Container, SampleNote } from "@/components/ui";
-import { getSnapshot, getStory, isStoryCategory, relatedStories, storyPath, termsIn, topicsOf } from "@/lib/content";
+import { getSnapshot, getStory, isStoryCategory, relatedStories, storyPath, topicsOf } from "@/lib/content";
 import { indexable, storyJsonLd } from "@/lib/seo";
 
 type Props = { params: Promise<{ category: string; slug: string }> };
@@ -52,7 +52,6 @@ export default async function StoryPage({ params }: Props) {
   const snapshot = await getSnapshot();
   const related = relatedStories(snapshot, story);
   const topics = topicsOf(snapshot, story);
-  const terms = termsIn(snapshot, story);
 
   return (
     <article>
@@ -104,24 +103,14 @@ export default async function StoryPage({ params }: Props) {
         <Corrections story={story} />
         <SourcesBox story={story} />
 
-        {topics.length + terms.length > 0 ? (
-          <section aria-label="Topics and terms" className="space-y-3">
+        {topics.length > 0 ? (
+          <section aria-label="Topics" className="space-y-3">
             {topics.length > 0 ? (
               <p className="flex flex-wrap items-center gap-2">
                 <span className="label text-muted">Topics</span>
                 {topics.map((t) => (
                   <Link key={t.slug} href={`/topic/${t.slug}`} className="chip label">
                     {t.name}
-                  </Link>
-                ))}
-              </p>
-            ) : null}
-            {terms.length > 0 ? (
-              <p className="flex flex-wrap items-center gap-2">
-                <span className="label text-muted">Terms explained</span>
-                {terms.map((t) => (
-                  <Link key={t.slug} href={`/resources/glossary#${t.slug}`} className="chip label">
-                    {t.term}
                   </Link>
                 ))}
               </p>

@@ -44,7 +44,6 @@ The first six come from the landing page. The last three widen the site to gener
 | Costs and Pricing | /costs | Plan changes, usage prices, when to switch |
 | Privacy and Risk | /privacy-risk | Data policies, security incidents, regulation |
 | Search and Marketing | /search-marketing | How AI answers change the way customers find a business |
-| Worth Ignoring | /worth-ignoring | Loud stories that change nothing for most readers, and why |
 | Big Tech and Devices | /tech | Phones, computers, chips, software and platform news |
 | For Everyday Users | /everyday | Tips, scams to avoid, settings to change, features to try |
 | Resources | /resources | Guides, tool directory, glossary, price tracker |
@@ -155,7 +154,7 @@ A story publishes on its own only if all of these are true:
 3. All names, numbers, dates and prices match the source text exactly.
 4. The wording is not close to any source: no run of eight or more matching words outside a credited quote.
 5. It is not a duplicate of a story from the last 14 days.
-6. It passes the style check and is in one of the nine categories.
+6. It passes the style check and is in one of the site categories.
 
 These always wait for a person: lawsuits, crimes, deaths, layoffs, accusations about a named person, elections, medical or investment claims, unconfirmed leaks, and any story about Apollo Claw, Designs By Dave O, their clients or their competitors.
 

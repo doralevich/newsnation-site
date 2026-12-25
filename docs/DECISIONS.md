@@ -179,3 +179,12 @@ The fact checker now sees which outlet each fact came from, because it was flagg
 ## Every job runs once an hour (2026-12-25)
 
 David said the jobs did not need to run as often. Collect, group, score and write now each run once an hour, in that order within the hour. He also said sixty stories a day was too many. The writer now takes up to two stories a run and twenty a day, and only groups scoring 30 or more (25 for a section with nothing yet today). That is about two dollars a day at most. A new article can take up to two hours to appear as our own story.
+
+## Worth Ignoring removed (2026-12-25)
+
+David asked to remove the Worth Ignoring section. The section, its home page band and its menu links are gone. Groups already scored into it are skipped by the writer. The brief still mentions the band in its home page list; that line no longer applies.
+
+## Daily edition and resources pages removed (2026-12-25)
+
+David asked to remove the daily edition page, the glossary, the price tracker and the tool directory. With all three resources gone the Resources section went too. Every link to them is gone. The data stays in the database, unused, so nothing was deleted.
+

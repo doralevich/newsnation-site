@@ -96,7 +96,7 @@ export function styleProblems(draft: Draft, category: string): string[] {
   for (const [name, value] of [["short version", draft.shortVersion], ["what changed", draft.whatChanged], ["does it matter", draft.doesItMatter], ["what to do", draft.whatToDo]] as const) {
     if (value.trim().length < 10) problems.push(`The "${name}" part is empty.`);
   }
-  if (!categoryBySlug(category) || category === "resources") problems.push("The category is not one of ours.");
+  if (!categoryBySlug(category)) problems.push("The category is not one of ours.");
   return problems;
 }
 

@@ -6,7 +6,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { HeadlineList } from "@/components/headlines";
 import { Container, EmptyState, PageHeader } from "@/components/ui";
-import { groupBySlug, sectionBySlug, sectionGroups, sectionPath, type Section, type SectionGroup } from "@/config/sections";
+import { groupBySlug, sectionBySlug, sectionPath, type Section, type SectionGroup } from "@/config/sections";
 import { site } from "@/config/site";
 import { SponsorListing } from "./sponsor";
 import { getHeadlinePool, headlinesFor } from "@/lib/headlines";
@@ -16,32 +16,6 @@ import { getHeadlinePool, headlinesFor } from "@/lib/headlines";
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return <p className="text-xs font-semibold uppercase tracking-widest text-primary">{children}</p>;
-}
-
-// Links to every section, grouped. Used on the home page.
-export function SectionIndex() {
-  return (
-    <nav aria-label="Sections" className="grid gap-8 border-t-4 border-ink pt-5 md:grid-cols-3" data-testid="section-index">
-      {sectionGroups.map((group) => (
-        <div key={group.slug}>
-          <h2 className="font-display text-2xl font-bold tracking-tight">
-            <Link href={`/${group.slug}`} className="hover:text-primary">
-              {group.name}
-            </Link>
-          </h2>
-          <ul className="mt-3 flex flex-wrap gap-2">
-            {group.sections.map((section) => (
-              <li key={section.slug}>
-                <Link href={sectionPath(group, section)} className="inline-flex min-h-11 items-center border border-line px-3 text-sm font-semibold hover:border-ink">
-                  {section.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
-    </nav>
-  );
 }
 
 export function groupMetadata(groupSlug: string): Metadata {

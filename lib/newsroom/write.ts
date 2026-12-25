@@ -174,6 +174,7 @@ function fixable(checks: Check[]): string[] {
 export async function buildStory(ask: Ask, cluster: Cluster, sources: SourceText[], recentHeadlines: string[]): Promise<Built> {
   const category = cluster.category;
   if (!category) return { status: "skipped", reason: "The group has no category." };
+  if (!categoryBySlug(category)) return { status: "skipped", reason: `The section ${category} is no longer on the site.` };
   if (sources.length === 0) return { status: "skipped", reason: "No source could be read." };
 
   const pulled = await pullFacts(ask, sources);

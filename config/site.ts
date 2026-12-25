@@ -19,6 +19,8 @@ export type Sponsor = {
   cta: { label: string; href: string };
   // A light version of the logo for dark photo ads, or null to show the name as text.
   logo: { src: string; width: number; height: number; showHeight: number } | null;
+  // A dark version of the logo for a white background.
+  logoOnLight?: { src: string; width: number; height: number };
   photo: { src: string; alt: string };
   ad: { headline: string; body: string };
   // The sponsor's own finished ads: one for a side column, one wide. Used in place of our layout when present.
@@ -73,6 +75,7 @@ export const site = {
       url: "https://apolloclaw.ai",
       cta: { label: "Book a Discovery Call", href: "https://cal.com/therealdaveo/apollo-claw" },
       logo: { src: "/sponsors/apollo-claw.svg", width: 2091, height: 264, showHeight: 24 },
+      logoOnLight: { src: "/sponsors/apollo-claw-dark.svg", width: 2091, height: 264 },
       photo: { src: "/sponsors/apollo-claw.jpg", alt: "A small team working together at a laptop" },
       artwork: {
         tile: { src: "/sponsors/apollo-claw-tile.webp", width: 1402, height: 1122, alt: "Apollo Claw. Your personal agent, powered by intelligence. Personal, intelligent, secure, efficient and powerful." },
@@ -112,18 +115,9 @@ export const site = {
     { slug: "costs", name: "Costs and Pricing", description: "Plan changes, usage prices, when to switch", color: "#C7350B", colorDark: "#FF8A5C" },
     { slug: "privacy-risk", name: "Privacy and Risk", description: "Data policies, security incidents, regulation", color: "#C7350B", colorDark: "#FF8A5C" },
     { slug: "search-marketing", name: "Search and Marketing", description: "How AI answers change the way customers find a business", color: "#C7350B", colorDark: "#FF8A5C" },
-    { slug: "worth-ignoring", name: "Worth Ignoring", description: "Loud stories that change nothing for most readers, and why", color: "#C7350B", colorDark: "#FF8A5C" },
     { slug: "tech", name: "Big Tech and Devices", description: "Phones, computers, chips, software and platform news", color: "#C7350B", colorDark: "#FF8A5C" },
     { slug: "everyday", name: "For Everyday Users", description: "Tips, scams to avoid, settings to change, features to try", color: "#C7350B", colorDark: "#FF8A5C" },
-    { slug: "resources", name: "Resources", description: "Guides, tool directory, glossary, price tracker", color: "#C7350B", colorDark: "#FF8A5C" },
   ] satisfies Category[],
-  // The category that gets its own band on the home page.
-  signatureCategory: "worth-ignoring",
-  resources: [
-    { slug: "tools", name: "Tool directory", description: "What each tool does, who it suits, and what it costs." },
-    { slug: "prices", name: "Price tracker", description: "AI plan and usage prices, with the date we last checked." },
-    { slug: "glossary", name: "Glossary", description: "Plain-English definitions for the terms in our stories." },
-  ],
   trustPages: [
     { slug: "about", name: "About" },
     { slug: "how-we-use-ai", name: "How We Use AI" },
@@ -210,9 +204,9 @@ export function sponsorHref(href: string, placement: Placement): string {
   return url.toString();
 }
 
-// Categories that hold stories. Resources is a section, not a story category.
+// Categories that hold stories.
 export function storyCategories(): Category[] {
-  return site.categories.filter((c) => c.slug !== "resources");
+  return site.categories;
 }
 
 export function categoryBySlug(slug: string): Category | undefined {
