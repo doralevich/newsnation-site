@@ -7,7 +7,7 @@ import { Container } from "./ui";
 function Column({ title, links }: { title: string; links: { href: string; label: string }[] }) {
   return (
     <div>
-      <h2 className="label mb-3 font-medium uppercase text-muted">{title}</h2>
+      <h2 className="label mb-3 font-medium uppercase text-primary">{title}</h2>
       <ul className="space-y-2 text-base">
         {links.map((link) => (
           <li key={link.href}>
@@ -23,7 +23,7 @@ function Column({ title, links }: { title: string; links: { href: string; label:
 
 export function Footer() {
   return (
-    <footer className="mt-16 border-t border-line bg-paper-alt">
+    <footer className="inverted mt-16">
       <Container className="grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <Logo />

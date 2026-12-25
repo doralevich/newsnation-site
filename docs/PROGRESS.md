@@ -123,3 +123,4 @@ Still to do before the switch:
 - 2026-12-25: Source rule changed by David: one named press source is enough. Fact checker told which outlet each fact came from.
 
 - 2026-12-25: Profession pages use their picture as the background of the page title, so the headlines sit higher.
+- 2026-12-25: Footer inverted: black background, white and red writing.
