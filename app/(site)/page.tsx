@@ -16,7 +16,7 @@ import {
   SampleNote,
   SectionHeading,
 } from "@/components/ui";
-import { categoryBySlug, site, storyCategories } from "@/config/site";
+import { site, storyCategories } from "@/config/site";
 import {
   editionStories,
   getSnapshot,
@@ -35,14 +35,10 @@ export default async function Home() {
   const five = edition
     ? editionStories(snapshot, edition).slice(0, 5)
     : snapshot.stories.slice(0, 5);
-  const signature = categoryBySlug(site.signatureCategory);
-  const ignoring = storiesIn(snapshot, site.signatureCategory).slice(0, 2);
   const latest = snapshot.stories
     .filter((s) => s.slug !== lead?.slug)
     .slice(0, 9);
-  const rows = storyCategories().filter(
-    (c) => c.slug !== site.signatureCategory,
-  );
+  const rows = storyCategories();
   const empty = snapshot.stories.length === 0;
 
   return (
@@ -115,12 +111,7 @@ export default async function Home() {
                   Today in five
                 </h2>
                 {edition ? (
-                  <Link
-                    href={`/edition/${edition.date}`}
-                    className="label text-primary hover:underline"
-                  >
-                    {dayOnly(edition.date)}
-                  </Link>
+                  <span className="label text-primary">{dayOnly(edition.date)}</span>
                 ) : null}
               </div>
               {five.length > 0 ? (
@@ -164,65 +155,6 @@ export default async function Home() {
             </Container>
           </section>
 
-          {signature && ignoring.length > 0 ? (
-            <section
-              aria-labelledby="signature"
-              className="bg-ink py-16 text-paper"
-              data-testid="signature-band"
-            >
-              <Container className="grid gap-8 lg:grid-cols-3">
-                <div>
-                  <p className="label mb-3 font-medium uppercase opacity-80">
-                    Our signature section
-                  </p>
-                  <h2
-                    id="signature"
-                    className="font-display text-5xl font-bold leading-[0.95] tracking-tight sm:text-7xl"
-                  >
-                    {signature.name}
-                  </h2>
-                  <p className="mt-4 opacity-90">{signature.description}.</p>
-                  <Link
-                    href={`/${signature.slug}`}
-                    className="label mt-5 inline-block underline underline-offset-4 hover:opacity-80"
-                  >
-                    See everything you can skip
-                  </Link>
-                </div>
-                <ul className="grid gap-6 sm:grid-cols-2 lg:col-span-2">
-                  {ignoring.map((story) => (
-                    <li key={story.slug} className="group relative">
-                      {story.image ? (
-                        <Photo
-                          image={story.image}
-                          sizes="(min-width: 1024px) 370px, (min-width: 640px) 50vw, 100vw"
-                          className="mb-4"
-                        />
-                      ) : null}
-                      <h3 className="font-display text-2xl font-bold leading-[1.15] tracking-tight">
-                        <Link
-                          href={storyPath(story)}
-                          className="after:absolute after:inset-0 hover:underline"
-                        >
-                          {story.headline}
-                        </Link>
-                      </h3>
-                      <p className="mt-3 text-base opacity-90">
-                        {story.shortVersion}
-                      </p>
-                      <p className="label mt-4 flex items-center gap-3 opacity-80">
-                        <time dateTime={story.publishedAt}>
-                          {shortDate(story.publishedAt)}
-                        </time>
-                        {story.isSample ? <span>SAMPLE</span> : null}
-                      </p>
-                    </li>
-                  ))}
-                </ul>
-              </Container>
-            </section>
-          ) : null}
-
           <Container className="space-y-16 py-14">
             {rows.map((category, index) => {
               const stories = storiesIn(snapshot, category.slug).slice(0, 3);
@@ -240,41 +172,6 @@ export default async function Home() {
             })}
           </Container>
 
-          <section
-            aria-labelledby="resources"
-            className="border-y border-line bg-paper-alt py-12"
-          >
-            <Container>
-              <SectionHeading
-                title="Resources"
-                href="/resources"
-                linkLabel="All resources"
-              />
-              <span id="resources" className="sr-only">
-                Resources
-              </span>
-              <ul className="grid gap-6 md:grid-cols-3">
-                {site.resources.map((resource) => (
-                  <li
-                    key={resource.slug}
-                    className="rounded-card border border-line bg-paper p-6"
-                  >
-                    <h3 className="font-display text-xl font-bold tracking-tight">
-                      <Link
-                        href={`/resources/${resource.slug}`}
-                        className="hover:text-primary"
-                      >
-                        {resource.name}
-                      </Link>
-                    </h3>
-                    <p className="mt-2 text-base text-muted">
-                      {resource.description}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-            </Container>
-          </section>
         </>
       )}
 

@@ -35,14 +35,7 @@ export function Footer() {
           </p>
         </div>
         <Column title="Categories" links={site.categories.map((c) => ({ href: `/${c.slug}`, label: c.name }))} />
-        <Column
-          title="Resources"
-          links={[
-            ...site.resources.map((r) => ({ href: `/resources/${r.slug}`, label: r.name })),
-            { href: "/edition", label: "Daily edition" },
-            { href: "/search", label: "Search" },
-          ]}
-        />
+        <Column title="Find" links={[{ href: "/search", label: "Search" }, { href: "/subscribe", label: "Subscribe" }]} />
         <Column title="About this site" links={site.trustPages.map((p) => ({ href: `/${p.slug}`, label: p.name }))} />
       </Container>
       <div className="border-t border-line">

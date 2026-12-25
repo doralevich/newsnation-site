@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { site, storyCategories } from "../../config/site";
-import { sampleEditions, sampleStories, sampleTopics } from "../../lib/content/samples";
+import { sampleStories, sampleTopics } from "../../lib/content/samples";
 
 const story = sampleStories[0]!;
 const storyUrl = `/${story.category}/${story.slug}`;
@@ -10,13 +10,7 @@ const routes = [
   "/",
   ...storyCategories().map((c) => `/${c.slug}`),
   storyUrl,
-  "/edition",
-  `/edition/${sampleEditions[0]!.date}`,
   `/topic/${sampleTopics[0]!.slug}`,
-  "/resources",
-  "/resources/tools",
-  "/resources/prices",
-  "/resources/glossary",
   "/search",
   "/subscribe",
   ...site.trustPages.map((p) => `/${p.slug}`),
@@ -41,7 +35,7 @@ for (const route of routes) {
 test("an unknown page shows the not-found page and is hidden from search engines", async ({ page }) => {
   // An unknown address is found out after the page starts to stream, so the
   // first visit is marked noindex in place of a 404 status. See DECISIONS.md.
-  for (const path of ["/no-such-section", `/${story.category}/no-such-story`, "/topic/no-such-topic", "/edition/2020-01-01"]) {
+  for (const path of ["/no-such-section", `/${story.category}/no-such-story`, "/topic/no-such-topic", "/edition", "/resources", "/resources/glossary", "/resources/tools", "/resources/prices"]) {
     await page.goto(path);
     await expect(page.getByTestId("not-found")).toBeVisible();
     await expect(page.locator('meta[name="robots"]').first()).toHaveAttribute("content", /noindex/);
@@ -108,16 +102,6 @@ test("search finds stories and has an empty state", async ({ page }) => {
   await expect(page).toHaveURL(/\/search\?q=glossary\+token/);
 });
 
-test("every tool and price shows when it was last checked", async ({ page }) => {
-  for (const path of ["/resources/tools", "/resources/prices"]) {
-    await page.goto(path);
-    const rows = await page.locator("main li.rounded-card").count();
-    expect(rows).toBeGreaterThan(0);
-    await expect(page.getByTestId("last-checked")).toHaveCount(rows);
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
-  }
-});
-
 test("legal pages are marked as drafts", async ({ page }) => {
   for (const path of ["/privacy", "/terms"]) {
     await page.goto(path);
@@ -131,7 +115,6 @@ test("sponsor links are labeled and tagged on the home page", async ({ page }) =
   await expect(card).toContainText("Advertisement");
   await expect(card.getByRole("link")).toHaveAttribute("rel", /sponsored/);
   await expect(card.getByRole("link")).toHaveAttribute("href", /utm_medium=sponsor/);
-  await expect(page.getByTestId("signature-band")).toBeVisible();
 });
 
 test("feeds are valid XML and leave sample stories out", async ({ request }) => {

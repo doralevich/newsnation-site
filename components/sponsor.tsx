@@ -152,9 +152,15 @@ export function SponsorListing({ sponsor, placement }: { sponsor: Sponsor; place
   return (
     <aside aria-label={`Sponsor: ${sponsor.name}`} className="h-full" data-testid="sponsor-listing">
       <a href={sponsorHref(sponsor.cta.href, placement)} rel={REL} target="_blank" className="group flex h-full flex-col overflow-hidden rounded-card border border-line hover:shadow-md">
-        <span className="flex aspect-[16/9] items-center justify-center bg-[#0b0b0c] px-6 text-white">
-          <SponsorName sponsor={sponsor} />
-        </span>
+        {sponsor.logoOnLight ? (
+          <span className="flex aspect-[16/9] items-center justify-center border-b border-line bg-white px-8" data-testid="sponsor-listing-logo">
+            <Image src={sponsor.logoOnLight.src} alt={`${sponsor.name} logo`} width={sponsor.logoOnLight.width} height={sponsor.logoOnLight.height} unoptimized className="h-auto w-full max-w-[260px]" />
+          </span>
+        ) : (
+          <span className="flex aspect-[16/9] items-center justify-center bg-[#0b0b0c] px-6 text-white">
+            <SponsorName sponsor={sponsor} />
+          </span>
+        )}
         <span className="flex grow flex-col p-5">
           <span className="self-start rounded-card bg-primary px-2 py-0.5 text-xs font-semibold uppercase tracking-wide text-white">Sponsor</span>
           <span className="mt-3 block font-display text-xl font-semibold tracking-tight group-hover:text-primary">{sponsor.name}</span>

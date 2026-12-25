@@ -297,7 +297,7 @@ export const sampleStories: Story[] = [
   sample({
     slug: "benchmark-record-changes-nothing-s15",
     image: { src: "/photos/s15.jpg", alt: "A robot hand and a human hand reach toward each other", credit: "Pexels" },
-    category: "worth-ignoring",
+    category: "models-tools",
     headline: "A new benchmark record that changes nothing for your business",
     shortVersion: "Example Labs topped a coding test by two points. Your work will not feel the difference.",
     whatChanged:
@@ -315,7 +315,7 @@ export const sampleStories: Story[] = [
   sample({
     slug: "ai-pin-gadget-is-not-for-you-yet-s16",
     image: { src: "/photos/s16.jpg", alt: "A small white robot with large round eyes", credit: "Pexels" },
-    category: "worth-ignoring",
+    category: "tech",
     headline: "The $499 AI badge everyone is posting about is not for you yet",
     shortVersion: "A wearable assistant launched to loud praise. It does less than the phone in your pocket.",
     whatChanged:

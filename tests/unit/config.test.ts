@@ -2,11 +2,11 @@ import { describe, expect, it } from "vitest";
 import { allHeldEntities, categoryBySlug, site } from "@/config/site";
 
 describe("site config", () => {
-  it("has the nine categories with unique slugs", () => {
+  it("has the seven categories with unique slugs", () => {
     const slugs = site.categories.map((c) => c.slug);
-    expect(slugs).toHaveLength(9);
-    expect(new Set(slugs).size).toBe(9);
-    expect(categoryBySlug("worth-ignoring")?.name).toBe("Worth Ignoring");
+    expect(slugs).toHaveLength(7);
+    expect(new Set(slugs).size).toBe(7);
+    expect(categoryBySlug("worth-ignoring")).toBeUndefined();
   });
   it("uses a different model to check than to write", () => {
     expect(site.models.check).not.toBe(site.models.write);

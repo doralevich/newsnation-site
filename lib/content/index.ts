@@ -1,6 +1,6 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
-import { categoryBySlug, site, storyCategories } from "@/config/site";
+import { categoryBySlug, storyCategories } from "@/config/site";
 import { loadSnapshotFromDb, loadStoryFromDb, publicClient, searchStoriesInDb } from "./db-store";
 import { glossary } from "./glossary";
 import { sampleEditions, samplePrices, sampleStories, sampleTools, sampleTopics } from "./samples";
@@ -85,7 +85,7 @@ export function editionStories(snapshot: Snapshot, edition: Edition): Story[] {
 export function leadStory(snapshot: Snapshot): Story | undefined {
   const edition = latestEdition(snapshot);
   const first = edition ? editionStories(snapshot, edition)[0] : undefined;
-  return first ?? snapshot.stories.find((s) => s.category !== site.signatureCategory) ?? snapshot.stories[0];
+  return first ?? snapshot.stories[0];
 }
 
 export function relatedStories(snapshot: Snapshot, story: Story, limit = 3): Story[] {

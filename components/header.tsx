@@ -63,11 +63,6 @@ export function Header() {
                   </Link>
                 </li>
               ))}
-              <li>
-                <Link href="/edition" className="hover:text-primary">
-                  Daily edition
-                </Link>
-              </li>
             </ul>
           </Container>
         </nav>
