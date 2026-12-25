@@ -60,6 +60,18 @@ export function SponsorCard({ sponsor, placement }: { sponsor: Sponsor; placemen
 // An advertisement for a side column: a sharp photo on top, then the
 // sponsor's logo, large, on black. The whole tile is one link.
 export function SponsorTile({ sponsor, placement }: { sponsor: Sponsor; placement: Placement }) {
+  if (sponsor.artwork) {
+    const art = sponsor.artwork.tile;
+    return (
+      <aside aria-label="Advertisement" data-testid="sponsor-tile">
+        <a href={sponsorHref(sponsor.cta.href, placement)} rel={REL} target="_blank" className="group block overflow-hidden rounded-card bg-[#0b0b0c] text-white">
+          <span className="block px-3 py-1.5 text-[11px] font-semibold uppercase tracking-widest text-white/80">Advertisement</span>
+          <Image src={art.src} alt={art.alt} width={art.width} height={art.height} sizes="(min-width: 1024px) 320px, 100vw" className="block h-auto w-full" data-testid="sponsor-art" />
+          <span className="flex min-h-11 items-center justify-center bg-[#c7350b] px-4 text-sm font-semibold group-hover:opacity-90">{sponsor.cta.label}</span>
+        </a>
+      </aside>
+    );
+  }
   return (
     <aside aria-label="Advertisement" data-testid="sponsor-tile">
       <a href={sponsorHref(sponsor.cta.href, placement)} rel={REL} target="_blank" className="group flex flex-col overflow-hidden rounded-card bg-[#0b0b0c] text-white">
@@ -87,6 +99,25 @@ export function SponsorTile({ sponsor, placement }: { sponsor: Sponsor; placemen
 export function SponsorFeature({ sponsor, placement }: { sponsor: Sponsor; placement: Placement }) {
   if (!sponsor.feature) return null;
   const href = sponsorHref(sponsor.cta.href, placement);
+  if (sponsor.artwork) {
+    const art = sponsor.artwork.banner;
+    return (
+      <aside aria-label={`Advertisement from ${sponsor.name}`} data-testid="sponsor-feature">
+        <div className="mx-auto w-full max-w-[1200px] px-[clamp(18px,4vw,40px)]">
+          <p className="mb-2 text-[11px] font-semibold uppercase tracking-widest text-muted">Advertisement</p>
+          <a href={href} rel={REL} target="_blank" className="group block overflow-hidden rounded-card bg-[#0b0b0c]">
+            <Image src={art.src} alt={art.alt} width={art.width} height={art.height} sizes="(min-width: 1200px) 1120px, 100vw" className="block h-auto w-full transition-opacity group-hover:opacity-90" />
+          </a>
+          <p className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <a href={href} rel={REL} target="_blank" className="inline-flex min-h-11 items-center rounded-card bg-primary px-5 text-sm font-semibold text-white hover:opacity-90">
+              {sponsor.cta.label}
+            </a>
+            <span className="text-sm text-muted">{sponsor.feature.body}</span>
+          </p>
+        </div>
+      </aside>
+    );
+  }
   return (
     <aside aria-label={`Advertisement from ${sponsor.name}`} data-testid="sponsor-feature">
       <div className="mx-auto w-full max-w-[1360px] px-[clamp(18px,4vw,48px)]">
