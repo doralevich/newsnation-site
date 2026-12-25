@@ -141,3 +141,12 @@ The first sponsor gets a full section on the front page. Its text lives in `conf
 
 - 2026-12-25: Most held stories failed the source rule because their group had a single press report. The rule itself is unchanged: one official source, or two independent press outlets. When a group has neither, the writer now follows the press report's link to the company's own announcement and reads that as the official source. A link counts when its address carries a capitalized name from the headline, or when it is a newsroom listed in `config/site.ts` under `officialHosts`. Social and shared sites never count.
 - The copying note sent back to the writer now names the words that matched, so the second draft can reword them.
+
+## The front page is a blog feed (2026-12-25)
+
+David asked for a traditional modern blog, in the style of a card grid plugin, with every article clicking off to its source. The front page is now one featured post, a grid of cards (photo, outlet, headline, short excerpt, link), a plain list of older articles, and a sidebar with the advertisements, the professions and the topics. It is ordered by time, newest first, not by score. Research papers and early signals stay off it.
+
+The excerpt is the first 150 characters of the summary the outlet puts in its own feed. We do not show more than that, and never the article.
+
+The site is white for every visitor. The dark theme and its switch are gone. Headlines are smaller and lighter.
+

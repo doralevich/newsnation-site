@@ -19,7 +19,19 @@ export type Headline = {
   source: string;
   tier: 1 | 2 | 3;
   publishedAt: string;
+  // A short teaser from the outlet's own feed. Never the article itself.
+  summary?: string;
 };
+
+const EXCERPT_CHARS = 150;
+
+// The start of a feed summary, cut at a word and kept short, as plain text.
+export function excerpt(summary: string | null | undefined): string | undefined {
+  const text = tidy((summary ?? "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " "));
+  if (text.length < 40) return undefined;
+  if (text.length <= EXCERPT_CHARS) return text;
+  return `${text.slice(0, EXCERPT_CHARS).replace(/\s+\S*$/, "").replace(/[.,;:!?-]+$/, "")}...`;
+}
 
 const PER_SOURCE = 3;
 const TOTAL = 12;
@@ -109,7 +121,7 @@ async function savedPool(now: number): Promise<Headline[]> {
   if (!db) return [];
   try {
     const rows = await loadSavedHeadlines(db, new Date(now - SAVED_AGE_MS).toISOString());
-    return poolHeadlines([rows.map((row) => ({ ...row, headline: tidy(row.headline) }))], now, SAVED_AGE_MS);
+    return poolHeadlines([rows.map((row) => ({ ...row, headline: tidy(row.headline), summary: excerpt(row.summary) }))], now, SAVED_AGE_MS);
   } catch {
     return [];
   }
@@ -145,6 +157,7 @@ export async function getHeadlinePool(): Promise<Headline[]> {
                   source: source.name,
                   tier: source.tier,
                   publishedAt: item.publishedAt,
+                  summary: excerpt(item.summary),
                 },
               ]
             : [],
@@ -178,7 +191,7 @@ type TopRow = {
   items: { headline: string; url: string; published_at: string | null; created_at: string; sources: { name: string; tier: number; status: string } | { name: string; tier: number; status: string }[] | null }[] | null;
 };
 
-export function pickTop(rows: TopRow[], now: number, limit: number): TopHeadline[] {
+export function pickTop(rows: TopRow[], now: number, limit: number, maxAgeMs: number = TOP_AGE_MS): TopHeadline[] {
   const result: TopHeadline[] = [];
   for (const row of rows) {
     const items = (row.items ?? []).flatMap((item) => {
@@ -188,13 +201,16 @@ export function pickTop(rows: TopRow[], now: number, limit: number): TopHeadline
     });
     // Press headlines read better than a company's own announcement title.
     const best = items.sort((a, b) => (a.tier === 2 ? 0 : 1) - (b.tier === 2 ? 0 : 1) || b.publishedAt.localeCompare(a.publishedAt))[0];
-    if (!best || now - Date.parse(best.publishedAt) > TOP_AGE_MS) continue;
+    if (!best || now - Date.parse(best.publishedAt) > maxAgeMs) continue;
     result.push({ ...best, score: row.score ?? 0 });
   }
   return result.sort((a, b) => b.score - a.score || b.publishedAt.localeCompare(a.publishedAt)).slice(0, limit);
 }
 
-const TOP_AGE_MS = 6 * 24 * 60 * 60 * 1000;
+// The front page shows the past day and a half. Older news is not news.
+const TOP_AGE_MS = 36 * 60 * 60 * 1000;
+// A category page may reach back further so it is never empty.
+const CATEGORY_AGE_MS = 4 * 24 * 60 * 60 * 1000;
 
 export async function getTopHeadlines(limit = 9): Promise<TopHeadline[]> {
   "use cache";
@@ -212,7 +228,11 @@ export async function getTopHeadlines(limit = 9): Promise<TopHeadline[]> {
         .order("score", { ascending: false })
         .limit(60);
       const top = error ? [] : pickTop((data ?? []) as TopRow[], now, limit);
-      if (top.length >= 5) return top;
+      if (top.length >= limit) return top;
+      // Fill the rest with the newest headlines, so the page is never stale.
+      const seen = new Set(top.map((item) => item.url));
+      const newest = (await getHeadlines()).filter((item) => !seen.has(item.url)).map((item) => ({ ...item, score: 0 }));
+      return [...top, ...newest].slice(0, limit);
     } catch {
       // Fall through to the newest headlines.
     }
@@ -227,7 +247,10 @@ export type CategoryRow = TopRow & { category: string | null };
 export function pickByCategory(rows: CategoryRow[], now: number, perCategory: number): Record<string, TopHeadline[]> {
   const groups = new Map<string, CategoryRow[]>();
   for (const row of rows) if (row.category) groups.set(row.category, [...(groups.get(row.category) ?? []), row]);
-  return Object.fromEntries([...groups].map(([category, list]) => [category, pickTop(list, now, perCategory)]));
+  const day = (item: TopHeadline) => Math.floor((now - Date.parse(item.publishedAt)) / 86_400_000);
+  return Object.fromEntries(
+    [...groups].map(([category, list]) => [category, pickTop(list, now, list.length, CATEGORY_AGE_MS).sort((a, b) => day(a) - day(b) || b.score - a.score).slice(0, perCategory)]),
+  );
 }
 
 export async function getCategoryHeadlines(perCategory = 12): Promise<Record<string, TopHeadline[]>> {
@@ -243,7 +266,7 @@ export async function getCategoryHeadlines(perCategory = 12): Promise<Record<str
       .select("category, score, items(headline, url, published_at, created_at, sources(name, tier, status))")
       .not("category", "is", null)
       .gte("score", 15)
-      .gte("updated_at", new Date(now - TOP_AGE_MS).toISOString())
+      .gte("updated_at", new Date(now - CATEGORY_AGE_MS).toISOString())
       .order("score", { ascending: false })
       .limit(300);
     return error ? {} : pickByCategory((data ?? []) as CategoryRow[], now, perCategory);

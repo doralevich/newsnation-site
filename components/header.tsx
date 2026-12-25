@@ -2,7 +2,6 @@ import Link from "next/link";
 import { sectionGroups } from "@/config/sections";
 import { site } from "@/config/site";
 import { MastDate, MastWeather } from "./mast-clock";
-import { ThemeToggle } from "./theme-toggle";
 import { Container } from "./ui";
 
 export function Logo() {
@@ -23,7 +22,7 @@ export function Header() {
         Skip to content
       </a>
       <header className="bg-paper">
-        <div className="bg-[#0b0b0c] text-white">
+        <div className="border-b border-line">
           <Container className="flex items-center justify-between gap-3 py-1.5 text-sm">
             <p>
               Published by <span className="font-semibold">{site.publisher.name}</span>
@@ -32,7 +31,6 @@ export function Header() {
               <Link href="/search" className="hover:underline">
                 Search
               </Link>
-              <ThemeToggle />
               <Link href="/subscribe" className="font-semibold hover:underline">
                 Subscribe
               </Link>

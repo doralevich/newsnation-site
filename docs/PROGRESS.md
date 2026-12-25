@@ -117,3 +117,4 @@ Still to do before the switch:
 - White background, black type, one red accent. The grey bands are gone and every category label is the same red.
 - "AI for your profession" sits right under the top block, with a photo, a line and the newest headline for each profession.
 - The first sponsor has its own section on the front page, labeled as an advertisement.
+- 2026-12-25: Front page rebuilt as a blog feed, newest first, with card excerpts. Dark theme removed. Lighter, smaller type.

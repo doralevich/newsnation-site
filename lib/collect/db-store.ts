@@ -106,12 +106,14 @@ export type SavedHeadline = {
   publishedAt: string;
   source: string;
   tier: 1 | 2 | 3;
+  summary: string | null;
 };
 
 type ItemRow = {
   headline: string;
   url: string;
   published_at: string;
+  feed_summary: string | null;
   sources:
     | { name: string; tier: number }
     | { name: string; tier: number }[]
@@ -128,7 +130,7 @@ export async function loadSavedHeadlines(
     "item read",
     await db
       .from("items")
-      .select("headline, url, published_at, sources!inner(name, tier, status)")
+      .select("headline, url, published_at, feed_summary, sources!inner(name, tier, status)")
       .eq("sources.status", "active")
       .gte("published_at", sinceIso)
       .order("published_at", { ascending: false })
@@ -144,6 +146,7 @@ export async function loadSavedHeadlines(
         publishedAt: new Date(row.published_at).toISOString(),
         source: source.name,
         tier: source.tier as 1 | 2 | 3,
+        summary: row.feed_summary,
       },
     ];
   });
