@@ -150,3 +150,11 @@ The excerpt is the first 150 characters of the summary the outlet puts in its ow
 
 The site is white for every visitor. The dark theme and its switch are gone. Headlines are smaller and lighter.
 
+## Pictures for sections, logos for companies (2026-12-25)
+
+David asked for a picture on every section and logos on the companies page. Each profession has its own licensed stock photograph, shown on its card, on the front page list and at the top of its page. Each company card shows that company's own mark. The marks belong to those companies and only name them. They do not mean the company endorses the site.
+
+David also asked for the first sponsor to be on the companies page. It is listed there with a "Sponsor" label and links to the sponsor's own site, so nobody takes it for coverage.
+
+The list of older articles on the front page is two columns and twelve items.
+

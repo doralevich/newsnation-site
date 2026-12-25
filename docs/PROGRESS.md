@@ -118,3 +118,4 @@ Still to do before the switch:
 - "AI for your profession" sits right under the top block, with a photo, a line and the newest headline for each profession.
 - The first sponsor has its own section on the front page, labeled as an advertisement.
 - 2026-12-25: Front page rebuilt as a blog feed, newest first, with card excerpts. Dark theme removed. Lighter, smaller type.
+- 2026-12-25: A photograph for every profession, company logos and the sponsor listing on the companies page, a shorter list of older articles.
