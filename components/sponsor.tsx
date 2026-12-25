@@ -106,3 +106,22 @@ export function SponsorFeature({ sponsor, placement }: { sponsor: Sponsor; place
     </aside>
   );
 }
+
+// A sponsor's card in a list of companies. It is labeled, so nobody takes it for coverage.
+export function SponsorListing({ sponsor, placement }: { sponsor: Sponsor; placement: Placement }) {
+  return (
+    <aside aria-label={`Sponsor: ${sponsor.name}`} className="h-full" data-testid="sponsor-listing">
+      <a href={sponsorHref(sponsor.cta.href, placement)} rel={REL} target="_blank" className="group flex h-full flex-col overflow-hidden rounded-card border border-line hover:shadow-md">
+        <span className="flex aspect-[16/9] items-center justify-center bg-[#0b0b0c] px-6 text-white">
+          <SponsorName sponsor={sponsor} />
+        </span>
+        <span className="flex grow flex-col p-5">
+          <span className="self-start rounded-card bg-primary px-2 py-0.5 text-xs font-semibold uppercase tracking-wide text-white">Sponsor</span>
+          <span className="mt-3 block font-display text-xl font-semibold tracking-tight group-hover:text-primary">{sponsor.name}</span>
+          <span className="mt-1 block text-[15px] leading-snug text-muted">{sponsor.ad.body}</span>
+          <span className="mt-auto pt-4 text-sm font-semibold text-primary">{sponsor.cta.label} &rarr;</span>
+        </span>
+      </a>
+    </aside>
+  );
+}

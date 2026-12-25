@@ -182,7 +182,7 @@ export function allHeldEntities(): string[] {
   return [...site.sponsors.map((s) => s.name), ...site.heldEntities];
 }
 
-export type Placement = "header" | "home" | "story" | "category" | "footer" | "sponsors-page";
+export type Placement = "header" | "home" | "story" | "category" | "section" | "footer" | "sponsors-page";
 
 // A sponsor link with tracking tags for one placement.
 export function sponsorHref(href: string, placement: Placement): string {

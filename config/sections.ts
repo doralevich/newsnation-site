@@ -55,6 +55,10 @@ export type Section = {
   name: string;
   description: string;
   match: SectionMatch;
+  // A company's own mark, shown on its card. It stays that company's trademark.
+  logo?: string;
+  // Our licensed stock photograph for the section.
+  image?: { src: string; alt: string };
 };
 
 export type SectionGroup = {
@@ -73,6 +77,7 @@ export const sectionGroups: SectionGroup[] = [
     sections: [
       {
         slug: "anthropic",
+        logo: "/logos/anthropic.svg",
         name: "Anthropic",
         description:
           "Claude models and tools, and what each release changes for a business",
@@ -80,18 +85,21 @@ export const sectionGroups: SectionGroup[] = [
       },
       {
         slug: "openai",
+        logo: "/logos/openai.svg",
         name: "OpenAI",
         description: "ChatGPT and the models behind it, in plain English",
         match: { keywords: ["openai", "chatgpt", "gpt", "sora"] },
       },
       {
         slug: "gemini",
+        logo: "/logos/googlegemini.svg",
         name: "Gemini",
         description: "Google's AI across Search, Workspace and Android",
         match: { keywords: ["gemini", "deepmind", "google"] },
       },
       {
         slug: "perplexity",
+        logo: "/logos/perplexity.svg",
         name: "Perplexity",
         description:
           "AI search and answers, and what they mean for being found",
@@ -169,6 +177,7 @@ export const sectionGroups: SectionGroup[] = [
     sections: [
       {
         slug: "law-firms",
+        image: { src: "/photos/p-law-firms.jpg", alt: "A bronze statue of Lady Justice holding her scales" },
         name: "AI for law firms",
         description:
           "Intake, research and drafting, with client confidentiality first",
@@ -188,6 +197,7 @@ export const sectionGroups: SectionGroup[] = [
       },
       {
         slug: "accounting-firms",
+        image: { src: "/photos/p-accounting-firms.jpg", alt: "Tax forms and a calculator on a white desk" },
         name: "AI for accounting firms",
         description: "Bookkeeping, tax season and client questions",
         match: {
@@ -206,6 +216,7 @@ export const sectionGroups: SectionGroup[] = [
       },
       {
         slug: "insurance-agents",
+        image: { src: "/photos/p-insurance-agents.jpg", alt: "A person hands a printed form across a desk" },
         name: "AI for insurance agents",
         description: "Quotes, renewals and follow-up",
         match: {
@@ -220,6 +231,7 @@ export const sectionGroups: SectionGroup[] = [
       },
       {
         slug: "real-estate-agents",
+        image: { src: "/photos/p-real-estate-agents.jpg", alt: "Two people shake hands as one holds a set of keys" },
         name: "AI for real estate agents",
         description: "Listings, leads and showing schedules",
         match: {
@@ -235,6 +247,7 @@ export const sectionGroups: SectionGroup[] = [
       },
       {
         slug: "medical-practices",
+        image: { src: "/photos/p-medical-practices.jpg", alt: "A doctor in a white coat with a stethoscope" },
         name: "AI for medical practices",
         description:
           "Scheduling, notes and patient messages, with privacy rules in mind",
@@ -255,6 +268,7 @@ export const sectionGroups: SectionGroup[] = [
       },
       {
         slug: "students",
+        image: { src: "/photos/p-students.jpg", alt: "A student takes notes during a video lesson on a laptop" },
         name: "AI for students",
         description: "Studying and writing with AI, without cutting corners",
         match: {
@@ -274,6 +288,7 @@ export const sectionGroups: SectionGroup[] = [
       },
       {
         slug: "recruiters",
+        image: { src: "/photos/p-recruiters.jpg", alt: "Two people shake hands across a table at an interview" },
         name: "AI for recruiters",
         description: "Sourcing, screening and outreach",
         match: {

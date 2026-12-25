@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { groupBySlug, sectionPath } from "@/config/sections";
 import { site, storyCategories } from "@/config/site";
@@ -13,7 +14,7 @@ import { Photo } from "./story-card";
 const WRAP = "mx-auto w-full max-w-[1200px] px-[clamp(18px,4vw,40px)]";
 // Cards with a photograph. The library has twenty pictures, so no card repeats one.
 const CARDS = 18;
-const OLDER = 30;
+const OLDER = 12;
 // Press and company news only. Research papers and early signals stay off the feed.
 const MAX_TIER = 2;
 
@@ -121,13 +122,15 @@ export async function FrontPage() {
             {older.length > 0 ? (
               <>
                 <h2 className="mb-2 mt-12 border-b-2 border-primary pb-2 font-display text-xl font-semibold tracking-tight">More articles</h2>
-                <ol data-testid="headline-list">
+                <ol className="grid gap-x-8 sm:grid-cols-2" data-testid="headline-list">
                   {older.map((item) => (
-                    <li key={item.url} className="group relative border-b border-line py-4">
-                      <Meta item={item} now={now} />
-                      <h3 className="mt-2">
-                        <Title item={item} className="text-base font-medium leading-snug" />
+                    <li key={item.url} className="group relative border-b border-line py-3">
+                      <h3>
+                        <Title item={item} className="text-[15px] font-medium leading-snug" />
                       </h3>
+                      <p className="mt-1 text-xs text-muted">
+                        {item.source} &middot; <time dateTime={item.publishedAt}>{ago(item.publishedAt, now)}</time>
+                      </p>
                     </li>
                   ))}
                 </ol>
@@ -143,8 +146,9 @@ export async function FrontPage() {
                   <ul className="text-[15px]">
                     {professions.sections.map((section) => (
                       <li key={section.slug} className="border-b border-line last:border-b-0">
-                        <Link href={sectionPath(professions, section)} className="flex min-h-11 items-center justify-between gap-3 py-2 hover:text-primary">
-                          {section.name} <span aria-hidden="true">&rarr;</span>
+                        <Link href={sectionPath(professions, section)} className="flex min-h-11 items-center gap-3 py-2.5 hover:text-primary">
+                          {section.image ? <Image src={section.image.src} alt="" width={64} height={44} className="h-11 w-16 shrink-0 rounded-card object-cover" /> : null}
+                          <span className="grow">{section.name}</span> <span aria-hidden="true">&rarr;</span>
                         </Link>
                       </li>
                     ))}
