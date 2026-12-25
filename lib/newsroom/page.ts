@@ -32,3 +32,17 @@ export function htmlToText(html: string, maxChars: number): string {
   const body = article && strip(article).length > 400 ? article : cleaned;
   return strip(body).slice(0, maxChars);
 }
+
+// The web addresses a page links to, in page order, without repeats.
+export function linksFrom(html: string, pageUrl: string): string[] {
+  const found = new Set<string>();
+  for (const match of html.matchAll(/<a\b[^>]*\bhref\s*=\s*["']([^"'#]+)["']/gi)) {
+    try {
+      const url = new URL(decode(match[1] ?? ""), pageUrl);
+      if (url.protocol === "https:") found.add(url.href);
+    } catch {
+      // Not a web address.
+    }
+  }
+  return [...found];
+}

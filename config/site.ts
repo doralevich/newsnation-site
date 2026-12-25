@@ -33,6 +33,8 @@ export const site = {
   logo: { mark: "N/", file: "/logo.svg", word: "NewsNation", suffix: ".ai" },
   // How our feed reader names itself to the sites it reads.
   crawler: { name: "NewsNationBot", contactPath: "/sources" },
+  // Company newsrooms. A press report that links to one of these gives the story an official source.
+  officialHosts: ["anthropic.com", "openai.com", "blog.google", "deepmind.google", "about.fb.com", "ai.meta.com", "aws.amazon.com", "blogs.microsoft.com", "news.microsoft.com", "nvidia.com", "mistral.ai", "huggingface.co", "newsroom.apple.com", "x.ai", "perplexity.ai"],
   publisher: {
     name: "Designs By Dave O",
     url: "https://www.designsbydaveo.com",

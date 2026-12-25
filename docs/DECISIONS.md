@@ -136,3 +136,8 @@ The first sponsor gets a full section on the front page. Its text lives in `conf
 ## A lower bar for writing
 
 - 2026-12-24: With auto publish on, the writer found nothing to write: the best group left scored 60 and the bar was 65. The bar is now 45, and 40 for a category with no story yet today. Every story still has to pass every check before it publishes, and the spending caps are unchanged.
+
+## Finding the official source
+
+- 2026-12-25: Most held stories failed the source rule because their group had a single press report. The rule itself is unchanged: one official source, or two independent press outlets. When a group has neither, the writer now follows the press report's link to the company's own announcement and reads that as the official source. A link counts when its address carries a capitalized name from the headline, or when it is a newsroom listed in `config/site.ts` under `officialHosts`. Social and shared sites never count.
+- The copying note sent back to the writer now names the words that matched, so the second draft can reword them.
