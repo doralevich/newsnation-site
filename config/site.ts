@@ -170,7 +170,7 @@ export const site = {
     maxMatchingWords: 8,
     heldStoryExpiryHours: 48,
     // Only events this recent are scored or written.
-    freshHours: 48,
+    freshHours: 120,
     // How many groups one scoring call judges, and how many calls one run makes.
     scoreBatchSize: 20,
     scoreBatchesPerRun: 3,

@@ -196,3 +196,7 @@ David said once an hour was still too often and asked for every four to six hour
 
 One story in eight written on 2026-12-25 published. The rest were held by the copying check or the fact checker after the single correction each allowed. David approved more rewrite passes. The writer now gets up to three passes per story (`maxRewritePasses` in `config/site.ts`). Each pass gets the last draft and the exact problems, and the corrected draft goes through every check again. The copying note lists every matching run, not only the longest. The fact check waits until the code checks pass, so it is not paid for on a draft that will be rewritten anyway. A story that still fails after three passes is held, as before. No rule on what may publish changed.
 
+## Freshness window widened to five days (2026-12-25)
+
+On a quiet holiday the sources published one article all day, and every group waiting for the writer was older than the 48 hour window, so the writer had nothing to write. David asked to widen the window so the queued stories get written. `freshHours` in `config/site.ts` is now 120. The writer still takes the highest scores first, so new news with a good score goes ahead of older groups. The cost is that on a slow day a story can cover news that is up to five days old.
+
