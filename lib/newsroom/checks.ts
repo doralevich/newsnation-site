@@ -100,14 +100,26 @@ export function styleProblems(draft: Draft, category: string): string[] {
   return problems;
 }
 
-// One official source, or two independent press outlets.
-export function sourceRule(facts: Fact[], sources: SourceText[]): Check {
+// A feed's name without the label we give it, so "The Verge AI" reads "The Verge".
+export function outletName(outlet: string): string {
+  return outlet.replace(/\s+AI$/, "").trim();
+}
+
+// One official source, or two independent press outlets, or one press outlet
+// from our source list that the story names in its first paragraph.
+export function sourceRule(facts: Fact[], sources: SourceText[], draft?: Draft): Check {
   const used = sources.filter((s) => facts.some((f) => f.sourceUrl === s.url));
   const official = used.filter((s) => s.kind === "official" || s.kind === "research");
   const press = new Set(used.filter((s) => s.kind === "press").map((s) => s.outlet));
   if (official.length > 0) return { name: "sources", passed: true, reason: `Official source: ${official[0]?.outlet}.` };
   if (press.size >= 2) return { name: "sources", passed: true, reason: `${press.size} independent press outlets.` };
-  return { name: "sources", passed: false, reason: used.length === 0 ? "No source backed any fact." : `Only one press source: ${used.map((s) => s.outlet).join(", ")}.` };
+  if (used.length === 0) return { name: "sources", passed: false, reason: "No source backed any fact." };
+  const [only] = [...press];
+  if (!only) return { name: "sources", passed: false, reason: `No official or press source: ${used.map((s) => s.outlet).join(", ")}.` };
+  const name = outletName(only);
+  const opening = (draft?.whatChanged ?? "").split(/\n\s*\n/)[0] ?? "";
+  if (opening.toLowerCase().includes(name.toLowerCase())) return { name: "sources", passed: true, reason: `One press outlet, named in the first paragraph: ${name}.` };
+  return { name: "sources", passed: false, reason: `Only one press source: ${used.map((s) => s.outlet).join(", ")}. The first paragraph must name ${name} as the source of the report.` };
 }
 
 // A headline already covered in the duplicate window, or null.
@@ -132,7 +144,7 @@ export function codeChecks(input: { draft: Draft; category: string; facts: Fact[
   const topics = sensitiveTopics(`${text}\n${facts.map((f) => f.statement).join("\n")}`);
   const held = heldEntities(text);
   return [
-    sourceRule(facts, sources),
+    sourceRule(facts, sources, draft),
     { name: "style", passed: style.length === 0, reason: style.join(" ") || "Format and voice rules met." },
     { name: "copying", passed: run.length === 0, reason: run.length === 0 ? "No long run of words matches a source." : `A run of ${run.length} words matches a source. Say this part in your own words: ${run.words}` },
     { name: "duplicate", passed: duplicate === null, reason: duplicate ? `Close to a recent story: ${duplicate}` : `No similar story in the past ${site.limits.duplicateWindowDays} days.` },

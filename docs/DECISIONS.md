@@ -168,3 +168,11 @@ The source rule is unchanged. A story with one press source and no official sour
 
 David asked for the stories to sound like him: a person talking, not a press release. The voice lines live in config/site.ts and go to the writer. The stories are still written by AI, and the site still says so.
 
+## One named press source is enough (2026-12-25)
+
+After the writer was raised, ten stories were written and all ten were held, eight of them because a single outlet had reported the news. David changed the hard rule: a story may publish from one press outlet on our source list when its first paragraph names that outlet. The page "How We Use AI" and the brief say the same.
+
+The risk he accepted: if the outlet is wrong, we repeat it with nobody reading first. Sensitive topics, held names, the fact check and the copying check are unchanged.
+
+The fact checker now sees which outlet each fact came from, because it was flagging "The Verge reports" as a claim with no fact behind it.
+

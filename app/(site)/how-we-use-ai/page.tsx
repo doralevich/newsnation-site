@@ -33,7 +33,7 @@ export default function HowWeUseAiPage() {
       <Part title="What must be true before a story is published without a person">
         <Bullets
           items={[
-            "It has one official source, or two independent press sources.",
+            "It has one official source, or two independent press sources, or one press source that the story names and links in its first paragraph.",
             "Every factual sentence maps to a saved fact, and every fact to a source link.",
             "Names, numbers, dates and prices match the source exactly.",
             "The wording is our own and not close to any source.",
