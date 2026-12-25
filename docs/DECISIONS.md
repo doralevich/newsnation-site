@@ -192,3 +192,7 @@ David asked to remove the daily edition page, the glossary, the price tracker an
 
 David said once an hour was still too often and asked for every four to six hours. Collect, group, score and write now each run six times a day, at 00, 04, 08, 12, 16 and 20 UTC, in that order within the hour. The writer takes up to two stories a run, so at most twelve a day. The front page feed and new stories can be up to four hours behind the news.
 
+## Up to three rewrite passes (2026-12-25)
+
+One story in eight written on 2026-12-25 published. The rest were held by the copying check or the fact checker after the single correction each allowed. David approved more rewrite passes. The writer now gets up to three passes per story (`maxRewritePasses` in `config/site.ts`). Each pass gets the last draft and the exact problems, and the corrected draft goes through every check again. The copying note lists every matching run, not only the longest. The fact check waits until the code checks pass, so it is not paid for on a draft that will be rewritten anyway. A story that still fails after three passes is held, as before. No rule on what may publish changed.
+

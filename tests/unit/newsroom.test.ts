@@ -270,23 +270,58 @@ describe("writing a story", () => {
     expect(calls[3]?.user).toContain("LAST DRAFT START");
   });
 
+  it("gives the writer another pass when the first correction is not enough", async () => {
+    const problems = [{ sentence: "The monthly price per user goes from $20 to $35.", problem: "The facts say $30." }];
+    const fixed = { ...GOOD_DRAFT, does_it_matter: "If your team pays month to month, your bill rises. Yearly deals are unchanged for now." };
+    const { ask, calls } = askFor({ facts: [{ event: "x", off_topic: [], facts: GOOD_FACTS }], draft: [GOOD_DRAFT, GOOD_DRAFT, fixed], check: [{ problems, summary: "One wrong number." }, { problems, summary: "Still wrong." }, { problems: [], summary: "All backed." }] });
+    const built = await buildStory(ask, CLUSTER, SOURCES, []);
+    if (built.status !== "written") throw new Error("expected a story");
+    expect(built.checks.find((c) => c.name === "fact-check")).toMatchObject({ passed: true, reason: "Passed after 2 corrections. All backed." });
+    expect(calls.map((c) => c.step)).toEqual(["facts", "draft", "check", "draft", "check", "draft", "check"]);
+    expect(decide(built.checks, "auto").status).toBe("published");
+  });
+
+  it("sends a copied run back with the last draft before the fact check", async () => {
+    const copied = { ...GOOD_DRAFT, does_it_matter: "We learned that customers on annual contracts keep the old price until their renewal date arrives." };
+    const { ask, calls } = askFor({ facts: [{ event: "x", off_topic: [], facts: GOOD_FACTS }], draft: [copied, GOOD_DRAFT], check: [{ problems: [], summary: "ok" }] });
+    const built = await buildStory(ask, CLUSTER, SOURCES, []);
+    if (built.status !== "written") throw new Error("expected a story");
+    // The copied draft goes back before any money is spent on a fact check.
+    expect(calls.map((c) => c.step)).toEqual(["facts", "draft", "draft", "check"]);
+    expect(calls[2]?.user).toContain("LAST DRAFT START");
+    expect(calls[2]?.user).toContain("Say this part in your own words");
+    expect(built.checks.every((c) => c.passed)).toBe(true);
+  });
+
+  it("stops rewriting when the run is short on time", async () => {
+    const bad = { problems: [{ sentence: "x", problem: "y" }], summary: "s" };
+    const { ask, calls } = askFor({ facts: [{ event: "x", off_topic: [], facts: GOOD_FACTS }], draft: [GOOD_DRAFT], check: [bad] });
+    const built = await buildStory(ask, CLUSTER, SOURCES, [], () => false);
+    expect(built.status).toBe("written");
+    expect(calls.map((c) => c.step)).toEqual(["facts", "draft", "check"]);
+  });
+
   it("keeps the first draft when the correction breaks a format rule", async () => {
     const problems = [{ sentence: "x", problem: "y" }];
     const worse = { ...GOOD_DRAFT, headline: "h".repeat(80) };
-    const { ask, calls } = askFor({ facts: [{ event: "x", off_topic: [], facts: GOOD_FACTS }], draft: [GOOD_DRAFT, worse], check: [{ problems, summary: "s" }] });
+    const { ask, calls } = askFor({ facts: [{ event: "x", off_topic: [], facts: GOOD_FACTS }], draft: [GOOD_DRAFT, worse, worse, worse], check: [{ problems, summary: "s" }] });
     const built = await buildStory(ask, CLUSTER, SOURCES, []);
     if (built.status !== "written") throw new Error("expected a story");
     expect(built.draft.headline).toBe(GOOD_DRAFT.headline);
     expect(built.checks.find((c) => c.name === "fact-check")).toMatchObject({ passed: false });
+    // The first draft was never replaced, so it is not fact checked again.
     expect(calls.filter((c) => c.step === "check")).toHaveLength(1);
+    expect(calls.filter((c) => c.step === "draft")).toHaveLength(1 + site.limits.maxRewritePasses);
   });
 
   it("holds a story the fact checker still faults after the correction, even in auto mode", async () => {
     const problems = [{ sentence: "The monthly price per user goes from $20 to $35.", problem: "The facts say $30." }];
-    const { ask, calls } = askFor({ facts: [{ event: "x", off_topic: [], facts: GOOD_FACTS }], draft: [GOOD_DRAFT, GOOD_DRAFT], check: [{ problems, summary: "One wrong number." }, { problems, summary: "Still wrong." }] });
+    const bad = { problems, summary: "Still wrong." };
+    const { ask, calls } = askFor({ facts: [{ event: "x", off_topic: [], facts: GOOD_FACTS }], draft: [GOOD_DRAFT, GOOD_DRAFT, GOOD_DRAFT, GOOD_DRAFT], check: [bad, bad, bad, bad] });
     const built = await buildStory(ask, CLUSTER, SOURCES, []);
     if (built.status !== "written") throw new Error("expected a story");
-    expect(calls.filter((c) => c.step === "check")).toHaveLength(2);
+    expect(calls.filter((c) => c.step === "draft")).toHaveLength(1 + site.limits.maxRewritePasses);
+    expect(calls.filter((c) => c.step === "check")).toHaveLength(1 + site.limits.maxRewritePasses);
     expect(built.checks.find((c) => c.name === "fact-check")).toMatchObject({ passed: false });
     expect(decide(built.checks, "auto")).toEqual({ status: "held", holdReason: "Failed: fact-check." });
   });

@@ -166,12 +166,13 @@ export type Built =
   | { status: "skipped"; reason: string }
   | { status: "written"; draft: Draft; category: string; facts: Fact[]; sources: SourceText[]; checks: Check[] };
 
-// Problems the writer can fix on a second try.
+// Problems the writer can fix in a rewrite pass.
 function fixable(checks: Check[]): string[] {
   return checks.filter((c) => !c.passed && (c.name === "style" || c.name === "copying" || (c.name === "sources" && c.reason.includes("first paragraph must name")))).map((c) => c.reason);
 }
 
-export async function buildStory(ask: Ask, cluster: Cluster, sources: SourceText[], recentHeadlines: string[]): Promise<Built> {
+// timeLeft says whether the run still has time for another rewrite pass.
+export async function buildStory(ask: Ask, cluster: Cluster, sources: SourceText[], recentHeadlines: string[], timeLeft: () => boolean = () => true): Promise<Built> {
   const category = cluster.category;
   if (!category) return { status: "skipped", reason: "The group has no category." };
   if (!categoryBySlug(category)) return { status: "skipped", reason: `The section ${category} is no longer on the site.` };
@@ -185,29 +186,35 @@ export async function buildStory(ask: Ask, cluster: Cluster, sources: SourceText
 
   let draft = await writeDraft(ask, pulled.event, category, pulled.facts, used);
   let checks = codeChecks({ draft, category, facts: pulled.facts, sources: used, recentHeadlines });
-  const fix = fixable(checks);
-  if (fix.length > 0) {
-    draft = await writeDraft(ask, pulled.event, category, pulled.facts, used, fix);
-    checks = codeChecks({ draft, category, facts: pulled.facts, sources: used, recentHeadlines });
-  }
-  // A duplicate is not worth the cost of a fact check.
-  if (checks.some((c) => c.name === "duplicate" && !c.passed)) return { status: "skipped", reason: checks.find((c) => c.name === "duplicate")?.reason ?? "Duplicate." };
-
-  let verdict = await factCheck(ask, draft, pulled.facts, used);
-  if (verdict.problems.length > 0) {
-    // One fix-up pass: the writer corrects what the checker flagged, and the
-    // corrected draft goes through every check again.
-    const notes = verdict.problems.map((p) => `The fact checker flagged this sentence. Fix it or cut it, and change nothing that was not flagged. ${p}`);
+  const failed = (list: Check[]) => list.filter((c) => !c.passed).length;
+  // The verdict on the current draft, or null when it has not been checked yet.
+  let verdict: Verdict | null = null;
+  let corrections = 0;
+  for (let pass = 0; ; pass++) {
+    // A duplicate is not worth the cost of a fact check.
+    if (checks.some((c) => c.name === "duplicate" && !c.passed)) return { status: "skipped", reason: checks.find((c) => c.name === "duplicate")?.reason ?? "Duplicate." };
+    const broken = fixable(checks);
+    // The fact check costs the most, so it waits until the code checks pass.
+    if (broken.length === 0 && !verdict) verdict = await factCheck(ask, draft, pulled.facts, used);
+    const notes = [
+      ...broken.map((p) => `Fix this and change nothing else. ${p}`),
+      ...(verdict?.problems ?? []).map((p) => `The fact checker flagged this sentence. Fix it or cut it, and change nothing that was not flagged. ${p}`),
+    ];
+    if (notes.length === 0 || pass >= site.limits.maxRewritePasses || !timeLeft()) break;
+    // A rewrite pass: the writer gets its last draft and the exact problems,
+    // and the corrected draft goes through every check again.
     const revised = await writeDraft(ask, pulled.event, category, pulled.facts, used, notes, draft);
     const revisedChecks = codeChecks({ draft: revised, category, facts: pulled.facts, sources: used, recentHeadlines });
-    // Keep the correction only if it did not break a rule the first draft met.
-    if (revisedChecks.filter((c) => !c.passed).length <= checks.filter((c) => !c.passed).length) {
+    // Keep the correction only if it did not break a rule the last draft met.
+    if (failed(revisedChecks) <= failed(checks)) {
       draft = revised;
       checks = revisedChecks;
-      verdict = await factCheck(ask, draft, pulled.facts, used);
-      if (verdict.check.passed) verdict.check.reason = `Passed after one correction. ${verdict.check.reason}`;
+      verdict = null;
+      corrections++;
     }
   }
+  if (!verdict) verdict = await factCheck(ask, draft, pulled.facts, used);
+  if (verdict.check.passed && corrections > 0) verdict.check.reason = `Passed after ${corrections === 1 ? "one correction" : `${corrections} corrections`}. ${verdict.check.reason}`;
   checks.push(verdict.check);
   return { status: "written", draft, category, facts: pulled.facts, sources: used, checks };
 }
