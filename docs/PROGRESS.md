@@ -132,3 +132,5 @@ Still to do before the switch:
 - 2026-12-25: Worth Ignoring section removed at David's request.
 - 2026-12-25: Apollo Claw logo on the AI Companies page sits on a white background.
 - 2026-12-25: Daily edition, glossary, price tracker and tool directory pages removed at David's request, and the Resources section with them.
+- 2026-12-25: The menu's three section groups open a dropdown of their sections on wide screens.
+- 2026-12-25: Repeats removed at David's request: the home page list of sections (the menu dropdowns cover it), the sidebar Topics box, and the footer's Find column and second sponsorship link.

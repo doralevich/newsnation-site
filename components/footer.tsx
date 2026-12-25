@@ -24,7 +24,7 @@ function Column({ title, links }: { title: string; links: { href: string; label:
 export function Footer() {
   return (
     <footer className="inverted mt-16">
-      <Container className="grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+      <Container className="grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr]">
         <div>
           <Logo />
           <p className="mt-4 max-w-sm text-base text-muted">{site.tagline}</p>
@@ -35,7 +35,6 @@ export function Footer() {
           </p>
         </div>
         <Column title="Categories" links={site.categories.map((c) => ({ href: `/${c.slug}`, label: c.name }))} />
-        <Column title="Find" links={[{ href: "/search", label: "Search" }, { href: "/subscribe", label: "Subscribe" }]} />
         <Column title="About this site" links={site.trustPages.map((p) => ({ href: `/${p.slug}`, label: p.name }))} />
       </Container>
       <div className="border-t border-line">
@@ -43,11 +42,6 @@ export function Footer() {
           <p data-testid="ownership">{site.statements.ownership}</p>
           <p data-testid="independence">{site.statements.independence}</p>
           <SponsorStrip />
-          <p>
-            <Link href="/sponsors" className="underline underline-offset-2 hover:text-primary">
-              How sponsorship works
-            </Link>
-          </p>
         </Container>
       </div>
     </footer>

@@ -113,6 +113,12 @@ button,
 .scroll-row::-webkit-scrollbar {
   display: none;
 }
+/* On a wide screen the menu wraps instead of scrolling, so its dropdowns are not cut off. */
+@media (min-width: 1024px) {
+  .menu-row {
+    overflow: visible;
+  }
+}
 
 /* Without JavaScript the theme follows the device, so the switch is hidden. */
 .no-js .js-only {

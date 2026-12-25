@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { groupBySlug, sectionPath } from "@/config/sections";
-import { site, storyCategories } from "@/config/site";
+import { site } from "@/config/site";
 import { getHeadlinePool, getStoryLinks, type Headline } from "@/lib/headlines";
 import { photoFor } from "@/lib/photos";
 import { SponsorFeature, SponsorTile } from "./sponsor";
@@ -167,17 +167,6 @@ export async function FrontPage() {
                 </Widget>
               </div>
             ) : null}
-            <Widget title="Topics">
-              <ul className="flex flex-wrap gap-2 text-sm">
-                {storyCategories().map((category) => (
-                  <li key={category.slug}>
-                    <Link href={`/${category.slug}`} className="inline-flex min-h-9 items-center rounded-card border border-line px-3 hover:border-primary hover:text-primary">
-                      {category.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </Widget>
             {adTwo ? <SponsorTile sponsor={adTwo} placement="home" /> : null}
           </aside>
         </div>

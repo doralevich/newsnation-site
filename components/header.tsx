@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { sectionGroups } from "@/config/sections";
+import { sectionGroups, sectionPath } from "@/config/sections";
 import { site } from "@/config/site";
 import { MastDate, MastWeather } from "./mast-clock";
 import { Container } from "./ui";
@@ -47,13 +47,26 @@ export function Header() {
           <MastWeather />
         </Container>
         <nav aria-label="Categories" className="border-y border-line border-b-[3px] border-b-ink">
-          <Container className="scroll-row">
-            <ul className="mx-auto flex w-max gap-x-6 whitespace-nowrap py-3 text-[13px] font-semibold">
+          <Container className="scroll-row menu-row">
+            <ul className="mx-auto flex w-max gap-x-6 gap-y-2 whitespace-nowrap py-3 text-[13px] font-semibold lg:w-auto lg:flex-wrap lg:justify-center">
               {sectionGroups.map((group) => (
-                <li key={group.slug}>
-                  <Link href={`/${group.slug}`} className="text-primary hover:underline">
-                    {group.name}
+                <li key={group.slug} className="group/menu relative" data-testid="menu-group">
+                  <Link href={`/${group.slug}`} className="text-primary hover:underline" aria-haspopup="true">
+                    {group.name} <span aria-hidden="true" className="hidden text-[10px] lg:inline">&#9662;</span>
                   </Link>
+                  {/* The dropdown opens on hover or keyboard focus. On a phone the link goes to the page that lists the same sections. */}
+                  <ul
+                    className="invisible absolute left-0 top-full z-40 hidden min-w-56 rounded-card border border-line bg-paper py-2 opacity-0 shadow-lg transition-opacity group-focus-within/menu:visible group-focus-within/menu:opacity-100 group-hover/menu:visible group-hover/menu:opacity-100 lg:block"
+                    data-testid="menu-dropdown"
+                  >
+                    {group.sections.map((section) => (
+                      <li key={section.slug}>
+                        <Link href={sectionPath(group, section)} className="block px-4 py-2 font-medium hover:bg-paper-alt hover:text-primary">
+                          {section.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
                 </li>
               ))}
               {site.categories.map((category) => (

@@ -2,7 +2,6 @@ import Link from "next/link";
 import { FilterList } from "@/components/filter-list";
 import { NewsletterBlock } from "@/components/newsletter-block";
 import { FallbackAds, FrontPage } from "@/components/front-page";
-import { SectionIndex } from "@/components/section-pages";
 import {
   FeatureRow,
   Photo,
@@ -54,10 +53,6 @@ export default async function Home() {
       ) : null}
 
       <FrontPage />
-
-      <Container className="py-6">
-        <SectionIndex />
-      </Container>
 
       {empty ? null : (
         <>

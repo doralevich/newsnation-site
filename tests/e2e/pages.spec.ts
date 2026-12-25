@@ -175,7 +175,19 @@ test("an unknown section shows the not-found page and is hidden from search engi
   await expect(page.locator('meta[name="robots"]').first()).toHaveAttribute("content", /noindex/);
 });
 
-test("the home page links to every section", async ({ page }) => {
+test("the menu links to every section", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByTestId("section-index").getByRole("link")).toHaveCount(18);
+  await expect(page.getByTestId("menu-group").locator("a")).toHaveCount(18);
+});
+
+test("the profession menu opens a dropdown of its sections on a wide screen", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop-1280", "The dropdown is for wide screens.");
+  await page.goto("/");
+  const group = page.getByTestId("menu-group").filter({ hasText: "AI for your profession" });
+  const dropdown = group.getByTestId("menu-dropdown");
+  await expect(dropdown).toBeHidden();
+  await group.hover();
+  await expect(dropdown).toBeVisible();
+  await dropdown.getByRole("link", { name: "AI for law firms" }).click();
+  await expect(page).toHaveURL(/\/ai-for\/law-firms/);
 });
