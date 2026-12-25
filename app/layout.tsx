@@ -20,7 +20,6 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: site.colors.background },
-    { media: "(prefers-color-scheme: dark)", color: site.colors.dark.background },
   ],
 };
 
@@ -34,12 +33,12 @@ function themeCss(): string {
   // Cover art keeps the same saturated color in both themes.
   const art = site.categories.map((cat) => `--art-${cat.slug}:${cat.color};`).join("");
   const light = vars(site.colors, "light") + art;
-  const dark = vars(site.colors.dark, "dark");
-  return `:root{${light}}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){${dark}}}:root[data-theme="dark"]{${dark}}`;
+  // The site is white for every visitor, whatever the device is set to.
+  return `:root{${light}}`;
 }
 
 // Applies a saved theme choice before the first paint.
-const themeScript = `try{var d=document.documentElement;d.classList.remove("no-js");var t=localStorage.getItem("theme");if(t==="light"||t==="dark")d.dataset.theme=t}catch(e){}`;
+const themeScript = `try{var d=document.documentElement;d.classList.remove("no-js");}catch(e){}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

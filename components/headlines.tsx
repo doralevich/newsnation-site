@@ -13,7 +13,7 @@ export function HeadlineList({ items }: { items: Headline[] }) {
           <p className="mb-1 text-xs font-semibold uppercase tracking-widest text-primary">
             {item.source} &middot; <time dateTime={item.publishedAt}>{day(item.publishedAt)}</time>
           </p>
-          <a href={item.url} target="_blank" rel="noopener" className="font-display text-xl font-semibold leading-tight tracking-tight hover:underline">
+          <a href={item.url} target="_blank" rel="noopener" className="font-display text-[17px] font-medium leading-snug tracking-tight hover:underline">
             {item.headline}
           </a>
         </li>
