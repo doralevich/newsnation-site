@@ -145,11 +145,21 @@ export const site = {
     "claude-sonnet-5-6": { input: 2, output: 10 },
     "claude-opus-5-6": { input: 4, output: 20 },
   } as Record<string, { input: number; output: number }>,
+  // How every story of ours should sound. The writer is given these lines.
+  voice: [
+    "Write the way a sharp, friendly business owner explains the news to a client across the table.",
+    "Talk to the reader as \"you\". Use contractions. Say \"we\" only for our own opinion.",
+    "Lead with the point. Short sentences, with a longer one now and then so it does not sound clipped.",
+    "Use plain, everyday words. If a ten-year-old word does the job, use it.",
+    "Be warm and direct. Have a point of view in the judgment parts, and say it plainly.",
+    "No buzzwords, no hype, no cute jokes, no filler openers, no summing-up line at the end.",
+    "Never use these: delve, landscape, game-changer, cutting-edge, leverage, robust, seamless, unlock, revolutionize, in today's world, it's worth noting, moreover, furthermore.",
+  ],
   limits: {
-    maxBriefsPerDay: 15,
-    draftScoreThreshold: 45,
+    maxBriefsPerDay: 60,
+    draftScoreThreshold: 20,
     // A category with no story yet today may take its best group down to this score.
-    categoryFloorScore: 40,
+    categoryFloorScore: 15,
     scoreWeights: { readerEffect: 35, sourceQuality: 25, novelty: 20, usefulness: 20 },
     monthlyCostAlertUsd: 150,
     monthlyCostCapUsd: 300,
@@ -162,8 +172,8 @@ export const site = {
     // How many groups one scoring call judges, and how many calls one run makes.
     scoreBatchSize: 20,
     scoreBatchesPerRun: 3,
-    // How many stories one hourly run may write.
-    storiesPerRun: 2,
+    // How many stories one run may write. The job runs three times an hour.
+    storiesPerRun: 3,
     // A story needs at least this many facts that were found in its sources.
     minFacts: 4,
     // How many sources one story reads, and how much of each.

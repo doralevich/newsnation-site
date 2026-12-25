@@ -119,3 +119,4 @@ Still to do before the switch:
 - The first sponsor has its own section on the front page, labeled as an advertisement.
 - 2026-12-25: Front page rebuilt as a blog feed, newest first, with card excerpts. Dark theme removed. Lighter, smaller type.
 - 2026-12-25: A photograph for every profession, company logos and the sponsor listing on the companies page, a shorter list of older articles.
+- 2026-12-25: Writer raised to cover every press article (three runs an hour, sixty stories a day). Voice guide added. Feed cards open our own post when one exists. Lighter type on the story page.

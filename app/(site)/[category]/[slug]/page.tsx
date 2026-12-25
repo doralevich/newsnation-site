@@ -60,10 +60,10 @@ export default async function StoryPage({ params }: Props) {
       <Container className="grid gap-x-12 gap-y-10 py-10 lg:grid-cols-[minmax(0,1fr)_300px]">
         <div className="max-w-3xl space-y-8">
         {story.isSample ? <SampleNote>This story is made up for design work. The companies, numbers and sources in it are not real.</SampleNote> : null}
-        <header className="space-y-6 border-t-4 border-ink pt-5">
+        <header className="space-y-5">
           <CategoryLabel slug={story.category} />
-          <h1 className="font-display text-5xl font-bold leading-[0.98] tracking-tight sm:text-6xl">{story.headline}</h1>
-          <p className="text-2xl leading-snug text-muted" aria-labelledby="short-version">
+          <h1 className="font-display text-[clamp(28px,3.4vw,40px)] font-semibold leading-[1.15] tracking-tight">{story.headline}</h1>
+          <p className="text-lg leading-relaxed text-muted" aria-labelledby="short-version">
             <span id="short-version" className="sr-only">
               The short version
             </span>
@@ -81,21 +81,21 @@ export default async function StoryPage({ params }: Props) {
         </header>
 
         <section aria-labelledby="what-changed">
-          <h2 id="what-changed" className="mb-3 font-display text-2xl font-bold tracking-tight">
+          <h2 id="what-changed" className="mb-3 font-display text-xl font-semibold tracking-tight">
             What changed
           </h2>
           <Prose text={story.whatChanged} />
         </section>
 
         <section aria-labelledby="does-it-matter">
-          <h2 id="does-it-matter" className="mb-3 font-display text-2xl font-bold tracking-tight">
+          <h2 id="does-it-matter" className="mb-3 font-display text-xl font-semibold tracking-tight">
             Does it matter to you
           </h2>
           <Prose text={story.doesItMatter} />
         </section>
 
-        <section aria-labelledby="what-to-do" className="border-l-4 border-primary bg-paper-alt p-6">
-          <h2 id="what-to-do" className="mb-3 font-display text-2xl font-bold tracking-tight">
+        <section aria-labelledby="what-to-do" className="rounded-card border border-line border-l-4 border-l-primary p-6">
+          <h2 id="what-to-do" className="mb-3 font-display text-xl font-semibold tracking-tight">
             What to do this week
           </h2>
           <Prose text={story.whatToDo} />
@@ -139,7 +139,7 @@ export default async function StoryPage({ params }: Props) {
       {related.length > 0 ? (
         <section aria-labelledby="related" className="border-t border-line bg-paper-alt py-12">
           <Container>
-            <h2 id="related" className="mb-6 font-display text-2xl font-bold tracking-tight">
+            <h2 id="related" className="mb-6 font-display text-xl font-semibold tracking-tight">
               Related stories
             </h2>
             <StoryGrid stories={related} />

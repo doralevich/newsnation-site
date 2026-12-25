@@ -158,3 +158,13 @@ David also asked for the first sponsor to be on the companies page. It is listed
 
 The list of older articles on the front page is two columns and twelve items.
 
+## A story of our own for every article (2026-12-25)
+
+David asked whether the site could carry the outlets' full articles with credit. It cannot: credit is not permission, and the rule against republishing stays. He chose the legal route instead: our own write-up of every press article, on its own post page, with the outlet named and linked.
+
+So the writer now runs three times an hour, writes up to three stories a run and sixty a day, and takes any group scoring 20 or more. At about eight cents a story that is under five dollars a day, inside the ten dollar cap. A feed card opens our own post when we have one, and the outlet's article when we do not.
+
+The source rule is unchanged. A story with one press source and no official source is still held.
+
+David asked for the stories to sound like him: a person talking, not a press release. The voice lines live in config/site.ts and go to the writer. The stories are still written by AI, and the site still says so.
+

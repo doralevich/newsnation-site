@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 vi.mock("server-only", () => ({}));
 vi.mock("next/cache", () => ({ cacheLife: () => {}, cacheTag: () => {} }));
 
-import { pickByCategory, pickTop } from "@/lib/headlines";
+import { pickByCategory, pickTop, storyLinks } from "@/lib/headlines";
 import { LIBRARY, photoFor } from "@/lib/photos";
 
 const now = Date.parse("2026-12-23T20:00:00Z");
@@ -82,5 +82,15 @@ describe("news by category", () => {
     );
     expect(Object.keys(news).sort()).toEqual(["agents", "tech"]);
     expect(news.agents?.map((n) => n.headline)).toEqual(["First", "Second"]);
+  });
+});
+
+describe("storyLinks", () => {
+  it("maps each outlet article to our own story about it", () => {
+    const links = storyLinks([
+      { slug: "meta-agents-talk", category: "models-tools", clusters: { items: [{ url: "https://a.example/1" }, { url: "https://b.example/2" }] } },
+      { slug: "no-group", category: "agents", clusters: null },
+    ]);
+    expect(links).toEqual({ "https://a.example/1": "/models-tools/meta-agents-talk", "https://b.example/2": "/models-tools/meta-agents-talk" });
   });
 });

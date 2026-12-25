@@ -21,6 +21,8 @@ export type Headline = {
   publishedAt: string;
   // A short teaser from the outlet's own feed. Never the article itself.
   summary?: string;
+  // The address of our own story about this, when we have published one.
+  storyPath?: string;
 };
 
 const EXCERPT_CHARS = 150;
@@ -270,6 +272,39 @@ export async function getCategoryHeadlines(perCategory = 12): Promise<Record<str
       .order("score", { ascending: false })
       .limit(300);
     return error ? {} : pickByCategory((data ?? []) as CategoryRow[], now, perCategory);
+  } catch {
+    return {};
+  }
+}
+
+type StoryLinkRow = { slug: string; category: string; clusters: { items: { url: string }[] | null } | { items: { url: string }[] | null }[] | null };
+
+// Which outlet articles we have written up ourselves: the article address, then our story's address.
+export function storyLinks(rows: StoryLinkRow[]): Record<string, string> {
+  const links: Record<string, string> = {};
+  for (const row of rows) {
+    const cluster = Array.isArray(row.clusters) ? row.clusters[0] : row.clusters;
+    for (const item of cluster?.items ?? []) links[item.url] = `/${row.category}/${row.slug}`;
+  }
+  return links;
+}
+
+export async function getStoryLinks(): Promise<Record<string, string>> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag(HEADLINES_TAG);
+  const db = serviceClient();
+  if (!db) return {};
+  try {
+    const { data, error } = await db
+      .from("stories")
+      .select("slug, category, clusters(items(url))")
+      .eq("status", "published")
+      .eq("is_sample", false)
+      .not("cluster_id", "is", null)
+      .order("published_at", { ascending: false })
+      .limit(300);
+    return error ? {} : storyLinks((data ?? []) as StoryLinkRow[]);
   } catch {
     return {};
   }

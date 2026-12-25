@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { groupBySlug, sectionPath } from "@/config/sections";
 import { site, storyCategories } from "@/config/site";
-import { getHeadlinePool, type Headline } from "@/lib/headlines";
+import { getHeadlinePool, getStoryLinks, type Headline } from "@/lib/headlines";
 import { photoFor } from "@/lib/photos";
 import { SponsorFeature, SponsorTile } from "./sponsor";
 import { Photo } from "./story-card";
@@ -34,10 +34,20 @@ function Meta({ item, now }: { item: Headline; now: number }) {
   );
 }
 
-// The headline is the link. It covers the whole card, so a click anywhere opens the original.
+// The headline is the link. It covers the whole card, so a click anywhere opens
+// it. A story we have written up opens our own page, which names and links the
+// outlet. Anything else opens the original article.
 function Title({ item, className }: { item: Headline; className: string }) {
+  const style = `font-display tracking-tight after:absolute after:inset-0 group-hover:text-primary ${className}`;
+  if (item.storyPath) {
+    return (
+      <Link href={item.storyPath} className={style}>
+        {item.headline}
+      </Link>
+    );
+  }
   return (
-    <a href={item.url} target="_blank" rel="noopener" className={`font-display tracking-tight after:absolute after:inset-0 group-hover:text-primary ${className}`}>
+    <a href={item.url} target="_blank" rel="noopener" className={style}>
       {item.headline}
     </a>
   );
@@ -46,7 +56,7 @@ function Title({ item, className }: { item: Headline; className: string }) {
 function ReadMore({ item }: { item: Headline }) {
   return (
     <p className="mt-auto pt-4 text-sm font-semibold text-primary" aria-hidden="true">
-      Read at {item.source} &rarr;
+      {item.storyPath ? "Read our take" : `Read at ${item.source}`} &rarr;
     </p>
   );
 }
@@ -77,7 +87,8 @@ function Widget({ title, children }: { title: string; children: React.ReactNode 
 }
 
 export async function FrontPage() {
-  const pool = (await getHeadlinePool()).filter((item) => item.tier <= MAX_TIER);
+  const [all, links] = await Promise.all([getHeadlinePool(), getStoryLinks()]);
+  const pool = all.filter((item) => item.tier <= MAX_TIER).map((item) => (links[item.url] ? { ...item, storyPath: links[item.url] } : item));
   const [lead, ...rest] = pool;
   if (!lead) return null;
   // Read once here so every card on the page agrees on the time.
