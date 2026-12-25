@@ -39,7 +39,7 @@ export function storyText(draft: Draft): string {
 }
 
 // The longest run of words the draft shares with any source, outside quotation marks.
-export function longestSharedRun(draftText: string, sourceTexts: string[]): number {
+export function sharedRun(draftText: string, sourceTexts: string[]): { length: number; words: string } {
   const unquoted = plain(draftText).replace(/"[^"]{0,400}"/g, " | ");
   const size = site.limits.maxMatchingWords;
   const grams = new Set<string>();
@@ -47,18 +47,22 @@ export function longestSharedRun(draftText: string, sourceTexts: string[]): numb
     const list = tokens(text);
     for (let i = 0; i + size <= list.length; i++) grams.add(list.slice(i, i + size).join(" "));
   }
-  let longest = 0;
+  let best = { length: 0, words: "" };
   for (const part of unquoted.split("|")) {
     const list = tokens(part);
     let run = 0;
     for (let i = 0; i + size <= list.length; i++) {
       if (grams.has(list.slice(i, i + size).join(" "))) {
         run = run === 0 ? size : run + 1;
-        longest = Math.max(longest, run);
+        if (run > best.length) best = { length: run, words: list.slice(i + size - run, i + size).join(" ") };
       } else run = 0;
     }
   }
-  return longest;
+  return best;
+}
+
+export function longestSharedRun(draftText: string, sourceTexts: string[]): number {
+  return sharedRun(draftText, sourceTexts).length;
 }
 
 const SENSITIVE: [string, RegExp][] = [
@@ -123,14 +127,14 @@ export function codeChecks(input: { draft: Draft; category: string; facts: Fact[
   const { draft, category, facts, sources, recentHeadlines } = input;
   const text = storyText(draft);
   const style = styleProblems(draft, category);
-  const run = longestSharedRun(text, sources.map((s) => s.text));
+  const run = sharedRun(text, sources.map((s) => s.text));
   const duplicate = duplicateOf(draft.headline, recentHeadlines);
   const topics = sensitiveTopics(`${text}\n${facts.map((f) => f.statement).join("\n")}`);
   const held = heldEntities(text);
   return [
     sourceRule(facts, sources),
     { name: "style", passed: style.length === 0, reason: style.join(" ") || "Format and voice rules met." },
-    { name: "copying", passed: run === 0, reason: run === 0 ? "No long run of words matches a source." : `A run of ${run} words matches a source.` },
+    { name: "copying", passed: run.length === 0, reason: run.length === 0 ? "No long run of words matches a source." : `A run of ${run.length} words matches a source. Say this part in your own words: ${run.words}` },
     { name: "duplicate", passed: duplicate === null, reason: duplicate ? `Close to a recent story: ${duplicate}` : `No similar story in the past ${site.limits.duplicateWindowDays} days.` },
     { name: "sensitive", passed: topics.length === 0, reason: topics.length ? `Touches on ${topics.join(", ")}. A person must review it.` : "No sensitive topic found." },
     { name: "held-names", passed: held.length === 0, reason: held.length ? `Mentions ${held.join(", ")}. A person must review it.` : "No held name mentioned." },
