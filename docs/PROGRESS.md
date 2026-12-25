@@ -136,3 +136,4 @@ Still to do before the switch:
 - 2026-12-25: Repeats removed at David's request: the home page list of sections (the menu dropdowns cover it), the sidebar Topics box, and the footer's Find column and second sponsorship link.
 - 2026-12-25: Schedule slowed again at David's request: every job runs every four hours.
 - 2026-12-25: The writer gets up to three rewrite passes per story, each aimed at the exact problems found.
+- 2026-12-25: Freshness window widened from 48 hours to five days at David's request, so queued groups get written on quiet days.
