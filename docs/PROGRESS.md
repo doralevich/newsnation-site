@@ -127,3 +127,5 @@ Still to do before the switch:
 - 2026-12-25: Top bar is black with white writing and carries the date and time on the left.
 - 2026-12-25: Sidebar ad redrawn: sharp photo on top, the sponsor logo large on black below.
 - 2026-12-25: Apollo Claw ads now use the sponsor's own artwork: the tall ad in side columns, the wide banner on the front page.
+- 2026-12-25: Schedule slowed at David's request: every job runs once an hour.
+- 2026-12-25: Writer thinned at David's request: twenty stories a day at most, two a run, score 30 or more.

@@ -176,3 +176,6 @@ The risk he accepted: if the outlet is wrong, we repeat it with nobody reading f
 
 The fact checker now sees which outlet each fact came from, because it was flagging "The Verge reports" as a claim with no fact behind it.
 
+## Every job runs once an hour (2026-12-25)
+
+David said the jobs did not need to run as often. Collect, group, score and write now each run once an hour, in that order within the hour. He also said sixty stories a day was too many. The writer now takes up to two stories a run and twenty a day, and only groups scoring 30 or more (25 for a section with nothing yet today). That is about two dollars a day at most. A new article can take up to two hours to appear as our own story.
