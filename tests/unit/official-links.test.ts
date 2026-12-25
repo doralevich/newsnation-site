@@ -43,4 +43,12 @@ describe("the copying note", () => {
     expect(run.length).toBeGreaterThanOrEqual(8);
     expect(run.words).toContain("annual contracts keep the old price");
   });
+
+  it("lists every separate run, longest first", () => {
+    const source = "Customers on annual contracts keep the old price until their renewal date arrives next year. The company has more than ninety thousand business customers in forty countries around the world today.";
+    const run = sharedRun("Customers on annual contracts keep the old price until their renewal date. In other news, the company has more than ninety thousand business customers in forty countries, it says.", [source]);
+    expect(run.all).toHaveLength(2);
+    expect(run.all[0]).toBe(run.words);
+    expect(run.all.join(" ")).toContain("ninety thousand business customers");
+  });
 });

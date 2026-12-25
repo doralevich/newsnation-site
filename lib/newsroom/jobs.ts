@@ -142,7 +142,8 @@ export async function runWrite(store: WriteStore, deps: WriteDeps, now: number =
       if (!(await store.claim(cluster.id))) continue;
       const costsBefore = ask.costIds().length;
       try {
-        const built = await buildStory(ask, cluster, await deps.readSources(cluster), recent);
+        // No new rewrite pass late in the run, so the story is saved before the time limit.
+        const built = await buildStory(ask, cluster, await deps.readSources(cluster), recent, () => clock() - started < (deps.budgetMs ?? 170_000) + 20_000);
         if (built.status === "skipped") {
           report.skipped.push(built.reason);
           await store.close(cluster.id, "skipped");

@@ -178,6 +178,8 @@ export const site = {
     storiesPerRun: 2,
     // A story needs at least this many facts that were found in its sources.
     minFacts: 4,
+    // How many times the writer may correct a draft that failed a check.
+    maxRewritePasses: 3,
     // How many sources one story reads, and how much of each.
     sourcesPerStory: 4,
     sourceCharsPerStory: 12000,
