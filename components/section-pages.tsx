@@ -139,24 +139,35 @@ export async function SectionPage({ groupSlug, slug }: { groupSlug: string; slug
   const used = new Set<string>();
   return (
     <>
-      <PageHeader
-        eyebrow={
-          <Eyebrow>
-            <Link href={`/${group.slug}`} className="hover:underline">
-              {group.name}
-            </Link>
-          </Eyebrow>
-        }
-        title={section.name}
-        intro={`${section.description}.`}
-      />
+      {section.image ? (
+        <header className="relative isolate overflow-hidden bg-ink" data-testid="section-banner">
+          <Image src={section.image.src} alt={section.image.alt} fill priority sizes="100vw" className="-z-20 object-cover" />
+          <div className="absolute inset-0 -z-10 bg-black/60" aria-hidden="true" />
+          <Container className="py-10 sm:py-14">
+            <p className="text-xs font-semibold uppercase tracking-widest text-white/85">
+              <Link href={`/${group.slug}`} className="hover:underline">
+                {group.name}
+              </Link>
+            </p>
+            <h1 className="mt-2 font-display text-[clamp(28px,4vw,44px)] font-semibold leading-tight tracking-tight text-white">{section.name}</h1>
+            <p className="mt-3 max-w-2xl text-base leading-relaxed text-white/90">{section.description}.</p>
+          </Container>
+        </header>
+      ) : (
+        <PageHeader
+          eyebrow={
+            <Eyebrow>
+              <Link href={`/${group.slug}`} className="hover:underline">
+                {group.name}
+              </Link>
+            </Eyebrow>
+          }
+          title={section.name}
+          intro={`${section.description}.`}
+        />
+      )}
       <Siblings group={group} current={section.slug} />
-      <Container className="py-10">
-        {section.image ? (
-          <div className="relative mb-8 aspect-[3/1] overflow-hidden rounded-card" data-testid="section-banner">
-            <Image src={section.image.src} alt={section.image.alt} fill priority sizes="(min-width: 1024px) 1100px, 100vw" className="object-cover" />
-          </div>
-        ) : null}
+      <Container className="py-8">
         <div className="mb-6 flex flex-wrap items-baseline gap-x-5 gap-y-1 border-t-4 border-ink pt-4">
           <h2 className="font-display text-2xl font-semibold tracking-tight">Latest headlines</h2>
           <p className="text-sm text-muted">From around the web. Each headline opens the original article.</p>
