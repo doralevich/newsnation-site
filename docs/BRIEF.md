@@ -150,7 +150,7 @@ Small fixes merge on their own when all tests pass. Changes to prompts, publishi
 
 A story publishes on its own only if all of these are true:
 
-1. It has one official source, or two independent press sources.
+1. It has one official source, or two independent press sources, or one press source from our source list that the story names in its first paragraph. (Changed by David on 2026-12-25.)
 2. Every factual sentence maps to a saved fact, and every fact maps to a source link.
 3. All names, numbers, dates and prices match the source text exactly.
 4. The wording is not close to any source: no run of eight or more matching words outside a credited quote.

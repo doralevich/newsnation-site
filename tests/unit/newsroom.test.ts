@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { site } from "@/config/site";
-import { codeChecks, duplicateOf, longestSharedRun, quoteFound, sensitiveTopics, sourceRule, styleProblems } from "@/lib/newsroom/checks";
+import { codeChecks, duplicateOf, longestSharedRun, outletName, quoteFound, sensitiveTopics, sourceRule, styleProblems } from "@/lib/newsroom/checks";
 import { orderForCoverage, runScore, runWrite, summarizeNewsroom, type ScoreStore, type StoryInput, type WriteStore } from "@/lib/newsroom/jobs";
 import { BudgetStop, capReached, costUsd, createAsk, ModelFailed, periodStart, type Call, type CostRow, type Ledger, type Reply } from "@/lib/newsroom/model";
 import { htmlToText } from "@/lib/newsroom/page";
@@ -184,10 +184,16 @@ describe("code checks", () => {
     expect(styleProblems({ ...draft, whatToDo: "" }, "costs")[0]).toMatch(/what to do/);
   });
 
-  it("wants one official source or two press outlets", () => {
+  it("wants an official source, two press outlets, or one named press outlet", () => {
     expect(sourceRule(facts, SOURCES).passed).toBe(true);
     const pressOnly = SOURCES.slice(1);
-    expect(sourceRule(facts.slice(4), pressOnly)).toMatchObject({ passed: false, reason: "Only one press source: Tech Daily." });
+    expect(sourceRule(facts.slice(4), pressOnly)).toMatchObject({ passed: false });
+    expect(sourceRule(facts.slice(4), pressOnly).reason).toMatch(/^Only one press source: Tech Daily\./);
+    const named = { ...draft, whatChanged: "Tech Daily reports that prices rose.\n\nMore detail follows." };
+    expect(sourceRule(facts.slice(4), pressOnly, named)).toMatchObject({ passed: true, reason: "One press outlet, named in the first paragraph: Tech Daily." });
+    const late = { ...draft, whatChanged: "Prices rose this week.\n\nTech Daily reported it." };
+    expect(sourceRule(facts.slice(4), pressOnly, late).passed).toBe(false);
+    expect(outletName("The Verge AI")).toBe("The Verge");
     const two: SourceText[] = [...pressOnly, { ...pressOnly[0]!, outlet: "Other Paper", url: "https://other.example/a" }];
     expect(sourceRule([...facts.slice(4), { ...facts[4]!, sourceUrl: "https://other.example/a" }], two).passed).toBe(true);
   });
