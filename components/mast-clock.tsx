@@ -15,14 +15,14 @@ export function MastDate() {
     return () => clearInterval(timer);
   }, []);
   return (
-    <div className="flex min-h-10 flex-col text-xs text-muted sm:text-sm" data-testid="mast-date">
+    <p className="min-h-5 text-xs sm:text-sm" data-testid="mast-date">
       {now ? (
         <>
-          <span className="font-semibold text-ink">{now.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric", year: "numeric" })}</span>
-          <span>{now.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })} your time</span>
+          <span className="font-semibold">{now.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric", year: "numeric" })}</span>
+          <span className="text-muted"> {now.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })}<span className="hidden sm:inline"> your time</span></span>
         </>
       ) : null}
-    </div>
+    </p>
   );
 }
 

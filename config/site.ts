@@ -10,6 +10,8 @@ export type Category = {
   colorDark: string;
 };
 
+type Art = { src: string; width: number; height: number; alt: string };
+
 export type Sponsor = {
   id: string;
   name: string;
@@ -19,6 +21,8 @@ export type Sponsor = {
   logo: { src: string; width: number; height: number; showHeight: number } | null;
   photo: { src: string; alt: string };
   ad: { headline: string; body: string };
+  // The sponsor's own finished ads: one for a side column, one wide. Used in place of our layout when present.
+  artwork?: { tile: Art; banner: Art };
   // A full section on the front page, labeled as an advertisement.
   feature?: { headline: string; body: string; points: { title: string; text: string }[] };
 };
@@ -70,6 +74,10 @@ export const site = {
       cta: { label: "Book a Discovery Call", href: "https://cal.com/therealdaveo/apollo-claw" },
       logo: { src: "/sponsors/apollo-claw.svg", width: 2091, height: 264, showHeight: 24 },
       photo: { src: "/sponsors/apollo-claw.jpg", alt: "A small team working together at a laptop" },
+      artwork: {
+        tile: { src: "/sponsors/apollo-claw-tile.webp", width: 1402, height: 1122, alt: "Apollo Claw. Your personal agent, powered by intelligence. Personal, intelligent, secure, efficient and powerful." },
+        banner: { src: "/sponsors/apollo-claw-banner.webp", width: 1983, height: 793, alt: "Apollo Claw. Your personal agent, powered by intelligence. Your AI agent, your advantage." },
+      },
       ad: {
         headline: "Put AI agents to work in your business",
         body: "Apollo Claw sets up AI agents for intake, follow-up and reporting, and trains your team to run them.",

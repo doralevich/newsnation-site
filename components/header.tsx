@@ -22,12 +22,13 @@ export function Header() {
         Skip to content
       </a>
       <header className="bg-paper">
-        <div className="border-b border-line">
-          <Container className="flex items-center justify-between gap-3 py-1.5 text-sm">
-            <p>
-              Published by <span className="font-semibold">{site.publisher.name}</span>
-            </p>
-            <div className="flex items-center gap-3">
+        <div className="inverted">
+          <Container className="flex items-center justify-between gap-3 py-2 text-sm">
+            <MastDate />
+            <div className="flex items-center gap-4">
+              <p className="hidden text-muted md:block">
+                Published by <span className="font-semibold text-ink">{site.publisher.name}</span>
+              </p>
               <Link href="/search" className="hover:underline">
                 Search
               </Link>
@@ -37,9 +38,9 @@ export function Header() {
             </div>
           </Container>
         </div>
-        <Container className="grid grid-cols-2 items-center gap-x-4 gap-y-3 py-6 md:grid-cols-[1fr_auto_1fr] md:py-10">
-          <MastDate />
-          <div className="col-span-2 row-start-2 text-center md:col-span-1 md:row-start-auto">
+        <Container className="grid grid-cols-1 items-center gap-x-4 gap-y-3 py-6 md:grid-cols-[1fr_auto_1fr] md:py-10">
+          <div className="hidden md:block" />
+          <div className="text-center">
             <Logo />
             <p className="mt-3 text-base text-muted sm:text-lg">{site.masthead}</p>
           </div>

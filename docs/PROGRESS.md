@@ -121,3 +121,9 @@ Still to do before the switch:
 - 2026-12-25: A photograph for every profession, company logos and the sponsor listing on the companies page, a shorter list of older articles.
 - 2026-12-25: Writer raised to cover every press article (three runs an hour, sixty stories a day). Voice guide added. Feed cards open our own post when one exists. Lighter type on the story page.
 - 2026-12-25: Source rule changed by David: one named press source is enough. Fact checker told which outlet each fact came from.
+
+- 2026-12-25: Profession pages use their picture as the background of the page title, so the headlines sit higher.
+- 2026-12-25: Footer inverted: black background, white and red writing.
+- 2026-12-25: Top bar is black with white writing and carries the date and time on the left.
+- 2026-12-25: Sidebar ad redrawn: sharp photo on top, the sponsor logo large on black below.
+- 2026-12-25: Apollo Claw ads now use the sponsor's own artwork: the tall ad in side columns, the wide banner on the front page.

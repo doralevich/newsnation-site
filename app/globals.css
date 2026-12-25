@@ -118,3 +118,15 @@ button,
 .no-js .js-only {
   display: none;
 }
+
+/* A black band with white and red writing, used by the footer. */
+.inverted {
+  --c-bg: #0a0a0a;
+  --c-bg-alt: #0a0a0a;
+  --c-text: #ffffff;
+  --c-muted: #c9c9c9;
+  --c-border: #2e2e2e;
+  --c-primary: #ff5a36;
+  background: var(--c-bg);
+  color: var(--c-text);
+}
