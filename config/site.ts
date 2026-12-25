@@ -164,10 +164,10 @@ export const site = {
     "Never use these: delve, landscape, game-changer, cutting-edge, leverage, robust, seamless, unlock, revolutionize, in today's world, it's worth noting, moreover, furthermore.",
   ],
   limits: {
-    maxBriefsPerDay: 60,
-    draftScoreThreshold: 20,
+    maxBriefsPerDay: 20,
+    draftScoreThreshold: 30,
     // A category with no story yet today may take its best group down to this score.
-    categoryFloorScore: 15,
+    categoryFloorScore: 25,
     scoreWeights: { readerEffect: 35, sourceQuality: 25, novelty: 20, usefulness: 20 },
     monthlyCostAlertUsd: 150,
     monthlyCostCapUsd: 300,
@@ -180,8 +180,8 @@ export const site = {
     // How many groups one scoring call judges, and how many calls one run makes.
     scoreBatchSize: 20,
     scoreBatchesPerRun: 3,
-    // How many stories one run may write. The job runs three times an hour.
-    storiesPerRun: 3,
+    // How many stories one run may write. The job runs once an hour.
+    storiesPerRun: 2,
     // A story needs at least this many facts that were found in its sources.
     minFacts: 4,
     // How many sources one story reads, and how much of each.

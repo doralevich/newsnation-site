@@ -3,9 +3,9 @@
   "framework": "nextjs",
   "outputDirectory": ".next",
   "crons": [
-    { "path": "/api/cron/collect", "schedule": "*/15 * * * *" },
-    { "path": "/api/cron/group", "schedule": "7,37 * * * *" },
-    { "path": "/api/cron/score", "schedule": "20,50 * * * *" },
-    { "path": "/api/cron/write", "schedule": "8,28,48 0-3,11-23 * * *" }
+    { "path": "/api/cron/collect", "schedule": "0 * * * *" },
+    { "path": "/api/cron/group", "schedule": "7 * * * *" },
+    { "path": "/api/cron/score", "schedule": "20 * * * *" },
+    { "path": "/api/cron/write", "schedule": "28 0-3,11-23 * * *" }
   ]
 }
