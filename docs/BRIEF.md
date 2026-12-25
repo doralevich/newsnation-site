@@ -126,7 +126,7 @@ This is ordinary application code on a timer, with Claude called through the API
 
 | Job | When (New York time) | What it does |
 | --- | --- | --- |
-| Collect | Every hour (changed by David on 2026-12-25) | Fetch feeds, skip anything seen before, save new items |
+| Collect | Every four hours (changed by David on 2026-12-25) | Fetch feeds, skip anything seen before, save new items |
 | Group and score | Every 30 minutes | Merge duplicates, assign a category, score 0 to 100 |
 | Write and check | Hourly, 6 am to 10 pm | Draft the top stories, run the checks, publish or hold |
 | Daily edition | 6:30 am | Choose five stories, write the edition, send the email |

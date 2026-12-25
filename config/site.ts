@@ -174,7 +174,7 @@ export const site = {
     // How many groups one scoring call judges, and how many calls one run makes.
     scoreBatchSize: 20,
     scoreBatchesPerRun: 3,
-    // How many stories one run may write. The job runs once an hour.
+    // How many stories one run may write. The job runs every four hours.
     storiesPerRun: 2,
     // A story needs at least this many facts that were found in its sources.
     minFacts: 4,

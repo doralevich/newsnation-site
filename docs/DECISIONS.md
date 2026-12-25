@@ -188,3 +188,7 @@ David asked to remove the Worth Ignoring section. The section, its home page ban
 
 David asked to remove the daily edition page, the glossary, the price tracker and the tool directory. With all three resources gone the Resources section went too. Every link to them is gone. The data stays in the database, unused, so nothing was deleted.
 
+## Every job runs every four hours (2026-12-25)
+
+David said once an hour was still too often and asked for every four to six hours. Collect, group, score and write now each run six times a day, at 00, 04, 08, 12, 16 and 20 UTC, in that order within the hour. The writer takes up to two stories a run, so at most twelve a day. The front page feed and new stories can be up to four hours behind the news.
+
