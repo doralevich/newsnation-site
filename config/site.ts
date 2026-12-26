@@ -171,6 +171,8 @@ export const site = {
     heldStoryExpiryHours: 48,
     // Only events this recent are scored or written.
     freshHours: 120,
+    // News this recent is written before anything older, whatever the scores.
+    recentHours: 48,
     // How many groups one scoring call judges, and how many calls one run makes.
     scoreBatchSize: 20,
     scoreBatchesPerRun: 3,

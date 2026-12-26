@@ -137,3 +137,4 @@ Still to do before the switch:
 - 2026-12-25: Schedule slowed again at David's request: every job runs every four hours.
 - 2026-12-25: The writer gets up to three rewrite passes per story, each aimed at the exact problems found.
 - 2026-12-25: Freshness window widened from 48 hours to five days at David's request, so queued groups get written on quiet days.
+- 2026-12-26: The writer takes news from the last 48 hours first and older groups only after.

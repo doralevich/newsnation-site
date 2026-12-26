@@ -102,6 +102,15 @@ export function orderForCoverage(pool: Cluster[], covered: string[], threshold: 
   return [...first, ...byScore.filter((c) => !taken.has(c.id) && (c.score ?? 0) >= threshold)];
 }
 
+// Newest news first. Groups with news inside the recent window are ordered
+// ahead of every older group, whatever the scores. Older groups fill in only
+// when nothing recent is left to write.
+export function orderNewestFirst(pool: Cluster[], covered: string[], threshold: number, recentSince: number): Cluster[] {
+  const recent = pool.filter((c) => newestAt(c) >= recentSince);
+  const older = pool.filter((c) => newestAt(c) < recentSince);
+  return [...orderForCoverage(recent, covered, threshold), ...orderForCoverage(older, covered, threshold)];
+}
+
 export type WriteDeps = {
   makeAsk: MakeAsk;
   readSources: (cluster: Cluster) => Promise<SourceText[]>;
@@ -130,7 +139,7 @@ export async function runWrite(store: WriteStore, deps: WriteDeps, now: number =
     const fresh = now - site.limits.freshHours * HOUR;
     const floor = Math.min(site.limits.categoryFloorScore, site.limits.draftScoreThreshold);
     const pool = room > 0 ? (await store.scoredClusters(floor, 60)).filter((c) => c.items.length > 0 && newestAt(c) >= fresh) : [];
-    const candidates = orderForCoverage(pool, room > 0 ? await store.categoriesSince(periodStart(now, "day")) : [], site.limits.draftScoreThreshold);
+    const candidates = orderNewestFirst(pool, room > 0 ? await store.categoriesSince(periodStart(now, "day")) : [], site.limits.draftScoreThreshold, now - site.limits.recentHours * HOUR);
     const recent = room > 0 ? await store.recentHeadlines(new Date(now - site.limits.duplicateWindowDays * 24 * HOUR).toISOString()) : [];
 
     for (const cluster of candidates) {
