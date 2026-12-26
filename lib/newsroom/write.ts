@@ -219,7 +219,7 @@ export async function buildStory(ask: Ask, cluster: Cluster, sources: SourceText
   return { status: "written", draft, category, facts: pulled.facts, sources: used, checks };
 }
 
-// Checks that only say a person must look. They never block a reviewer.
+// Checks that only flag a story for a look. They do not block auto mode.
 const REVIEW_ONLY = new Set(["sensitive", "held-names"]);
 
 export type Decision = { status: "published" | "held"; holdReason: string | null };
@@ -227,7 +227,7 @@ export type Decision = { status: "published" | "held"; holdReason: string | null
 export function decide(checks: Check[], mode: "review" | "auto"): Decision {
   const failed = checks.filter((c) => !c.passed);
   const broken = failed.filter((c) => !REVIEW_ONLY.has(c.name));
-  if (failed.length === 0 && mode === "auto") return { status: "published", holdReason: null };
+  if (broken.length === 0 && mode === "auto") return { status: "published", holdReason: null };
   if (failed.length === 0) return { status: "held", holdReason: "Passed every check. Waiting for your review." };
   if (broken.length === 0) return { status: "held", holdReason: `Needs a person: ${failed.map((c) => c.reason).join(" ")}` };
   return { status: "held", holdReason: `Failed: ${broken.map((c) => c.name).join(", ")}.` };

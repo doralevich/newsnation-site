@@ -186,7 +186,12 @@ export const site = {
     sourcesPerStory: 4,
     sourceCharsPerStory: 12000,
   },
-  // Stories that mention any of these always wait for a person.
+  // Stories publish on their own (David, 2026-12-26). A story that fails a fact,
+  // copying or style check is still held. Set to false to go back to the
+  // publish_mode setting. The publishing_enabled setting is the off switch.
+  autoPublish: true,
+  // Sensitive topics and these names are flagged. They wait for a person only
+  // when autoPublish is off and the publish mode is review.
   // The sponsors are added automatically. David supplies the competitor list.
   heldEntities: [] as string[],
   timeZone: "America/New_York",

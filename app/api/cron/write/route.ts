@@ -24,7 +24,7 @@ export async function GET(request: Request) {
     const settings = await loadSettings();
     const result = await runJob("write", async () => settings, () => writeNow(db, key, settings));
     if (result.status === "skipped") return Response.json(result);
-    if (Number(result.value.published ?? 0) > 0) revalidateTag(CONTENT_TAG, "max");
+    if (Number(result.value.published ?? 0) + Number(result.value.released ?? 0) > 0) revalidateTag(CONTENT_TAG, "max");
     return Response.json(result.value);
   } catch (error) {
     console.error(`[write] failed: ${error instanceof Error ? error.message : "Unknown error"}`);

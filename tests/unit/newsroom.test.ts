@@ -326,13 +326,14 @@ describe("writing a story", () => {
     expect(decide(built.checks, "auto")).toEqual({ status: "held", holdReason: "Failed: fact-check." });
   });
 
-  it("holds a sensitive story for a person even when every fact checks out", async () => {
+  it("publishes a sensitive story in auto mode and holds it in review mode", async () => {
     const draft = { ...GOOD_DRAFT, does_it_matter: "Two customers sued Acme over the change, so expect more news." };
     const { ask } = askFor({ facts: [{ event: "x", off_topic: [], facts: GOOD_FACTS }], draft: [draft], check: [{ problems: [], summary: "ok" }] });
     const built = await buildStory(ask, CLUSTER, SOURCES, []);
     if (built.status !== "written") throw new Error("expected a story");
-    expect(decide(built.checks, "auto").status).toBe("held");
-    expect(decide(built.checks, "auto").holdReason).toMatch(/Needs a person/);
+    expect(decide(built.checks, "auto")).toEqual({ status: "published", holdReason: null });
+    expect(decide(built.checks, "review").status).toBe("held");
+    expect(decide(built.checks, "review").holdReason).toMatch(/Needs a person/);
   });
 
   it("skips a duplicate before paying for the fact check", async () => {

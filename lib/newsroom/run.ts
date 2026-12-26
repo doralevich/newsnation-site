@@ -7,6 +7,7 @@ import { dbLedger, dbScoreStore, dbWriteStore } from "./db-store";
 import { runScore, runWrite, summarizeNewsroom } from "./jobs";
 import { createAsk } from "./model";
 import { pickPhoto } from "./photo";
+import { releaseHeld } from "./release";
 import { readSources } from "./sources";
 
 // Builds the score and write jobs from their real parts. Used by the timer
@@ -21,13 +22,16 @@ export async function writeNow(db: SupabaseClient, key: string, settings: Settin
   const send = anthropicSend(key);
   const fetcher = createFetcher({ agentName: site.crawler.name, contactUrl: `${site.url}${site.crawler.contactPath}`, timeoutMs: 8000 });
   const photoKey = process.env.PEXELS_API_KEY || null;
-  return summarizeNewsroom(
+  const mode = site.autoPublish ? "auto" : settings.publishMode;
+  const released = mode === "auto" ? await releaseHeld(db) : 0;
+  const summary = summarizeNewsroom(
     await runWrite(dbWriteStore(db), {
       makeAsk: (runId) => createAsk(send, dbLedger(db), runId),
       readSources: (cluster) => readSources(cluster, fetcher),
       pickPhoto: (search, seed) => pickPhoto(search, seed, photoKey),
-      mode: settings.publishMode,
+      mode,
       budgetMs,
     }),
   );
+  return { ...summary, released };
 }

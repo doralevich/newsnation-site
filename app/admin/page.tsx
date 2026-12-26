@@ -1,3 +1,4 @@
+import { site } from "@/config/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -18,7 +19,7 @@ async function Dashboard() {
         <dt>Publishing</dt>
         <dd>{settings.publishingEnabled ? "on" : "off"}</dd>
         <dt>Publish mode</dt>
-        <dd>{settings.publishMode}</dd>
+        <dd>{site.autoPublish ? "auto" : settings.publishMode}</dd>
       </dl>
       <ul className="flex flex-wrap gap-x-6 gap-y-2 font-semibold">
         <li>

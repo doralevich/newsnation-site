@@ -36,7 +36,7 @@ export default function SponsorsPage() {
           items={[
             "Favorable coverage. Sponsors do not choose, see or approve stories.",
             "Stories written to look like news. We do not publish sponsored articles.",
-            "A quiet mention. Any story that names a sponsor says who owns it, in the text, and waits for a person before it is published.",
+            "A quiet mention. Any story that names a sponsor says who owns it, in the text.",
           ]}
         />
       </Part>

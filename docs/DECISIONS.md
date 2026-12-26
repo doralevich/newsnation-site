@@ -204,3 +204,7 @@ On a quiet holiday the sources published one article all day, and every group wa
 
 With the five day window the writer picked by score alone, so strong stories from 2026-12-21 went out ahead of newer ones and the site read stale. David asked for the newest news first. Groups with news from the last 48 hours (`recentHours` in `config/site.ts`) are now written before every older group, whatever the scores. Older groups fill in only when nothing recent is left.
 
+
+## 2026-12-26: stories publish on their own
+
+David: "publish everything. It should be autonomous." `site.autoPublish` overrides the publish_mode setting. Sensitive topics and held names no longer wait for a person. Stories that fail a fact, copying or style check stay held. publishing_enabled is still the off switch.

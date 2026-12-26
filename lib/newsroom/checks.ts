@@ -83,7 +83,7 @@ const SENSITIVE: [string, RegExp][] = [
   ["an accusation", /\b(accus(ed|es|ation)|alleg(ed|es|ation)|scandal|whistleblower|misconduct)\b/i],
 ];
 
-// Topics that always wait for a person, whatever the publish mode.
+// Topics that are flagged for a person. In auto mode they still publish.
 export function sensitiveTopics(text: string): string[] {
   return SENSITIVE.filter(([, pattern]) => pattern.test(text)).map(([name]) => name);
 }

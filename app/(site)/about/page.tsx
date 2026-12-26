@@ -25,7 +25,7 @@ export default function AboutPage() {
       </Part>
       <Part title="How it is made">
         <p>
-          Stories are written with AI from published sources and checked by a second AI model before they go out. Sensitive stories wait for a person. We explain the whole process on{" "}
+          Stories are written with AI from published sources and checked by a second AI model before they go out. They publish automatically, without a person reading them first. We explain the whole process on{" "}
           <Link href="/how-we-use-ai">How We Use AI</Link>.
         </p>
       </Part>
