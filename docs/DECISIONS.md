@@ -208,3 +208,7 @@ With the five day window the writer picked by score alone, so strong stories fro
 ## 2026-12-26: stories publish on their own
 
 David: "publish everything. It should be autonomous." `site.autoPublish` overrides the publish_mode setting. Sensitive topics and held names no longer wait for a person. Stories that fail a fact, copying or style check stay held. publishing_enabled is still the off switch.
+
+## 2026-12-26: open to search engines
+
+David: "turn Google back on ... index everything." robots.txt allows the site and lists the sitemap. Admin, API, search results, thin topic pages and sample pages stay out of the index.
