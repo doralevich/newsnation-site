@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { site } from "@/config/site";
 import { codeChecks, duplicateOf, longestSharedRun, outletName, quoteFound, sensitiveTopics, sourceRule, styleProblems } from "@/lib/newsroom/checks";
-import { orderForCoverage, runScore, runWrite, summarizeNewsroom, type ScoreStore, type StoryInput, type WriteStore } from "@/lib/newsroom/jobs";
+import { orderForCoverage, orderNewestFirst, runScore, runWrite, summarizeNewsroom, type ScoreStore, type StoryInput, type WriteStore } from "@/lib/newsroom/jobs";
 import { BudgetStop, capReached, costUsd, createAsk, ModelFailed, periodStart, type Call, type CostRow, type Ledger, type Reply } from "@/lib/newsroom/model";
 import { htmlToText } from "@/lib/newsroom/page";
 import { pickPhoto, STOCK } from "@/lib/newsroom/photo";
@@ -533,6 +533,13 @@ describe("covering every category", () => {
   it("puts the best group of each uncovered category first, then the rest above the bar", () => {
     const pool = [group("a", "models-tools", 80), group("b", "models-tools", 70), group("c", "agents", 50), group("d", "agents", 47), group("e", "tech", 66)];
     expect(orderForCoverage(pool, ["tech"], 65).map((c) => c.id)).toEqual(["a", "c", "b", "e"]);
+  });
+
+  it("writes recent news before older news with a higher score", () => {
+    const HOUR = 3_600_000;
+    const aged = (id: string, category: string, score: number, hoursOld: number): Cluster => ({ ...group(id, category, score), items: CLUSTER.items.map((item) => ({ ...item, publishedAt: new Date(NOW - hoursOld * HOUR).toISOString() })) });
+    const pool = [aged("old-strong", "privacy-risk", 90, 100), aged("new-weak", "tech", 66, 5), aged("old-other", "agents", 70, 60), aged("new-strong", "models-tools", 80, 30)];
+    expect(orderNewestFirst(pool, [], 65, NOW - 48 * HOUR).map((c) => c.id)).toEqual(["new-strong", "new-weak", "old-strong", "old-other"]);
   });
 
   it("leaves out low scores in categories that already have a story today", () => {

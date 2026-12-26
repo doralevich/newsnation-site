@@ -200,3 +200,7 @@ One story in eight written on 2026-12-25 published. The rest were held by the co
 
 On a quiet holiday the sources published one article all day, and every group waiting for the writer was older than the 48 hour window, so the writer had nothing to write. David asked to widen the window so the queued stories get written. `freshHours` in `config/site.ts` is now 120. The writer still takes the highest scores first, so new news with a good score goes ahead of older groups. The cost is that on a slow day a story can cover news that is up to five days old.
 
+## Newest news first (2026-12-26)
+
+With the five day window the writer picked by score alone, so strong stories from 2026-12-21 went out ahead of newer ones and the site read stale. David asked for the newest news first. Groups with news from the last 48 hours (`recentHours` in `config/site.ts`) are now written before every older group, whatever the scores. Older groups fill in only when nothing recent is left.
+
