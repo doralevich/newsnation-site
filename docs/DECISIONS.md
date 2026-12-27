@@ -232,3 +232,26 @@ David: "remove sponsor and remove advertisement throughout the entire site." And
 - The footer line that began "Sponsored by" is removed. The footer ownership statement no longer uses the word.
 - Menu on wide screens: News (the seven story categories), AI companies, New and hot, AI for your profession, Apollo Claw. Five items, down from ten. On a phone the categories stay in the row, which scrolls sideways, because dropdowns do not open there.
 - Apollo Claw has its own page at /apollo-claw, in the menu and in the AI companies dropdown. Its card on the AI companies page opens that page. Every word on it comes from `config/site.ts`.
+
+## 2026-12-27: an Israel Innovation section, and six feeds paused
+
+- David asked for a section on innovation in Israel. It is called Israel Innovation, lives at /trending/israel-innovation, and has its own item in the menu next to New and hot.
+- It shows everything from five Israeli technology feeds (CTech, NoCamels, Geektime, The Times of Israel Tech, ISRAEL21c), plus any headline from our other feeds that names Israel or Tel Aviv.
+- The section is about technology and business. Headlines with words about the conflict or politics are kept out of it by a word list in `config/sections.ts`.
+- The five feed addresses could not be tested before they were added. The first collect run after the merge is the test.
+- The banner uses one of our existing licensed photos. A photo of Israel itself needs a Pexels key or a picture from David.
+- With David's go-ahead, six feeds that delivered nothing on their first run were paused in the live database: The Register AI (robots.txt), Engadget AI, Healthcare IT News and Search Engine Land (403), Microsoft AI Blog (410) and Accounting Today (not a feed). VentureBeat AI (429) stays on.
+
+## 2026-12-27: footer ownership line removed, one contact address
+
+- David asked for the footer line "Published by ... which shares an owner with ..." to be removed. It is gone from the footer of every page. The About page and the Ownership page still state who publishes the site and what else the owner runs.
+- With the ad labels already gone, no page footer now states the ownership. This is on the attorney list with the labeling change.
+- The Contact page gives one address, set as `contactEmail` in `config/site.ts`, and no longer points to the publisher's website.
+- The Contact page also lists Press, Partners and Advertising. Each opens an email to the same address with that subject.
+- Apollo Claw is no longer first in the menu. It sits after AI for your profession on wide screens, and stays first in the AI companies dropdown.
+- Menu items are black and turn red on hover, at David's request. Israel Innovation appears once in the menu, as its own item, and not in the New and hot dropdown.
+- The VPS section is removed at David's request. Its old address forwards to New and hot.
+- The Contact page also lists Corrections, Removal requests, Privacy and News tips. The separate "What helps us act quickly" list is folded into those lines.
+- The header is one row on a wide screen: logo on the left, menu on the right. The tagline and the weather moved into the black top bar. This brings the first story up by about 300 pixels.
+- New And Hot is one plain menu link with no dropdown. Wearables has its own menu item. The company page is no longer in the top menu and stays in the AI Companies dropdown. The logo is larger.
+- What's New and What's Hot are folded into the New And Hot page, which now lists both as one feed. Their old addresses forward there.

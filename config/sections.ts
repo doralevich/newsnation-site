@@ -3,9 +3,15 @@
 
 // "exact" keywords match only as written, capitals included. A tier match can
 // also require a keyword, to keep off-subject stories from broad feeds out.
+// A "sources" match takes everything from the named feeds, plus any headline
+// elsewhere that has one of the keywords. "exclude" words keep a headline out.
 export type SectionMatch =
   | { keywords: string[]; exact?: boolean }
-  | { tier: 1 | 2; keywords?: string[] };
+  | { tier: 1 | 2; keywords?: string[] }
+  | { sources: string[]; keywords: string[]; exact?: boolean; exclude?: string[] };
+
+// The feeds of Israeli technology outlets. The names match config/sources.ts.
+export const israelFeeds = ["CTech", "NoCamels", "Geektime", "The Times of Israel Tech", "ISRAEL21c"];
 
 // Words that mark a headline as being about AI.
 const aiWords = [
@@ -65,12 +71,17 @@ export type SectionGroup = {
   slug: string;
   name: string;
   description: string;
+  // Our licensed photograph behind the group's title, and behind any section without its own.
+  image: { src: string; alt: string };
+  // Headlines shown on the group's own page, above its sections. A headline that fits any of these is listed.
+  feed?: SectionMatch[];
   sections: Section[];
 };
 
 export const sectionGroups: SectionGroup[] = [
   {
     slug: "companies",
+    image: { src: "/photos/s19.jpg", alt: "A woman stands in front of projected code" },
     name: "AI companies",
     description:
       "What each of the big AI companies is shipping, and what it changes for a business",
@@ -109,20 +120,24 @@ export const sectionGroups: SectionGroup[] = [
   },
   {
     slug: "trending",
+    image: { src: "/photos/s18.jpg", alt: "A desk with two monitors lit in blue light" },
     name: "New and hot",
     description: "What just came out, and what everyone is talking about",
+    // The page itself lists company announcements and the AI coverage in the press, as one feed.
+    feed: [{ tier: 1 }, { tier: 2, keywords: aiWords }],
     sections: [
       {
-        slug: "whats-new",
-        name: "What's new?",
-        description: "The latest announcements, straight from the AI companies",
-        match: { tier: 1 },
-      },
-      {
-        slug: "whats-hot",
-        name: "What's hot?",
-        description: "What the technology press is covering right now",
-        match: { tier: 2, keywords: aiWords },
+        slug: "israel-innovation",
+        image: { src: "/photos/s06.jpg", alt: "A team works on laptops and tablets around a wooden table, seen from above" },
+        name: "Israel Innovation",
+        description: "Startups, AI and new technology from Israel",
+        match: {
+          sources: israelFeeds,
+          keywords: ["Israel", "Israeli", "Tel Aviv"],
+          exact: true,
+          // This section is about technology and business, not the conflict or politics.
+          exclude: ["war", "wars", "military", "army", "idf", "gaza", "hamas", "hezbollah", "iran", "iranian", "strike", "strikes", "missile", "missiles", "hostage", "hostages", "attack", "attacks", "terror", "terrorist", "killed", "netanyahu", "knesset", "election", "elections", "protest", "protests", "ceasefire", "troops", "soldiers", "weapon", "weapons"],
+        },
       },
       {
         slug: "wearables",
@@ -142,36 +157,11 @@ export const sectionGroups: SectionGroup[] = [
           ],
         },
       },
-      {
-        slug: "vps",
-        name: "VPS",
-        description:
-          "Running AI on your own private server: what it costs and when it makes sense",
-        match: {
-          keywords: [
-            "vps",
-            "private server",
-            "private servers",
-            "own server",
-            "own servers",
-            "own hardware",
-            "self-hosted",
-            "self-hosting",
-            "self-host",
-            "on-premises",
-            "on-prem",
-            "local model",
-            "local models",
-            "locally",
-            "open-weight",
-            "open-weights",
-          ],
-        },
-      },
     ],
   },
   {
     slug: "ai-for",
+    image: { src: "/photos/s14.jpg", alt: "A team reviews printed charts around a table, seen from above" },
     name: "AI for your profession",
     description: "What AI changes for the work you do every day",
     sections: [
@@ -323,6 +313,15 @@ export function sectionBySlug(
 ): Section | undefined {
   return groupBySlug(group)?.sections.find((section) => section.slug === slug);
 }
+
+// Sections that also get their own item in the menu.
+export const menuSections: { group: string; slug: string }[] = [
+  { group: "trending", slug: "israel-innovation" },
+  { group: "trending", slug: "wearables" },
+];
+
+// Groups shown in the menu as one plain link, with no dropdown.
+export const plainMenuGroups: string[] = ["trending"];
 
 export function sectionPath(group: SectionGroup, section: Section): string {
   return `/${group.slug}/${section.slug}`;

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { categoryBySlug } from "@/config/site";
 
@@ -43,7 +44,21 @@ export function SectionHeading({ title, href, linkLabel }: { title: string; href
   );
 }
 
-export function PageHeader({ eyebrow, title, intro }: { eyebrow?: React.ReactNode; title: string; intro?: string }) {
+export function PageHeader({ eyebrow, title, intro, image }: { eyebrow?: React.ReactNode; title: string; intro?: string; image?: { src: string; alt: string } }) {
+  // With a photograph, the title sits on it in white over a dark wash.
+  if (image) {
+    return (
+      <header className="relative isolate overflow-hidden bg-ink" data-testid="page-banner">
+        <Image src={image.src} alt={image.alt} fill priority sizes="100vw" className="-z-20 object-cover" />
+        <div className="absolute inset-0 -z-10 bg-black/65" aria-hidden="true" />
+        <Container className="py-12 sm:py-16">
+          {eyebrow ? <div className="mb-3 [&_*]:text-white/85">{eyebrow}</div> : null}
+          <h1 className="max-w-4xl font-display text-[clamp(32px,5vw,56px)] font-bold leading-[1.02] tracking-tight text-white">{title}</h1>
+          {intro ? <p className="mt-4 max-w-2xl text-lg leading-relaxed text-white/90">{intro}</p> : null}
+        </Container>
+      </header>
+    );
+  }
   return (
     <header className="border-b border-line">
       <Container className="py-10 sm:py-16">

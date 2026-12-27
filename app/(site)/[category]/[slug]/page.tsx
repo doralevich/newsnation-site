@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { pickSponsor, SponsorCard, SponsorTile } from "@/components/sponsor";
+import { ShareBar } from "@/components/share";
 import { Photo, StoryGrid } from "@/components/story-card";
 import { Corrections, Prose, SourcesBox, Stamp } from "@/components/story-parts";
 import { CategoryLabel, Container, SampleNote } from "@/components/ui";
@@ -68,8 +69,9 @@ export default async function StoryPage({ params }: Props) {
             </span>
             {story.shortVersion}
           </p>
-          <div className="border-y border-line py-3">
+          <div className="space-y-3 border-y border-line py-3">
             <Stamp story={story} />
+            <ShareBar path={storyPath(story)} title={story.headline} />
           </div>
           {story.image ? (
             <figure>
@@ -102,6 +104,7 @@ export default async function StoryPage({ params }: Props) {
 
         <Corrections story={story} />
         <SourcesBox story={story} />
+        <ShareBar path={storyPath(story)} title={story.headline} />
 
         {topics.length > 0 ? (
           <section aria-label="Topics" className="space-y-3">

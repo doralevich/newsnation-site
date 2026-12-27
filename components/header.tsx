@@ -1,12 +1,13 @@
+import { Fragment } from "react";
 import Link from "next/link";
-import { sectionGroups, sectionPath } from "@/config/sections";
+import { menuSections, plainMenuGroups, sectionBySlug, sectionGroups, sectionPath } from "@/config/sections";
 import { site } from "@/config/site";
 import { MastDate, MastWeather } from "./mast-clock";
 import { Container } from "./ui";
 
 export function Logo() {
   return (
-    <Link href="/" className="font-display text-4xl font-black leading-none tracking-tight sm:text-6xl lg:text-7xl" data-testid="brand-link" aria-label={`${site.name} home`}>
+    <Link href="/" className="font-display text-4xl font-black leading-none tracking-tight sm:text-5xl lg:text-4xl xl:text-5xl" data-testid="brand-link" aria-label={`${site.name} home`}>
       <span data-testid="brand">
         {site.logo.word}
         <span className="text-primary">{site.logo.suffix}</span>
@@ -25,7 +26,7 @@ const companyPages: MenuLink[] = site.sponsors.flatMap((s) => ("page" in s && s.
 function MenuGroup({ href, name, links, wideOnly = false }: { href: string; name: string; links: MenuLink[]; wideOnly?: boolean }) {
   return (
     <li className={`group/menu relative ${wideOnly ? "hidden lg:block" : ""}`} data-testid="menu-group">
-      <Link href={href} className="text-primary hover:underline" aria-haspopup="true">
+      <Link href={href} className="hover:text-primary" aria-haspopup="true">
         {name} <span aria-hidden="true" className="hidden text-[10px] lg:inline">&#9662;</span>
       </Link>
       <ul
@@ -53,8 +54,14 @@ export function Header() {
       <header className="bg-paper">
         <div className="inverted">
           <Container className="flex items-center justify-between gap-3 py-2 text-sm">
-            <MastDate />
             <div className="flex items-center gap-4">
+              <MastDate />
+              <p className="hidden text-white/80 lg:block" data-testid="masthead-line">
+                {site.masthead}
+              </p>
+            </div>
+            <div className="flex items-center gap-4">
+              <MastWeather />
               <Link href="/search" className="hover:underline">
                 Search
               </Link>
@@ -64,36 +71,50 @@ export function Header() {
             </div>
           </Container>
         </div>
-        <Container className="grid grid-cols-1 items-center gap-x-4 gap-y-3 py-6 md:grid-cols-[1fr_auto_1fr] md:py-10">
-          <div className="hidden md:block" />
-          <div className="text-center">
-            <Logo />
-            <p className="mt-3 text-base text-muted sm:text-lg">{site.masthead}</p>
-          </div>
-          <MastWeather />
-        </Container>
-        <nav aria-label="Categories" className="border-y border-line border-b-[3px] border-b-ink">
-          <Container className="scroll-row menu-row">
-            <ul className="mx-auto flex w-max gap-x-7 gap-y-2 whitespace-nowrap py-3 text-sm font-semibold capitalize lg:w-auto lg:justify-center">
-              {companyPages.map((page) => (
-                <li key={page.href}>
-                  <Link href={page.href} className="hover:text-primary" data-testid="menu-company">
-                    {page.name}
-                  </Link>
-                </li>
-              ))}
+        {/* One row on a wide screen: the logo on the left, the menu on the right. */}
+        <div className="border-b-[3px] border-b-ink">
+          <Container className="lg:flex lg:items-center lg:justify-between lg:gap-6">
+            <div className="py-3 lg:py-4">
+              <Logo />
+            </div>
+            <nav aria-label="Categories" className="scroll-row menu-row border-t border-line lg:border-0">
+            <ul className="flex w-max gap-x-6 gap-y-2 whitespace-nowrap py-3 text-sm font-semibold capitalize lg:w-auto lg:justify-end lg:gap-x-4 xl:gap-x-7">
               {/* On a wide screen the story categories fold into one menu. On a phone they stay in the row, which scrolls sideways. */}
               <MenuGroup href="/" name="News" links={site.categories.map((c) => ({ href: `/${c.slug}`, name: c.name }))} wideOnly />
               {sectionGroups.map((group) => (
-                <MenuGroup
-                  key={group.slug}
-                  href={`/${group.slug}`}
-                  name={group.name}
-                  links={[
-                    ...(group.slug === "companies" ? companyPages : []),
-                    ...group.sections.map((section) => ({ href: sectionPath(group, section), name: section.name })),
-                  ]}
-                />
+                <Fragment key={group.slug}>
+                  {plainMenuGroups.includes(group.slug) ? (
+                    <li>
+                      <Link href={`/${group.slug}`} className="hover:text-primary" data-testid="menu-plain">
+                        {group.name}
+                      </Link>
+                    </li>
+                  ) : (
+                  <MenuGroup
+                    href={`/${group.slug}`}
+                    name={group.name}
+                    links={[
+                      ...(group.slug === "companies" ? companyPages : []),
+                      // A section with its own menu item is not repeated in the dropdown.
+                      ...group.sections
+                        .filter((section) => !menuSections.some((entry) => entry.group === group.slug && entry.slug === section.slug))
+                        .map((section) => ({ href: sectionPath(group, section), name: section.name })),
+                    ]}
+                  />
+                  )}
+                  {menuSections.flatMap((entry) => {
+                    const section = entry.group === group.slug ? sectionBySlug(entry.group, entry.slug) : undefined;
+                    return section
+                      ? [
+                          <li key={section.slug}>
+                            <Link href={sectionPath(group, section)} className="hover:text-primary" data-testid="menu-section">
+                              {section.name}
+                            </Link>
+                          </li>,
+                        ]
+                      : [];
+                  })}
+                </Fragment>
               ))}
               {site.categories.map((category) => (
                 <li key={category.slug} className="lg:hidden">
@@ -103,8 +124,9 @@ export function Header() {
                 </li>
               ))}
             </ul>
+            </nav>
           </Container>
-        </nav>
+        </div>
       </header>
     </>
   );

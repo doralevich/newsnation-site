@@ -38,7 +38,6 @@ export function Footer() {
       </Container>
       <div className="border-t border-line">
         <Container className="space-y-3 py-8 text-sm text-muted">
-          <p data-testid="ownership">{site.statements.ownership}</p>
           <p data-testid="independence">{site.statements.independence}</p>
         </Container>
       </div>

@@ -9,7 +9,7 @@ import { Container, EmptyState, PageHeader } from "@/components/ui";
 import { groupBySlug, sectionBySlug, sectionPath, type Section, type SectionGroup } from "@/config/sections";
 import { site } from "@/config/site";
 import { SponsorListing } from "./sponsor";
-import { getHeadlinePool, headlinesFor } from "@/lib/headlines";
+import { getHeadlinePool, headlinesFor, headlinesForAny, type Headline } from "@/lib/headlines";
 
 // Shared pages for the section groups. Each group folder under app/(site)
 // passes its own slug in, so the addresses stay short and readable.
@@ -37,16 +37,52 @@ function SectionArt({ section, used }: { section: Section; used: Set<string> }) 
   return <Photo image={image} shape="wide" sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw" className="rounded-none" />;
 }
 
-export function GroupPage({ groupSlug }: { groupSlug: string }) {
+// The newest headlines for a page: three with photographs, then a list.
+function LatestHeadlines({ items }: { items: Headline[] }) {
+  const used = new Set<string>();
+  return (
+    <Container className="py-8">
+      <div className="mb-6 flex flex-wrap items-baseline gap-x-5 gap-y-1 border-t-4 border-ink pt-4">
+        <h2 className="font-display text-2xl font-semibold tracking-tight">Latest headlines</h2>
+        <p className="text-sm text-muted">From around the web. Each headline opens the original article.</p>
+      </div>
+      {items.length > 0 ? (
+        <>
+          <ul className="mb-8 grid gap-x-8 gap-y-8 sm:grid-cols-3" data-testid="section-top">
+            {items.slice(0, 3).map((item, index) => (
+              <li key={item.url} className="group relative flex flex-col gap-3">
+                <Photo image={photoFor(item.headline, used)} sizes="(min-width: 640px) 33vw, 100vw" priority={index === 0} />
+                <p className="text-xs font-semibold uppercase tracking-widest text-primary">{item.source}</p>
+                <h3>
+                  <a href={item.url} target="_blank" rel="noopener" className="font-display text-lg font-medium leading-snug tracking-tight after:absolute after:inset-0 group-hover:text-primary">
+                    {item.headline}
+                  </a>
+                </h3>
+              </li>
+            ))}
+          </ul>
+          {items.length > 3 ? <HeadlineList items={items.slice(3)} /> : null}
+        </>
+      ) : (
+        <EmptyState>Nothing on this yet. Our own briefings for this section are on the way.</EmptyState>
+      )}
+    </Container>
+  );
+}
+
+export async function GroupPage({ groupSlug }: { groupSlug: string }) {
   const group = groupBySlug(groupSlug);
   if (!group) notFound();
   const used = new Set<string>();
   // Our sister company is itself an AI company, so it is listed with the companies.
   const sponsor = group.slug === "companies" ? site.sponsors[0] : undefined;
+  const items = group.feed ? headlinesForAny(await getHeadlinePool(), group.feed) : null;
   return (
     <>
-      <PageHeader title={group.name} intro={`${group.description}.`} />
-      <Container className="py-10">
+      <PageHeader title={group.name} intro={`${group.description}.`} image={group.image} />
+      {items ? <LatestHeadlines items={items} /> : null}
+      <Container className={items ? "pb-10" : "py-10"}>
+        {items ? <h2 className="mb-6 border-t-4 border-ink pt-4 font-display text-2xl font-semibold tracking-tight">More to explore</h2> : null}
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-testid="section-cards">
           {group.sections.map((section) => (
             <li key={section.slug}>
@@ -110,7 +146,6 @@ export async function SectionPage({ groupSlug, slug }: { groupSlug: string; slug
   const section = sectionBySlug(groupSlug, slug);
   if (!group || !section) notFound();
   const items = headlinesFor(await getHeadlinePool(), section);
-  const used = new Set<string>();
   return (
     <>
       {section.image ? (
@@ -138,35 +173,11 @@ export async function SectionPage({ groupSlug, slug }: { groupSlug: string; slug
           }
           title={section.name}
           intro={`${section.description}.`}
+          image={group.image}
         />
       )}
       <Siblings group={group} current={section.slug} />
-      <Container className="py-8">
-        <div className="mb-6 flex flex-wrap items-baseline gap-x-5 gap-y-1 border-t-4 border-ink pt-4">
-          <h2 className="font-display text-2xl font-semibold tracking-tight">Latest headlines</h2>
-          <p className="text-sm text-muted">From around the web. Each headline opens the original article.</p>
-        </div>
-        {items.length > 0 ? (
-          <>
-            <ul className="mb-8 grid gap-x-8 gap-y-8 sm:grid-cols-3" data-testid="section-top">
-              {items.slice(0, 3).map((item, index) => (
-                <li key={item.url} className="group relative flex flex-col gap-3">
-                  <Photo image={photoFor(item.headline, used)} sizes="(min-width: 640px) 33vw, 100vw" priority={index === 0} />
-                  <p className="text-xs font-semibold uppercase tracking-widest text-primary">{item.source}</p>
-                  <h3>
-                    <a href={item.url} target="_blank" rel="noopener" className="font-display text-lg font-medium leading-snug tracking-tight after:absolute after:inset-0 group-hover:text-primary">
-                      {item.headline}
-                    </a>
-                  </h3>
-                </li>
-              ))}
-            </ul>
-            {items.length > 3 ? <HeadlineList items={items.slice(3)} /> : null}
-          </>
-        ) : (
-          <EmptyState>Nothing on this yet. Our own briefings for this section are on the way.</EmptyState>
-        )}
-      </Container>
+      <LatestHeadlines items={items} />
     </>
   );
 }

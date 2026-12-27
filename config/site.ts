@@ -8,6 +8,8 @@ export type Category = {
   description: string;
   color: string;
   colorDark: string;
+  // Our licensed photograph behind the category's title.
+  image: { src: string; alt: string };
 };
 
 type Art = { src: string; width: number; height: number; alt: string };
@@ -43,6 +45,18 @@ export const site = {
   crawler: { name: "NewsNationBot", contactPath: "/sources" },
   // Company newsrooms. A press report that links to one of these gives the story an official source.
   officialHosts: ["anthropic.com", "openai.com", "blog.google", "deepmind.google", "about.fb.com", "ai.meta.com", "aws.amazon.com", "blogs.microsoft.com", "news.microsoft.com", "nvidia.com", "mistral.ai", "huggingface.co", "newsroom.apple.com", "x.ai", "perplexity.ai"],
+  // The one address readers write to.
+  contactEmail: "hello@newsnation.ai",
+  // Each opens an email to the address above with its name as the subject.
+  contactTopics: [
+    { name: "Press", text: "Questions from reporters and requests for comment." },
+    { name: "Partners", text: "Ideas for working together." },
+    { name: "Advertising", text: "Placing your company in front of our readers." },
+    { name: "Corrections", text: "Report an error in a story. Send the link, what is wrong, and a source that shows the right fact." },
+    { name: "Removal requests", text: "For outlets that want their content taken out of our sources. We act within one business day." },
+    { name: "Privacy", text: "See or delete what we hold about a subscriber. Tell us the email address you subscribed with." },
+    { name: "News tips", text: "A story we should cover, or something we missed." },
+  ],
   publisher: {
     name: "Designs By Dave O",
     url: "https://www.designsbydaveo.com",
@@ -117,13 +131,13 @@ export const site = {
     },
   ] satisfies Sponsor[],
   categories: [
-    { slug: "models-tools", name: "Models and Tools", description: "New AI models, apps and features, and what they newly make possible", color: "#C7350B", colorDark: "#FF8A5C" },
-    { slug: "agents", name: "Agents at Work", description: "AI agents doing real jobs: intake, follow-up, reporting, support", color: "#C7350B", colorDark: "#FF8A5C" },
-    { slug: "costs", name: "Costs and Pricing", description: "Plan changes, usage prices, when to switch", color: "#C7350B", colorDark: "#FF8A5C" },
-    { slug: "privacy-risk", name: "Privacy and Risk", description: "Data policies, security incidents, regulation", color: "#C7350B", colorDark: "#FF8A5C" },
-    { slug: "search-marketing", name: "Search and Marketing", description: "How AI answers change the way customers find a business", color: "#C7350B", colorDark: "#FF8A5C" },
-    { slug: "tech", name: "Big Tech and Devices", description: "Phones, computers, chips, software and platform news", color: "#C7350B", colorDark: "#FF8A5C" },
-    { slug: "everyday", name: "For Everyday Users", description: "Tips, scams to avoid, settings to change, features to try", color: "#C7350B", colorDark: "#FF8A5C" },
+    { slug: "models-tools", name: "Models and Tools", description: "New AI models, apps and features, and what they newly make possible", color: "#C7350B", colorDark: "#FF8A5C", image: { src: "/photos/s15.jpg", alt: "A robot hand and a human hand reach toward each other" } },
+    { slug: "agents", name: "Agents at Work", description: "AI agents doing real jobs: intake, follow-up, reporting, support", color: "#C7350B", colorDark: "#FF8A5C", image: { src: "/photos/s12.jpg", alt: "A man studies a chess board across from a robot arm" } },
+    { slug: "costs", name: "Costs and Pricing", description: "Plan changes, usage prices, when to switch", color: "#C7350B", colorDark: "#FF8A5C", image: { src: "/photos/s07.jpg", alt: "A person counts dollar bills" } },
+    { slug: "privacy-risk", name: "Privacy and Risk", description: "Data policies, security incidents, regulation", color: "#C7350B", colorDark: "#FF8A5C", image: { src: "/photos/s10.jpg", alt: "Lines of code projected across a woman's face" } },
+    { slug: "search-marketing", name: "Search and Marketing", description: "How AI answers change the way customers find a business", color: "#C7350B", colorDark: "#FF8A5C", image: { src: "/photos/s08.jpg", alt: "A person checks a phone next to a laptop and printed charts" } },
+    { slug: "tech", name: "Big Tech and Devices", description: "Phones, computers, chips, software and platform news", color: "#C7350B", colorDark: "#FF8A5C", image: { src: "/photos/s17.jpg", alt: "A close view of a computer motherboard and its processor socket" } },
+    { slug: "everyday", name: "For Everyday Users", description: "Tips, scams to avoid, settings to change, features to try", color: "#C7350B", colorDark: "#FF8A5C", image: { src: "/photos/s13.jpg", alt: "Two women look at a laptop screen together" } },
   ] satisfies Category[],
   trustPages: [
     { slug: "about", name: "About" },
