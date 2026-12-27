@@ -1,5 +1,6 @@
-// The launch feeds from the brief. Each starts as a candidate and is switched
-// to active only after it has been tested. See docs/SOURCES.md.
+// The feeds the collector reads. Company and press feeds start active. The
+// rest wait as candidates until someone switches them on. A feed that is
+// already saved is never changed from here, so pausing one sticks.
 
 export type SourceKind = "official" | "press" | "commentary" | "research";
 
@@ -24,4 +25,30 @@ export const launchSources: SourceSeed[] = [
   { name: "MarkTechPost", feedUrl: "https://www.marktechpost.com/feed/", tier: 3, kind: "commentary" },
   { name: "arXiv cs.AI", feedUrl: "https://rss.arxiv.org/rss/cs.AI", tier: 3, kind: "research" },
   { name: "Berkeley AI Research", feedUrl: "https://bair.berkeley.edu/blog/feed.xml", tier: 3, kind: "research" },
+  // Added by David on 2026-12-27. These addresses could not be tested before
+  // they were added. The collector reports any that fail on its first run.
+  { name: "Microsoft AI Blog", feedUrl: "https://blogs.microsoft.com/ai/feed/", tier: 1, kind: "official" },
+  { name: "Microsoft Research", feedUrl: "https://www.microsoft.com/en-us/research/feed/", tier: 1, kind: "official" },
+  { name: "Apple Machine Learning Research", feedUrl: "https://machinelearning.apple.com/rss.xml", tier: 1, kind: "official" },
+  { name: "GitHub Blog AI", feedUrl: "https://github.blog/ai-and-ml/feed/", tier: 1, kind: "official" },
+  { name: "Amazon Science", feedUrl: "https://www.amazon.science/index.rss", tier: 1, kind: "official" },
+  { name: "Databricks Blog", feedUrl: "https://www.databricks.com/feed", tier: 1, kind: "official" },
+  { name: "Cloudflare Blog AI", feedUrl: "https://blog.cloudflare.com/tag/ai/rss/", tier: 1, kind: "official" },
+  { name: "VentureBeat AI", feedUrl: "https://venturebeat.com/category/ai/feed/", tier: 2, kind: "press" },
+  { name: "The Register AI", feedUrl: "https://www.theregister.com/software/ai_ml/headlines.atom", tier: 2, kind: "press" },
+  { name: "ZDNet AI", feedUrl: "https://www.zdnet.com/topic/artificial-intelligence/rss.xml", tier: 2, kind: "press" },
+  { name: "The Guardian AI", feedUrl: "https://www.theguardian.com/technology/artificialintelligenceai/rss", tier: 2, kind: "press" },
+  { name: "404 Media", feedUrl: "https://www.404media.co/rss/", tier: 2, kind: "press" },
+  { name: "IEEE Spectrum AI", feedUrl: "https://spectrum.ieee.org/feeds/topic/artificial-intelligence.rss", tier: 2, kind: "press" },
+  { name: "SiliconANGLE AI", feedUrl: "https://siliconangle.com/category/ai/feed/", tier: 2, kind: "press" },
+  { name: "Engadget AI", feedUrl: "https://www.engadget.com/tag/ai/rss.xml", tier: 2, kind: "press" },
+  { name: "Search Engine Land", feedUrl: "https://searchengineland.com/feed", tier: 2, kind: "press" },
+  { name: "Search Engine Journal", feedUrl: "https://www.searchenginejournal.com/feed/", tier: 2, kind: "press" },
+  { name: "Artificial Lawyer", feedUrl: "https://www.artificiallawyer.com/feed/", tier: 2, kind: "press" },
+  { name: "LawSites", feedUrl: "https://www.lawnext.com/feed", tier: 2, kind: "press" },
+  { name: "Accounting Today", feedUrl: "https://www.accountingtoday.com/feed", tier: 2, kind: "press" },
+  { name: "Insurance Journal", feedUrl: "https://www.insurancejournal.com/rss/news/", tier: 2, kind: "press" },
+  { name: "Healthcare IT News", feedUrl: "https://www.healthcareitnews.com/home/feed", tier: 2, kind: "press" },
+  { name: "EdSurge", feedUrl: "https://www.edsurge.com/articles_rss", tier: 2, kind: "press" },
+  { name: "HR Dive", feedUrl: "https://www.hrdive.com/feeds/news/", tier: 2, kind: "press" },
 ];

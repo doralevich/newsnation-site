@@ -94,6 +94,30 @@ These 19 addresses come from a [feed list checked in October 2026](https://feede
 | arXiv cs.AI | 3 Research | https://rss.arxiv.org/rss/cs.AI |
 | Berkeley AI Research | 3 Research | https://bair.berkeley.edu/blog/feed.xml |
 | Simon Willison | 3 Commentary | https://simonwillison.net/atom/everything/ |
+| Microsoft AI Blog | 1 Official | https://blogs.microsoft.com/ai/feed/ |
+| Microsoft Research | 1 Official | https://www.microsoft.com/en-us/research/feed/ |
+| Apple Machine Learning Research | 1 Official | https://machinelearning.apple.com/rss.xml |
+| GitHub Blog AI | 1 Official | https://github.blog/ai-and-ml/feed/ |
+| Amazon Science | 1 Official | https://www.amazon.science/index.rss |
+| Databricks Blog | 1 Official | https://www.databricks.com/feed |
+| Cloudflare Blog AI | 1 Official | https://blog.cloudflare.com/tag/ai/rss/ |
+| VentureBeat AI | 2 Press | https://venturebeat.com/category/ai/feed/ |
+| The Register AI | 2 Press | https://www.theregister.com/software/ai_ml/headlines.atom |
+| ZDNet AI | 2 Press | https://www.zdnet.com/topic/artificial-intelligence/rss.xml |
+| The Guardian AI | 2 Press | https://www.theguardian.com/technology/artificialintelligenceai/rss |
+| 404 Media | 2 Press | https://www.404media.co/rss/ |
+| IEEE Spectrum AI | 2 Press | https://spectrum.ieee.org/feeds/topic/artificial-intelligence.rss |
+| SiliconANGLE AI | 2 Press | https://siliconangle.com/category/ai/feed/ |
+| Engadget AI | 2 Press | https://www.engadget.com/tag/ai/rss.xml |
+| Search Engine Land | 2 Press | https://searchengineland.com/feed |
+| Search Engine Journal | 2 Press | https://www.searchenginejournal.com/feed/ |
+| Artificial Lawyer | 2 Press | https://www.artificiallawyer.com/feed/ |
+| LawSites | 2 Press | https://www.lawnext.com/feed |
+| Accounting Today | 2 Press | https://www.accountingtoday.com/feed |
+| Insurance Journal | 2 Press | https://www.insurancejournal.com/rss/news/ |
+| Healthcare IT News | 2 Press | https://www.healthcareitnews.com/home/feed |
+| EdSurge | 2 Press | https://www.edsurge.com/articles_rss |
+| HR Dive | 2 Press | https://www.hrdive.com/feeds/news/ |
 
 ### Sources Claude Code should find and test
 
