@@ -3,6 +3,8 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
+  // The ownership page used to live at another address.
+  redirects: async () => [{ source: "/sponsors", destination: "/ownership", permanent: true }],
   partialPrefetching: true,
   images: {
     // Story photographs come from our own files or from the photo library.

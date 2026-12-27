@@ -29,7 +29,7 @@ export default function TermsPage() {
         </p>
       </Part>
       <Part title="Links to other sites">
-        <p>We link to sources, tools and sponsors. We are not responsible for what is on those sites.</p>
+        <p>We link to sources, tools and our own companies. We are not responsible for what is on those sites.</p>
       </Part>
       <Part title="Names and trademarks">
         <p>{site.statements.independence}</p>

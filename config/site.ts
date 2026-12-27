@@ -25,7 +25,9 @@ export type Sponsor = {
   ad: { headline: string; body: string };
   // The sponsor's own finished ads: one for a side column, one wide. Used in place of our layout when present.
   artwork?: { tile: Art; banner: Art };
-  // A full section on the front page, labeled as an advertisement.
+  // The company's own page on this site, and its place in the menu.
+  page?: { path: string; intro: string; ownership: string };
+  // A full section on the front page.
   feature?: { headline: string; body: string; points: { title: string; text: string }[] };
 };
 
@@ -47,7 +49,7 @@ export const site = {
   },
   statements: {
     ownership:
-      "Published by Designs By Dave O, which shares an owner with our sponsor Apollo Claw.",
+      "Published by Designs By Dave O, which shares an owner with Apollo Claw.",
     independence:
       "NewsNation.ai is an independent publication. It is not affiliated with, endorsed by, or connected to NewsNation, Nexstar Media Group, Inc., or any television or cable news network.",
     aiDisclosure: "Written with AI from the sources listed below.",
@@ -80,6 +82,11 @@ export const site = {
       artwork: {
         tile: { src: "/sponsors/apollo-claw-tile.webp", width: 1402, height: 1122, alt: "Apollo Claw. Your personal agent, powered by intelligence. Personal, intelligent, secure, efficient and powerful." },
         banner: { src: "/sponsors/apollo-claw-banner.webp", width: 1983, height: 793, alt: "Apollo Claw. Your personal agent, powered by intelligence. Your AI agent, your advantage." },
+      },
+      page: {
+        path: "/apollo-claw",
+        intro: "AI agents set up inside your business, and a team trained to run them.",
+        ownership: "Apollo Claw shares an owner with Designs By Dave O, the publisher of this site. It does not choose, see or approve our stories.",
       },
       ad: {
         headline: "Put AI agents to work in your business",
@@ -123,7 +130,7 @@ export const site = {
     { slug: "how-we-use-ai", name: "How We Use AI" },
     { slug: "sources", name: "Sources" },
     { slug: "corrections", name: "Corrections" },
-    { slug: "sponsors", name: "Sponsors" },
+    { slug: "ownership", name: "Ownership" },
     { slug: "privacy", name: "Privacy" },
     { slug: "terms", name: "Terms" },
     { slug: "contact", name: "Contact" },

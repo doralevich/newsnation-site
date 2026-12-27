@@ -139,3 +139,4 @@ Still to do before the switch:
 - 2026-12-25: Freshness window widened from 48 hours to five days at David's request, so queued groups get written on quiet days.
 - 2026-12-26: The writer takes news from the last 48 hours first and older groups only after.
 - 2026-12-27: The Decoder paused, Berkeley AI Research switched on, and 24 feeds added (company, press, search and trade outlets). Untested addresses; the first live run is the test.
+- 2026-12-27: "Sponsor" and "Advertisement" removed from the site at David's request. Menu cut to five items with dropdowns. Apollo Claw has its own page and sits in the AI companies dropdown. Sponsors page renamed Ownership.

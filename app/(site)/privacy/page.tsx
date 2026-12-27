@@ -25,14 +25,14 @@ export default function PrivacyPage() {
         <Bullets
           items={[
             "We do not sell or rent your email address.",
-            "We do not run advertising trackers that follow you to other sites.",
+            "We do not run trackers that follow you to other sites.",
             "We do not ask for an account to read stories.",
           ]}
         />
       </Part>
-      <Part title="Sponsor links">
+      <Part title="Links to our own companies">
         <p>
-          Links to our sponsors carry tags that tell the sponsor a visit came from {site.name}. Once you are on a sponsor&apos;s site, its own privacy policy applies.
+          Links to the publisher and its sister company carry tags that tell them a visit came from {site.name}. Once you are on one of their sites, its own privacy policy applies.
         </p>
       </Part>
       <Part title="Companies that process data for us">

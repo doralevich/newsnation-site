@@ -177,7 +177,7 @@ export async function FrontPage() {
   );
 }
 
-// The advertisements for a page that has no news to show, so they are never missing.
+// The company tiles for a page that has no news to show, so they are never missing.
 export async function FallbackAds() {
   if ((await getHeadlinePool()).some((item) => item.tier <= MAX_TIER)) return null;
   return (

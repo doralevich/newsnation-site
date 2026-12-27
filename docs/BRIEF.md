@@ -221,6 +221,8 @@ Google’s [spam policies](https://developers.google.com/search/docs/essentials/
 
 ### Sponsors
 
+> Changed by David on 2026-12-27: the words "Sponsor" and "Advertisement" no longer appear on the site. The placements stay, their links stay marked for search engines, and the shared ownership stays stated in the footer and on the Ownership page. The labeling rows below describe the earlier design.
+
 Apollo Claw and Designs By Dave O are the launch sponsors. Because the publisher and both sponsors share an owner, readers need to see that. The [FTC’s guidance](https://www.ftc.gov/business-guidance/resources/native-advertising-guide-businesses) says “Sponsored by” can be unclear on its own for ads that look like articles.
 
 | Placement | Treatment |

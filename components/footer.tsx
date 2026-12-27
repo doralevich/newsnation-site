@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { site } from "@/config/site";
 import { Logo } from "./header";
-import { SponsorStrip } from "./sponsor";
 import { Container } from "./ui";
 
 function Column({ title, links }: { title: string; links: { href: string; label: string }[] }) {
@@ -41,7 +40,6 @@ export function Footer() {
         <Container className="space-y-3 py-8 text-sm text-muted">
           <p data-testid="ownership">{site.statements.ownership}</p>
           <p data-testid="independence">{site.statements.independence}</p>
-          <SponsorStrip />
         </Container>
       </div>
     </footer>

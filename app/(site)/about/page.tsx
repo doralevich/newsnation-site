@@ -32,7 +32,7 @@ export default function AboutPage() {
       <Part title="Who is behind it">
         <p>{site.statements.ownership}</p>
         <p>
-          The sponsors pay for the site. They do not choose or review stories. More on <Link href="/sponsors">Sponsors</Link>.
+          The publisher and its sister company pay for the site. They do not choose or review stories. More on <Link href="/ownership">Ownership</Link>.
         </p>
         <p>{site.statements.independence}</p>
       </Part>
