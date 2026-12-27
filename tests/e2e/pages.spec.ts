@@ -17,10 +17,9 @@ const routes = [
 ];
 
 for (const route of routes) {
-  test(`${route} loads with the header, sponsor line and footer`, async ({ page }) => {
+  test(`${route} loads with the header and footer`, async ({ page }) => {
     const response = await page.goto(route);
     expect(response?.status()).toBe(200);
-    await expect(page.getByTestId("sponsor-strip")).toBeVisible();
     await expect(page.getByTestId("brand").first()).toBeVisible();
     await expect(page.getByTestId("ownership")).toHaveText(site.statements.ownership);
     await expect(page.getByTestId("independence")).toBeVisible();
@@ -56,7 +55,9 @@ test.describe("with JavaScript turned off", () => {
     await expect(page.getByTestId("stamp")).toContainText(site.statements.aiDisclosure);
     await expect(page.getByTestId("stamp")).toContainText("Published");
     await expect(page.getByTestId("sample-note")).toBeVisible();
-    await expect(page.getByTestId("sponsor-card")).toContainText("Advertisement");
+    // Without JavaScript this part of the page arrives in the markup but is not painted, as before.
+    await expect(page.getByTestId("sponsor-card")).toHaveCount(1);
+    await expect(page.getByTestId("sponsor-card")).not.toContainText("Advertisement");
   });
 
   test("the signup form still works", async ({ page }) => {
@@ -109,10 +110,10 @@ test("legal pages are marked as drafts", async ({ page }) => {
   }
 });
 
-test("sponsor links are labeled and tagged on the home page", async ({ page }) => {
+test("links to our own companies are tagged on the home page", async ({ page }) => {
   await page.goto("/");
   const card = page.getByTestId("sponsor-tile").first();
-  await expect(card).toContainText("Advertisement");
+  await expect(card).not.toContainText("Advertisement");
   await expect(card.getByRole("link")).toHaveAttribute("rel", /sponsored/);
   await expect(card.getByRole("link")).toHaveAttribute("href", /utm_medium=sponsor/);
 });
@@ -177,7 +178,7 @@ test("an unknown section shows the not-found page and is hidden from search engi
 
 test("the menu links to every section", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByTestId("menu-group").locator("a")).toHaveCount(18);
+  await expect(page.getByTestId("menu-group").locator("a")).toHaveCount(27);
 });
 
 test("the profession menu opens a dropdown of its sections on a wide screen", async ({ page }, info) => {
@@ -190,4 +191,22 @@ test("the profession menu opens a dropdown of its sections on a wide screen", as
   await expect(dropdown).toBeVisible();
   await dropdown.getByRole("link", { name: "AI for law firms" }).click();
   await expect(page).toHaveURL(/\/ai-for\/law-firms/);
+});
+
+test("the menu is short, and the companies menu lists our sister company", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop-1280", "The dropdown is for wide screens.");
+  await page.goto("/");
+  const company = site.sponsors.find((s) => "page" in s && s.page)!;
+  await expect(page.locator('nav[aria-label="Categories"] > div > ul > li:visible')).toHaveCount(5);
+  const group = page.getByTestId("menu-group").filter({ hasText: "AI companies" });
+  await group.hover();
+  await group.getByTestId("menu-dropdown").getByRole("link", { name: company.name }).click();
+  await expect(page).toHaveURL(/\/apollo-claw$/);
+  await expect(page.getByRole("heading", { level: 1, name: company.name })).toBeVisible();
+  await expect(page.getByTestId("company-ownership")).toBeVisible();
+});
+
+test("the old ownership address forwards to the new one", async ({ page }) => {
+  await page.goto("/sponsors");
+  await expect(page).toHaveURL(/\/ownership$/);
 });

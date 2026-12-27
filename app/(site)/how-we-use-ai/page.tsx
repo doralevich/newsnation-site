@@ -57,7 +57,7 @@ export default function HowWeUseAiPage() {
           <span className="label">{site.models.check}</span>. These are Claude models made by Anthropic.
         </p>
         <p>
-          We cover Anthropic and its competitors. You should know two things when you read that coverage. The site is written by one of those companies&apos; products. And the publisher and a sponsor sell consulting on AI tools from several of them. Neither fact changes our rules.
+          We cover Anthropic and its competitors. You should know two things when you read that coverage. The site is written by one of those companies&apos; products. And the publisher and its sister company sell consulting on AI tools from several of them. Neither fact changes our rules.
         </p>
       </Part>
       <Part title="When we get it wrong">

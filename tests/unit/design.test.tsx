@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { SponsorCard, SponsorStrip } from "@/components/sponsor";
+import { SponsorCard } from "@/components/sponsor";
 import { site, sponsorHref, storyCategories } from "@/config/site";
 import { sampleStories } from "@/lib/content/samples";
 import { contrast } from "@/lib/contrast";
@@ -59,24 +59,14 @@ describe("social card headlines", () => {
 });
 
 describe("sponsor markup", () => {
-  it("labels every card and marks its link as sponsored with tracking tags", () => {
+  it("shows no label words and marks each card's link for search engines with tracking tags", () => {
     for (const sponsor of site.sponsors) {
       const html = renderToStaticMarkup(<SponsorCard sponsor={sponsor} placement="story" />);
-      expect(html.indexOf("Advertisement")).toBeGreaterThan(-1);
-      expect(html.indexOf("Advertisement")).toBeLessThan(html.indexOf(sponsor.ad.headline));
+      expect(html).not.toMatch(/advertisement|>sponsor/i);
       expect(html).toContain('rel="sponsored noopener"');
       expect(html).toContain("utm_source=");
       expect(html).toContain("utm_medium=sponsor");
       expect(html).toContain("utm_campaign=story");
-    }
-  });
-  it("marks every strip link as sponsored", () => {
-    const html = renderToStaticMarkup(<SponsorStrip />);
-    const links = html.match(/<a [^>]+>/g) ?? [];
-    expect(links.length).toBe(site.sponsors.length);
-    for (const link of links) {
-      expect(link).toContain('rel="sponsored noopener"');
-      expect(link).toContain("utm_campaign=footer");
     }
   });
   it("keeps existing query strings when adding tags", () => {

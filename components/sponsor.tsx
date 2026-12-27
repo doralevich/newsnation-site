@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { site, sponsorHref, type Placement, type Sponsor } from "@/config/site";
 import { hash } from "@/lib/cover";
 
@@ -9,24 +10,6 @@ export function pickSponsor(seed: string): Sponsor {
   const sponsor = list[hash(seed) % list.length];
   if (!sponsor) throw new Error("No sponsors are configured.");
   return sponsor;
-}
-
-// The sponsor line in the footer, on every page.
-export function SponsorStrip() {
-  return (
-    <p data-testid="sponsor-strip">
-      Sponsored by{" "}
-      {site.sponsors.map((sponsor, index) => (
-        <span key={sponsor.id}>
-          {index > 0 ? " and " : null}
-          <a href={sponsorHref(sponsor.url, "footer")} rel={REL} target="_blank" className="font-medium text-ink underline underline-offset-2 hover:text-primary">
-            {sponsor.name}
-          </a>
-        </span>
-      ))}
-      . Sponsors never get favorable coverage.
-    </p>
-  );
 }
 
 // The sponsor's logo when there is one, or the name as text.
@@ -40,10 +23,9 @@ function SponsorName({ sponsor, className = "" }: { sponsor: Sponsor; className?
 // One labeled banner across a page: a photo, the label, and one link.
 export function SponsorCard({ sponsor, placement }: { sponsor: Sponsor; placement: Placement }) {
   return (
-    <aside aria-label="Advertisement" data-testid="sponsor-card">
+    <aside aria-label={sponsor.name} data-testid="sponsor-card">
       <a href={sponsorHref(sponsor.cta.href, placement)} rel={REL} target="_blank" className="group relative flex min-h-56 flex-col justify-end overflow-hidden rounded-card bg-[#0b0b0c] p-6 pt-12 text-white sm:p-8 sm:pt-12">
         <Image src={sponsor.photo.src} alt={sponsor.photo.alt} fill sizes="(min-width: 1024px) 1100px, 100vw" className="object-cover opacity-45 transition-opacity group-hover:opacity-35" />
-        <span className="absolute left-0 top-0 rounded-br-card bg-[#0b0b0c] px-3 py-1 text-[11px] font-semibold uppercase tracking-widest">Advertisement</span>
         <span className="relative flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <span className="max-w-xl">
             <SponsorName sponsor={sponsor} />
@@ -63,9 +45,8 @@ export function SponsorTile({ sponsor, placement }: { sponsor: Sponsor; placemen
   if (sponsor.artwork) {
     const art = sponsor.artwork.tile;
     return (
-      <aside aria-label="Advertisement" data-testid="sponsor-tile">
+      <aside aria-label={sponsor.name} data-testid="sponsor-tile">
         <a href={sponsorHref(sponsor.cta.href, placement)} rel={REL} target="_blank" className="group block overflow-hidden rounded-card bg-[#0b0b0c] text-white">
-          <span className="block px-3 py-1.5 text-[11px] font-semibold uppercase tracking-widest text-white/80">Advertisement</span>
           <Image src={art.src} alt={art.alt} width={art.width} height={art.height} sizes="(min-width: 1024px) 320px, 100vw" className="block h-auto w-full" data-testid="sponsor-art" />
           <span className="flex min-h-11 items-center justify-center bg-[#c7350b] px-4 text-sm font-semibold group-hover:opacity-90">{sponsor.cta.label}</span>
         </a>
@@ -73,11 +54,10 @@ export function SponsorTile({ sponsor, placement }: { sponsor: Sponsor; placemen
     );
   }
   return (
-    <aside aria-label="Advertisement" data-testid="sponsor-tile">
+    <aside aria-label={sponsor.name} data-testid="sponsor-tile">
       <a href={sponsorHref(sponsor.cta.href, placement)} rel={REL} target="_blank" className="group flex flex-col overflow-hidden rounded-card bg-[#0b0b0c] text-white">
         <span className="relative block aspect-[16/9]">
           <Image src={sponsor.photo.src} alt={sponsor.photo.alt} fill sizes="(min-width: 1024px) 320px, 100vw" className="object-cover" />
-          <span className="absolute left-0 top-0 rounded-br-card bg-[#0b0b0c] px-3 py-1 text-[11px] font-semibold uppercase tracking-widest">Advertisement</span>
         </span>
         <span className="flex flex-col border-t-[3px] border-[#c7350b] p-5">
           {sponsor.logo ? (
@@ -94,17 +74,15 @@ export function SponsorTile({ sponsor, placement }: { sponsor: Sponsor; placemen
   );
 }
 
-// A sponsor's own section on the front page. It is labeled as an
-// advertisement and every link in it is marked as sponsored.
+// The company's own section on the front page. Every outside link in it is marked for search engines.
 export function SponsorFeature({ sponsor, placement }: { sponsor: Sponsor; placement: Placement }) {
   if (!sponsor.feature) return null;
   const href = sponsorHref(sponsor.cta.href, placement);
   if (sponsor.artwork) {
     const art = sponsor.artwork.banner;
     return (
-      <aside aria-label={`Advertisement from ${sponsor.name}`} data-testid="sponsor-feature">
+      <aside aria-label={sponsor.name} data-testid="sponsor-feature">
         <div className="mx-auto w-full max-w-[1200px] px-[clamp(18px,4vw,40px)]">
-          <p className="mb-2 text-[11px] font-semibold uppercase tracking-widest text-muted">Advertisement</p>
           <a href={href} rel={REL} target="_blank" className="group block overflow-hidden rounded-card bg-[#0b0b0c]">
             <Image src={art.src} alt={art.alt} width={art.width} height={art.height} sizes="(min-width: 1200px) 1120px, 100vw" className="block h-auto w-full transition-opacity group-hover:opacity-90" />
           </a>
@@ -119,11 +97,10 @@ export function SponsorFeature({ sponsor, placement }: { sponsor: Sponsor; place
     );
   }
   return (
-    <aside aria-label={`Advertisement from ${sponsor.name}`} data-testid="sponsor-feature">
+    <aside aria-label={sponsor.name} data-testid="sponsor-feature">
       <div className="mx-auto w-full max-w-[1360px] px-[clamp(18px,4vw,48px)]">
         <div className="grid gap-x-12 gap-y-8 border-y-[3px] border-primary py-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:py-12">
           <div>
-            <p className="mb-4 text-[11px] font-semibold uppercase tracking-widest">Advertisement</p>
             <span className="inline-block rounded-card bg-[#0b0b0c] px-4 py-3">
               <SponsorName sponsor={sponsor} className="text-white" />
             </span>
@@ -147,11 +124,21 @@ export function SponsorFeature({ sponsor, placement }: { sponsor: Sponsor; place
   );
 }
 
-// A sponsor's card in a list of companies. It is labeled, so nobody takes it for coverage.
+// The company's card in a list of companies. It opens the company's own page here when it has one.
+function ListingLink({ sponsor, placement, children }: { sponsor: Sponsor; placement: Placement; children: React.ReactNode }) {
+  const className = "group flex h-full flex-col overflow-hidden rounded-card border border-line hover:shadow-md";
+  if (sponsor.page) return <Link href={sponsor.page.path} className={className}>{children}</Link>;
+  return (
+    <a href={sponsorHref(sponsor.cta.href, placement)} rel={REL} target="_blank" className={className}>
+      {children}
+    </a>
+  );
+}
+
 export function SponsorListing({ sponsor, placement }: { sponsor: Sponsor; placement: Placement }) {
   return (
-    <aside aria-label={`Sponsor: ${sponsor.name}`} className="h-full" data-testid="sponsor-listing">
-      <a href={sponsorHref(sponsor.cta.href, placement)} rel={REL} target="_blank" className="group flex h-full flex-col overflow-hidden rounded-card border border-line hover:shadow-md">
+    <aside aria-label={sponsor.name} className="h-full" data-testid="sponsor-listing">
+      <ListingLink sponsor={sponsor} placement={placement}>
         {sponsor.logoOnLight ? (
           <span className="flex aspect-[16/9] items-center justify-center border-b border-line bg-white px-8" data-testid="sponsor-listing-logo">
             <Image src={sponsor.logoOnLight.src} alt={`${sponsor.name} logo`} width={sponsor.logoOnLight.width} height={sponsor.logoOnLight.height} unoptimized className="h-auto w-full max-w-[260px]" />
@@ -162,12 +149,11 @@ export function SponsorListing({ sponsor, placement }: { sponsor: Sponsor; place
           </span>
         )}
         <span className="flex grow flex-col p-5">
-          <span className="self-start rounded-card bg-primary px-2 py-0.5 text-xs font-semibold uppercase tracking-wide text-white">Sponsor</span>
-          <span className="mt-3 block font-display text-xl font-semibold tracking-tight group-hover:text-primary">{sponsor.name}</span>
+          <span className="block font-display text-xl font-semibold tracking-tight group-hover:text-primary">{sponsor.name}</span>
           <span className="mt-1 block text-[15px] leading-snug text-muted">{sponsor.ad.body}</span>
-          <span className="mt-auto pt-4 text-sm font-semibold text-primary">{sponsor.cta.label} &rarr;</span>
+          <span className="mt-auto pt-4 text-sm font-semibold text-primary">{sponsor.page ? "See what it does" : sponsor.cta.label} &rarr;</span>
         </span>
-      </a>
+      </ListingLink>
     </aside>
   );
 }

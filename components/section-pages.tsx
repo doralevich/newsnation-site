@@ -41,7 +41,7 @@ export function GroupPage({ groupSlug }: { groupSlug: string }) {
   const group = groupBySlug(groupSlug);
   if (!group) notFound();
   const used = new Set<string>();
-  // The sponsor that is itself an AI company is listed with the companies, labeled as a sponsor.
+  // Our sister company is itself an AI company, so it is listed with the companies.
   const sponsor = group.slug === "companies" ? site.sponsors[0] : undefined;
   return (
     <>

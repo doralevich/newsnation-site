@@ -222,3 +222,13 @@ David approved all three. The site had 14 working feeds, which ran dry over the 
 - 24 feeds added in `config/sources.ts`: seven company feeds, eight press feeds, two for search and marketing, and seven trade outlets for the profession pages. Trade outlets are saved as press. Inman was left out because it sits behind a paywall.
 - The new addresses could not be tested from the build workspace, which cannot reach those sites. The live collector is the test. Any feed that fails or refuses our reader on its first run gets paused.
 - The collect job may now run for up to 300 seconds, because it reads feeds one at a time and the list more than doubled.
+
+## 2026-12-27: label words removed, shorter menu, a page for Apollo Claw
+
+David: "remove sponsor and remove advertisement throughout the entire site." And: "Tighten up the navigation ... I also want a section and a business page for Apollo Claw."
+
+- The words are gone from every page. The placements for Apollo Claw and Designs By Dave O stay. Their outside links keep `rel="sponsored"` and tracking tags, which readers do not see.
+- This changes the brief's rule that every placement is labeled. The brief cites FTC guidance on labeling, so this is on the attorney list. What still tells a reader the truth: the ownership line in the footer of every page, the Ownership page (was Sponsors, old address forwards), and an ownership line on the Apollo Claw page.
+- The footer line that began "Sponsored by" is removed. The footer ownership statement no longer uses the word.
+- Menu on wide screens: News (the seven story categories), AI companies, New and hot, AI for your profession, Apollo Claw. Five items, down from ten. On a phone the categories stay in the row, which scrolls sideways, because dropdowns do not open there.
+- Apollo Claw has its own page at /apollo-claw, in the menu and in the AI companies dropdown. Its card on the AI companies page opens that page. Every word on it comes from `config/site.ts`.
