@@ -31,7 +31,7 @@ describe("sections", () => {
       group.sections.map((section) => sectionPath(group, section)),
     );
     expect(new Set(paths).size).toBe(paths.length);
-    expect(paths).toHaveLength(15);
+    expect(paths).toHaveLength(16);
     const categories = new Set<string>(site.categories.map((c) => c.slug));
     for (const group of sectionGroups)
       expect(categories.has(group.slug)).toBe(false);
@@ -97,6 +97,23 @@ describe("headlines for a section", () => {
     const hot = sectionBySlug("trending", "whats-hot");
     expect(hot && headlinesFor(loose, hot).map((h) => h.headline)).toEqual([
       "Researchers say perplexity could put a speed limit on AI",
+    ]);
+  });
+
+  it("fills the Israel section from its feeds and by name, and keeps the conflict out", () => {
+    const section = sectionBySlug("trending", "israel-innovation");
+    const mixed = [
+      item("A startup raises a seed round", { source: "NoCamels" }),
+      item("An Israeli chip designer opens a lab"),
+      item("Tel Aviv hosts a robotics fair"),
+      item("Army tests a drone after a strike", { source: "NoCamels" }),
+      item("Israel and Gaza talks resume"),
+      item("A chip designer opens a lab"),
+    ];
+    expect(section && headlinesFor(mixed, section).map((h) => h.headline)).toEqual([
+      "A startup raises a seed round",
+      "An Israeli chip designer opens a lab",
+      "Tel Aviv hosts a robotics fair",
     ]);
   });
 

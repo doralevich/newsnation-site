@@ -51,4 +51,11 @@ export const launchSources: SourceSeed[] = [
   { name: "Healthcare IT News", feedUrl: "https://www.healthcareitnews.com/home/feed", tier: 2, kind: "press" },
   { name: "EdSurge", feedUrl: "https://www.edsurge.com/articles_rss", tier: 2, kind: "press" },
   { name: "HR Dive", feedUrl: "https://www.hrdive.com/feeds/news/", tier: 2, kind: "press" },
+  // Israeli technology outlets, added by David on 2026-12-27 for the Israel
+  // Innovation section. Untested, like the group above.
+  { name: "CTech", feedUrl: "https://www.calcalistech.com/ctechnews/rss", tier: 2, kind: "press" },
+  { name: "NoCamels", feedUrl: "https://nocamels.com/feed/", tier: 2, kind: "press" },
+  { name: "Geektime", feedUrl: "https://www.geektime.com/feed/", tier: 2, kind: "press" },
+  { name: "The Times of Israel Tech", feedUrl: "https://www.timesofisrael.com/tech-israel/feed/", tier: 2, kind: "press" },
+  { name: "ISRAEL21c", feedUrl: "https://www.israel21c.org/feed/", tier: 2, kind: "press" },
 ];

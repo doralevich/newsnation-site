@@ -105,12 +105,16 @@ export function headlinesFor(
   limit = 18,
 ): Headline[] {
   const match = section.match;
-  const words = match.keywords
-    ? new RegExp(
-        `(^|[^A-Za-z0-9])(${match.keywords.map(escape).join("|")})([^A-Za-z0-9]|$)`,
-        "exact" in match && match.exact ? "" : "i",
-      )
-    : null;
+  const pattern = (list: string[], flags: string) => new RegExp(`(^|[^A-Za-z0-9])(${list.map(escape).join("|")})([^A-Za-z0-9]|$)`, flags);
+  const words = match.keywords ? pattern(match.keywords, "exact" in match && match.exact ? "" : "i") : null;
+  if ("sources" in match) {
+    const feeds = new Set(match.sources);
+    const out = match.exclude?.length ? pattern(match.exclude, "i") : null;
+    return pool
+      .filter((item) => feeds.has(item.source) || (words?.test(item.headline) ?? false))
+      .filter((item) => !out || !out.test(item.headline))
+      .slice(0, limit);
+  }
   return pool
     .filter((item) => !("tier" in match) || item.tier === match.tier)
     .filter((item) => !words || words.test(item.headline))

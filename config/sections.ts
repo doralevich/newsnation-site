@@ -3,9 +3,15 @@
 
 // "exact" keywords match only as written, capitals included. A tier match can
 // also require a keyword, to keep off-subject stories from broad feeds out.
+// A "sources" match takes everything from the named feeds, plus any headline
+// elsewhere that has one of the keywords. "exclude" words keep a headline out.
 export type SectionMatch =
   | { keywords: string[]; exact?: boolean }
-  | { tier: 1 | 2; keywords?: string[] };
+  | { tier: 1 | 2; keywords?: string[] }
+  | { sources: string[]; keywords: string[]; exact?: boolean; exclude?: string[] };
+
+// The feeds of Israeli technology outlets. The names match config/sources.ts.
+export const israelFeeds = ["CTech", "NoCamels", "Geektime", "The Times of Israel Tech", "ISRAEL21c"];
 
 // Words that mark a headline as being about AI.
 const aiWords = [
@@ -123,6 +129,19 @@ export const sectionGroups: SectionGroup[] = [
         name: "What's hot?",
         description: "What the technology press is covering right now",
         match: { tier: 2, keywords: aiWords },
+      },
+      {
+        slug: "israel-innovation",
+        image: { src: "/photos/s06.jpg", alt: "A team works on laptops and tablets around a wooden table, seen from above" },
+        name: "Israel Innovation",
+        description: "Startups, AI and new technology from Israel",
+        match: {
+          sources: israelFeeds,
+          keywords: ["Israel", "Israeli", "Tel Aviv"],
+          exact: true,
+          // This section is about technology and business, not the conflict or politics.
+          exclude: ["war", "wars", "military", "army", "idf", "gaza", "hamas", "hezbollah", "iran", "iranian", "strike", "strikes", "missile", "missiles", "hostage", "hostages", "attack", "attacks", "terror", "terrorist", "killed", "netanyahu", "knesset", "election", "elections", "protest", "protests", "ceasefire", "troops", "soldiers", "weapon", "weapons"],
+        },
       },
       {
         slug: "wearables",
@@ -323,6 +342,9 @@ export function sectionBySlug(
 ): Section | undefined {
   return groupBySlug(group)?.sections.find((section) => section.slug === slug);
 }
+
+// Sections that also get their own item in the menu.
+export const menuSections: { group: string; slug: string }[] = [{ group: "trending", slug: "israel-innovation" }];
 
 export function sectionPath(group: SectionGroup, section: Section): string {
   return `/${group.slug}/${section.slug}`;

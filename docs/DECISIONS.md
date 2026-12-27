@@ -232,3 +232,12 @@ David: "remove sponsor and remove advertisement throughout the entire site." And
 - The footer line that began "Sponsored by" is removed. The footer ownership statement no longer uses the word.
 - Menu on wide screens: News (the seven story categories), AI companies, New and hot, AI for your profession, Apollo Claw. Five items, down from ten. On a phone the categories stay in the row, which scrolls sideways, because dropdowns do not open there.
 - Apollo Claw has its own page at /apollo-claw, in the menu and in the AI companies dropdown. Its card on the AI companies page opens that page. Every word on it comes from `config/site.ts`.
+
+## 2026-12-27: an Israel Innovation section, and six feeds paused
+
+- David asked for a section on innovation in Israel. It is called Israel Innovation, lives at /trending/israel-innovation, and has its own item in the menu next to New and hot.
+- It shows everything from five Israeli technology feeds (CTech, NoCamels, Geektime, The Times of Israel Tech, ISRAEL21c), plus any headline from our other feeds that names Israel or Tel Aviv.
+- The section is about technology and business. Headlines with words about the conflict or politics are kept out of it by a word list in `config/sections.ts`.
+- The five feed addresses could not be tested before they were added. The first collect run after the merge is the test.
+- The banner uses one of our existing licensed photos. A photo of Israel itself needs a Pexels key or a picture from David.
+- With David's go-ahead, six feeds that delivered nothing on their first run were paused in the live database: The Register AI (robots.txt), Engadget AI, Healthcare IT News and Search Engine Land (403), Microsoft AI Blog (410) and Accounting Today (not a feed). VentureBeat AI (429) stays on.

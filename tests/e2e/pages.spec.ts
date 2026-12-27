@@ -178,7 +178,7 @@ test("an unknown section shows the not-found page and is hidden from search engi
 
 test("the menu links to every section", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByTestId("menu-group").locator("a")).toHaveCount(27);
+  await expect(page.getByTestId("menu-group").locator("a")).toHaveCount(28);
 });
 
 test("the profession menu opens a dropdown of its sections on a wide screen", async ({ page }, info) => {
@@ -197,7 +197,11 @@ test("the menu is short, and the companies menu lists our sister company", async
   test.skip(info.project.name !== "desktop-1280", "The dropdown is for wide screens.");
   await page.goto("/");
   const company = site.sponsors.find((s) => "page" in s && s.page)!;
-  await expect(page.locator('nav[aria-label="Categories"] > div > ul > li:visible')).toHaveCount(5);
+  await expect(page.locator('nav[aria-label="Categories"] > div > ul > li:visible')).toHaveCount(6);
+  await page.getByTestId("menu-section").click();
+  await expect(page).toHaveURL(/\/trending\/israel-innovation$/);
+  await expect(page.getByRole("heading", { level: 1, name: "Israel Innovation" })).toBeVisible();
+  await page.goto("/");
   const group = page.getByTestId("menu-group").filter({ hasText: "AI companies" });
   await group.hover();
   await group.getByTestId("menu-dropdown").getByRole("link", { name: company.name }).click();

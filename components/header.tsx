@@ -1,5 +1,6 @@
+import { Fragment } from "react";
 import Link from "next/link";
-import { sectionGroups, sectionPath } from "@/config/sections";
+import { menuSections, sectionBySlug, sectionGroups, sectionPath } from "@/config/sections";
 import { site } from "@/config/site";
 import { MastDate, MastWeather } from "./mast-clock";
 import { Container } from "./ui";
@@ -85,15 +86,28 @@ export function Header() {
               {/* On a wide screen the story categories fold into one menu. On a phone they stay in the row, which scrolls sideways. */}
               <MenuGroup href="/" name="News" links={site.categories.map((c) => ({ href: `/${c.slug}`, name: c.name }))} wideOnly />
               {sectionGroups.map((group) => (
-                <MenuGroup
-                  key={group.slug}
-                  href={`/${group.slug}`}
-                  name={group.name}
-                  links={[
-                    ...(group.slug === "companies" ? companyPages : []),
-                    ...group.sections.map((section) => ({ href: sectionPath(group, section), name: section.name })),
-                  ]}
-                />
+                <Fragment key={group.slug}>
+                  <MenuGroup
+                    href={`/${group.slug}`}
+                    name={group.name}
+                    links={[
+                      ...(group.slug === "companies" ? companyPages : []),
+                      ...group.sections.map((section) => ({ href: sectionPath(group, section), name: section.name })),
+                    ]}
+                  />
+                  {menuSections.flatMap((entry) => {
+                    const section = entry.group === group.slug ? sectionBySlug(entry.group, entry.slug) : undefined;
+                    return section
+                      ? [
+                          <li key={section.slug}>
+                            <Link href={sectionPath(group, section)} className="text-primary hover:underline" data-testid="menu-section">
+                              {section.name}
+                            </Link>
+                          </li>,
+                        ]
+                      : [];
+                  })}
+                </Fragment>
               ))}
               {site.categories.map((category) => (
                 <li key={category.slug} className="lg:hidden">

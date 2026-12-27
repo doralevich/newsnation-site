@@ -142,3 +142,4 @@ Still to do before the switch:
 - 2026-12-27: "Sponsor" and "Advertisement" removed from the site at David's request. Menu cut to five items with dropdowns. Apollo Claw has its own page and sits in the AI companies dropdown. Sponsors page renamed Ownership.
 - 2026-12-27: Menu words capitalized and Apollo Claw moved first, in the menu and in the AI companies dropdown. "Published by" removed from the top bar (the footer still says it). The red on the black bands is a truer red.
 - 2026-12-27: "your time" removed from the clock in the top bar at David's request.
+- 2026-12-27: Israel Innovation section added with five Israeli technology feeds and its own menu item. Six failing feeds paused in the live database.
