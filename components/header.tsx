@@ -1,13 +1,13 @@
 import { Fragment } from "react";
 import Link from "next/link";
-import { menuSections, sectionBySlug, sectionGroups, sectionPath } from "@/config/sections";
+import { menuSections, plainMenuGroups, sectionBySlug, sectionGroups, sectionPath } from "@/config/sections";
 import { site } from "@/config/site";
 import { MastDate, MastWeather } from "./mast-clock";
 import { Container } from "./ui";
 
 export function Logo() {
   return (
-    <Link href="/" className="font-display text-3xl font-black leading-none tracking-tight sm:text-4xl" data-testid="brand-link" aria-label={`${site.name} home`}>
+    <Link href="/" className="font-display text-4xl font-black leading-none tracking-tight sm:text-5xl lg:text-4xl xl:text-5xl" data-testid="brand-link" aria-label={`${site.name} home`}>
       <span data-testid="brand">
         {site.logo.word}
         <span className="text-primary">{site.logo.suffix}</span>
@@ -83,6 +83,13 @@ export function Header() {
               <MenuGroup href="/" name="News" links={site.categories.map((c) => ({ href: `/${c.slug}`, name: c.name }))} wideOnly />
               {sectionGroups.map((group) => (
                 <Fragment key={group.slug}>
+                  {plainMenuGroups.includes(group.slug) ? (
+                    <li>
+                      <Link href={`/${group.slug}`} className="hover:text-primary" data-testid="menu-plain">
+                        {group.name}
+                      </Link>
+                    </li>
+                  ) : (
                   <MenuGroup
                     href={`/${group.slug}`}
                     name={group.name}
@@ -94,6 +101,7 @@ export function Header() {
                         .map((section) => ({ href: sectionPath(group, section), name: section.name })),
                     ]}
                   />
+                  )}
                   {menuSections.flatMap((entry) => {
                     const section = entry.group === group.slug ? sectionBySlug(entry.group, entry.slug) : undefined;
                     return section
@@ -107,13 +115,6 @@ export function Header() {
                       : [];
                   })}
                 </Fragment>
-              ))}
-              {companyPages.map((page) => (
-                <li key={page.href}>
-                  <Link href={page.href} className="hover:text-primary" data-testid="menu-company">
-                    {page.name}
-                  </Link>
-                </li>
               ))}
               {site.categories.map((category) => (
                 <li key={category.slug} className="lg:hidden">

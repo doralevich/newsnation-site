@@ -323,7 +323,13 @@ export function sectionBySlug(
 }
 
 // Sections that also get their own item in the menu.
-export const menuSections: { group: string; slug: string }[] = [{ group: "trending", slug: "israel-innovation" }];
+export const menuSections: { group: string; slug: string }[] = [
+  { group: "trending", slug: "israel-innovation" },
+  { group: "trending", slug: "wearables" },
+];
+
+// Groups shown in the menu as one plain link, with no dropdown.
+export const plainMenuGroups: string[] = ["trending"];
 
 export function sectionPath(group: SectionGroup, section: Section): string {
   return `/${group.slug}/${section.slug}`;
