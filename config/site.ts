@@ -52,6 +52,10 @@ export const site = {
     { name: "Press", text: "Questions from reporters and requests for comment." },
     { name: "Partners", text: "Ideas for working together." },
     { name: "Advertising", text: "Placing your company in front of our readers." },
+    { name: "Corrections", text: "Report an error in a story. Send the link, what is wrong, and a source that shows the right fact." },
+    { name: "Removal requests", text: "For outlets that want their content taken out of our sources. We act within one business day." },
+    { name: "Privacy", text: "See or delete what we hold about a subscriber. Tell us the email address you subscribed with." },
+    { name: "News tips", text: "A story we should cover, or something we missed." },
   ],
   publisher: {
     name: "Designs By Dave O",

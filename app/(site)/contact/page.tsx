@@ -32,15 +32,6 @@ export default function ContactPage() {
           ))}
         />
       </Part>
-      <Part title="What helps us act quickly">
-        <Bullets
-          items={[
-            <><strong>Corrections.</strong> Send the story link, what is wrong, and a source that shows the right fact.</>,
-            <><strong>Publisher removal.</strong> Tell us which outlet you represent. We act within one business day.</>,
-            <><strong>Privacy requests.</strong> Tell us the email address you subscribed with.</>,
-          ]}
-        />
-      </Part>
     </TrustPage>
   );
 }
