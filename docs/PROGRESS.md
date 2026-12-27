@@ -145,3 +145,5 @@ Still to do before the switch:
 - 2026-12-27: Israel Innovation section added with five Israeli technology feeds and its own menu item. Six failing feeds paused in the live database.
 - 2026-12-27: Share buttons on every story, under the date and after the sources: X, Facebook, LinkedIn, email and copy link. Plain links, no outside scripts.
 - 2026-12-27: Footer ownership line removed. Contact page shows one email address only.
+- 2026-12-27: Category pages lead with one story at half width and four recent ones beside it, each with a thumbnail and date. The company placement moved to the bottom of the page.
+- 2026-12-27: Category pages, section group pages and sections without their own photo now have a photograph behind the title.

@@ -45,7 +45,7 @@ export function GroupPage({ groupSlug }: { groupSlug: string }) {
   const sponsor = group.slug === "companies" ? site.sponsors[0] : undefined;
   return (
     <>
-      <PageHeader title={group.name} intro={`${group.description}.`} />
+      <PageHeader title={group.name} intro={`${group.description}.`} image={group.image} />
       <Container className="py-10">
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-testid="section-cards">
           {group.sections.map((section) => (
@@ -138,6 +138,7 @@ export async function SectionPage({ groupSlug, slug }: { groupSlug: string; slug
           }
           title={section.name}
           intro={`${section.description}.`}
+          image={group.image}
         />
       )}
       <Siblings group={group} current={section.slug} />

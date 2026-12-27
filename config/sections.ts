@@ -71,12 +71,15 @@ export type SectionGroup = {
   slug: string;
   name: string;
   description: string;
+  // Our licensed photograph behind the group's title, and behind any section without its own.
+  image: { src: string; alt: string };
   sections: Section[];
 };
 
 export const sectionGroups: SectionGroup[] = [
   {
     slug: "companies",
+    image: { src: "/photos/s19.jpg", alt: "A woman stands in front of projected code" },
     name: "AI companies",
     description:
       "What each of the big AI companies is shipping, and what it changes for a business",
@@ -115,6 +118,7 @@ export const sectionGroups: SectionGroup[] = [
   },
   {
     slug: "trending",
+    image: { src: "/photos/s18.jpg", alt: "A desk with two monitors lit in blue light" },
     name: "New and hot",
     description: "What just came out, and what everyone is talking about",
     sections: [
@@ -165,6 +169,7 @@ export const sectionGroups: SectionGroup[] = [
   },
   {
     slug: "ai-for",
+    image: { src: "/photos/s14.jpg", alt: "A team reviews printed charts around a table, seen from above" },
     name: "AI for your profession",
     description: "What AI changes for the work you do every day",
     sections: [
