@@ -19,7 +19,7 @@ export function MastDate() {
       {now ? (
         <>
           <span className="font-semibold">{now.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric", year: "numeric" })}</span>
-          <span className="text-muted"> {now.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })}<span className="hidden sm:inline"> your time</span></span>
+          <span className="text-muted"> {now.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })}</span>
         </>
       ) : null}
     </p>
