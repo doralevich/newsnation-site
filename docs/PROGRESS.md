@@ -138,3 +138,4 @@ Still to do before the switch:
 - 2026-12-25: The writer gets up to three rewrite passes per story, each aimed at the exact problems found.
 - 2026-12-25: Freshness window widened from 48 hours to five days at David's request, so queued groups get written on quiet days.
 - 2026-12-26: The writer takes news from the last 48 hours first and older groups only after.
+- 2026-12-27: The Decoder paused, Berkeley AI Research switched on, and 24 feeds added (company, press, search and trade outlets). Untested addresses; the first live run is the test.

@@ -212,3 +212,13 @@ David: "publish everything. It should be autonomous." `site.autoPublish` overrid
 ## 2026-12-26: open to search engines
 
 David: "turn Google back on ... index everything." robots.txt allows the site and lists the sitemap. Admin, API, search results, thin topic pages and sample pages stay out of the index.
+
+## 2026-12-27: 24 more feeds, and two source changes
+
+David approved all three. The site had 14 working feeds, which ran dry over the holiday week.
+
+- The Decoder is paused in the database. Its robots.txt refuses our reader, so every run logged a failure. We do not work around a refusal.
+- Berkeley AI Research is switched on. arXiv cs.AI stays off (hundreds of papers a day) and so does MarkTechPost (commentary, which cannot carry a story under the source rule).
+- 24 feeds added in `config/sources.ts`: seven company feeds, eight press feeds, two for search and marketing, and seven trade outlets for the profession pages. Trade outlets are saved as press. Inman was left out because it sits behind a paywall.
+- The new addresses could not be tested from the build workspace, which cannot reach those sites. The live collector is the test. Any feed that fails or refuses our reader on its first run gets paused.
+- The collect job may now run for up to 300 seconds, because it reads feeds one at a time and the list more than doubled.

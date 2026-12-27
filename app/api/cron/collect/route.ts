@@ -10,7 +10,7 @@ import { loadSettings } from "@/lib/load-settings";
 import { serviceClient } from "@/lib/supabase/server";
 
 // The timer calls this address. See vercel.json for the schedule.
-export const maxDuration = 120;
+export const maxDuration = 300;
 
 export async function GET(request: Request) {
   // When a timer secret is set, only the timer may start the job. Either way
