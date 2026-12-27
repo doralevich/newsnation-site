@@ -132,7 +132,7 @@ button,
   --c-text: #ffffff;
   --c-muted: #c9c9c9;
   --c-border: #2e2e2e;
-  --c-primary: #ff5a36;
+  --c-primary: #ff3b3b;
   background: var(--c-bg);
   color: var(--c-text);
 }

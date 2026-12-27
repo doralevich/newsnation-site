@@ -55,9 +55,6 @@ export function Header() {
           <Container className="flex items-center justify-between gap-3 py-2 text-sm">
             <MastDate />
             <div className="flex items-center gap-4">
-              <p className="hidden text-muted md:block">
-                Published by <span className="font-semibold text-ink">{site.publisher.name}</span>
-              </p>
               <Link href="/search" className="hover:underline">
                 Search
               </Link>
@@ -77,7 +74,14 @@ export function Header() {
         </Container>
         <nav aria-label="Categories" className="border-y border-line border-b-[3px] border-b-ink">
           <Container className="scroll-row menu-row">
-            <ul className="mx-auto flex w-max gap-x-7 gap-y-2 whitespace-nowrap py-3 text-sm font-semibold lg:w-auto lg:justify-center">
+            <ul className="mx-auto flex w-max gap-x-7 gap-y-2 whitespace-nowrap py-3 text-sm font-semibold capitalize lg:w-auto lg:justify-center">
+              {companyPages.map((page) => (
+                <li key={page.href}>
+                  <Link href={page.href} className="hover:text-primary" data-testid="menu-company">
+                    {page.name}
+                  </Link>
+                </li>
+              ))}
               {/* On a wide screen the story categories fold into one menu. On a phone they stay in the row, which scrolls sideways. */}
               <MenuGroup href="/" name="News" links={site.categories.map((c) => ({ href: `/${c.slug}`, name: c.name }))} wideOnly />
               {sectionGroups.map((group) => (
@@ -86,17 +90,10 @@ export function Header() {
                   href={`/${group.slug}`}
                   name={group.name}
                   links={[
-                    ...group.sections.map((section) => ({ href: sectionPath(group, section), name: section.name })),
                     ...(group.slug === "companies" ? companyPages : []),
+                    ...group.sections.map((section) => ({ href: sectionPath(group, section), name: section.name })),
                   ]}
                 />
-              ))}
-              {companyPages.map((page) => (
-                <li key={page.href}>
-                  <Link href={page.href} className="hover:text-primary" data-testid="menu-company">
-                    {page.name}
-                  </Link>
-                </li>
               ))}
               {site.categories.map((category) => (
                 <li key={category.slug} className="lg:hidden">
