@@ -202,7 +202,7 @@ test("the menu is short, and the companies menu lists our sister company", async
   test.skip(info.project.name !== "desktop-1280", "The dropdown is for wide screens.");
   await page.goto("/");
   const company = site.sponsors.find((s) => "page" in s && s.page)!;
-  await expect(page.locator('nav[aria-label="Categories"] > div > ul > li:visible')).toHaveCount(6);
+  await expect(page.locator('nav[aria-label="Categories"] > ul > li:visible')).toHaveCount(6);
   await page.getByTestId("menu-section").click();
   await expect(page).toHaveURL(/\/trending\/israel-innovation$/);
   await expect(page.getByRole("heading", { level: 1, name: "Israel Innovation" })).toBeVisible();

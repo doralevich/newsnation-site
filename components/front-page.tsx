@@ -108,7 +108,10 @@ export async function FrontPage() {
             Latest story
           </h2>
           <article className="group relative grid overflow-hidden rounded-card border border-line md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]" data-testid="lead-headline">
-            <Photo image={leadPhoto} shape="wide" sizes="(min-width: 768px) 640px, 100vw" priority className="h-full rounded-none" />
+            {/* The wrapper keeps a tall photo from spilling over the text on a mid-width screen. */}
+            <div className="min-w-0 overflow-hidden">
+              <Photo image={leadPhoto} shape="wide" sizes="(min-width: 768px) 640px, 100vw" priority className="h-full rounded-none" />
+            </div>
             <div className="flex flex-col justify-center p-6 md:p-8">
               <Meta item={lead} now={now} />
               <h3 className="mt-3">

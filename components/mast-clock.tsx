@@ -19,7 +19,7 @@ export function MastDate() {
       {now ? (
         <>
           <span className="font-semibold">{now.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric", year: "numeric" })}</span>
-          <span className="text-muted"> {now.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })}</span>
+          <span className="text-white/80"> {now.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })}</span>
         </>
       ) : null}
     </p>
@@ -43,16 +43,16 @@ export function MastWeather() {
     };
   }, []);
   return (
-    <div className="flex min-h-10 flex-col text-right text-xs text-muted sm:text-sm" data-testid="mast-weather">
+    <p className="hidden text-xs sm:text-sm md:block" data-testid="mast-weather">
       {weather ? (
         <>
-          <span className="font-semibold text-ink">{weather.place || "Your weather"}</span>
-          <span>
+          <span className="font-semibold">{weather.place || "Your weather"}</span>{" "}
+          <span className="text-white/80">
             {Math.round(weather.temperature)}&deg;{weather.unit}
             {weather.summary ? `, ${weather.summary}` : ""}
           </span>
         </>
       ) : null}
-    </div>
+    </p>
   );
 }

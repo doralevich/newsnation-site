@@ -7,7 +7,7 @@ import { Container } from "./ui";
 
 export function Logo() {
   return (
-    <Link href="/" className="font-display text-4xl font-black leading-none tracking-tight sm:text-6xl lg:text-7xl" data-testid="brand-link" aria-label={`${site.name} home`}>
+    <Link href="/" className="font-display text-3xl font-black leading-none tracking-tight sm:text-4xl" data-testid="brand-link" aria-label={`${site.name} home`}>
       <span data-testid="brand">
         {site.logo.word}
         <span className="text-primary">{site.logo.suffix}</span>
@@ -54,8 +54,14 @@ export function Header() {
       <header className="bg-paper">
         <div className="inverted">
           <Container className="flex items-center justify-between gap-3 py-2 text-sm">
-            <MastDate />
             <div className="flex items-center gap-4">
+              <MastDate />
+              <p className="hidden text-white/80 lg:block" data-testid="masthead-line">
+                {site.masthead}
+              </p>
+            </div>
+            <div className="flex items-center gap-4">
+              <MastWeather />
               <Link href="/search" className="hover:underline">
                 Search
               </Link>
@@ -65,17 +71,14 @@ export function Header() {
             </div>
           </Container>
         </div>
-        <Container className="grid grid-cols-1 items-center gap-x-4 gap-y-3 py-6 md:grid-cols-[1fr_auto_1fr] md:py-10">
-          <div className="hidden md:block" />
-          <div className="text-center">
-            <Logo />
-            <p className="mt-3 text-base text-muted sm:text-lg">{site.masthead}</p>
-          </div>
-          <MastWeather />
-        </Container>
-        <nav aria-label="Categories" className="border-y border-line border-b-[3px] border-b-ink">
-          <Container className="scroll-row menu-row">
-            <ul className="mx-auto flex w-max gap-x-7 gap-y-2 whitespace-nowrap py-3 text-sm font-semibold capitalize lg:w-auto lg:justify-center">
+        {/* One row on a wide screen: the logo on the left, the menu on the right. */}
+        <div className="border-b-[3px] border-b-ink">
+          <Container className="lg:flex lg:items-center lg:justify-between lg:gap-6">
+            <div className="py-3 lg:py-4">
+              <Logo />
+            </div>
+            <nav aria-label="Categories" className="scroll-row menu-row border-t border-line lg:border-0">
+            <ul className="flex w-max gap-x-6 gap-y-2 whitespace-nowrap py-3 text-sm font-semibold capitalize lg:w-auto lg:justify-end lg:gap-x-4 xl:gap-x-7">
               {/* On a wide screen the story categories fold into one menu. On a phone they stay in the row, which scrolls sideways. */}
               <MenuGroup href="/" name="News" links={site.categories.map((c) => ({ href: `/${c.slug}`, name: c.name }))} wideOnly />
               {sectionGroups.map((group) => (
@@ -120,8 +123,9 @@ export function Header() {
                 </li>
               ))}
             </ul>
+            </nav>
           </Container>
-        </nav>
+        </div>
       </header>
     </>
   );
