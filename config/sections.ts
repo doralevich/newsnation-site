@@ -161,32 +161,6 @@ export const sectionGroups: SectionGroup[] = [
           ],
         },
       },
-      {
-        slug: "vps",
-        name: "VPS",
-        description:
-          "Running AI on your own private server: what it costs and when it makes sense",
-        match: {
-          keywords: [
-            "vps",
-            "private server",
-            "private servers",
-            "own server",
-            "own servers",
-            "own hardware",
-            "self-hosted",
-            "self-hosting",
-            "self-host",
-            "on-premises",
-            "on-prem",
-            "local model",
-            "local models",
-            "locally",
-            "open-weight",
-            "open-weights",
-          ],
-        },
-      },
     ],
   },
   {

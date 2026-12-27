@@ -21,7 +21,7 @@ for (const route of routes) {
     const response = await page.goto(route);
     expect(response?.status()).toBe(200);
     await expect(page.getByTestId("brand").first()).toBeVisible();
-    await expect(page.getByTestId("ownership")).toHaveText(site.statements.ownership);
+    await expect(page.getByTestId("ownership")).toHaveCount(0);
     await expect(page.getByTestId("independence")).toBeVisible();
     await expect(page.locator("h1")).toHaveCount(1);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
@@ -54,6 +54,11 @@ test.describe("with JavaScript turned off", () => {
     await expect(page.getByTestId("sources").getByRole("link")).toHaveCount(story.sources.length);
     await expect(page.getByTestId("stamp")).toContainText(site.statements.aiDisclosure);
     await expect(page.getByTestId("stamp")).toContainText("Published");
+    const share = page.getByTestId("share").first();
+    await expect(page.getByTestId("share")).toHaveCount(2);
+    for (const name of ["X", "Facebook", "LinkedIn"]) await expect(share.getByRole("link", { name: `Share on ${name}` })).toHaveAttribute("href", new RegExp(encodeURIComponent(site.url)));
+    await expect(share.getByRole("link", { name: "Share by email" })).toHaveAttribute("href", /^mailto:/);
+    await expect(share.getByTestId("share-copy")).toBeVisible();
     await expect(page.getByTestId("sample-note")).toBeVisible();
     // Without JavaScript this part of the page arrives in the markup but is not painted, as before.
     await expect(page.getByTestId("sponsor-card")).toHaveCount(1);
@@ -178,7 +183,7 @@ test("an unknown section shows the not-found page and is hidden from search engi
 
 test("the menu links to every section", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByTestId("menu-group").locator("a")).toHaveCount(28);
+  await expect(page.getByTestId("menu-group").locator("a")).toHaveCount(26);
 });
 
 test("the profession menu opens a dropdown of its sections on a wide screen", async ({ page }, info) => {
@@ -208,6 +213,13 @@ test("the menu is short, and the companies menu lists our sister company", async
   await expect(page).toHaveURL(/\/apollo-claw$/);
   await expect(page.getByRole("heading", { level: 1, name: company.name })).toBeVisible();
   await expect(page.getByTestId("company-ownership")).toBeVisible();
+});
+
+test("the contact page gives one address and a link for each kind of request", async ({ page }) => {
+  await page.goto("/contact");
+  await expect(page.getByTestId("contact-email")).toHaveAttribute("href", `mailto:${site.contactEmail}`);
+  await expect(page.getByTestId("contact-topic")).toHaveCount(site.contactTopics.length);
+  await expect(page.locator(`main a[href*="${new URL(site.publisher.url).hostname}"]`)).toHaveCount(0);
 });
 
 test("the old ownership address forwards to the new one", async ({ page }) => {

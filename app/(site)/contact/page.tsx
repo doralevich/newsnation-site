@@ -4,21 +4,33 @@ import { site } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "How to report an error, ask for removal or reach the publisher.",
+  description: "How to report an error, ask for removal or reach us.",
   alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {
   return (
-    <TrustPage title="Contact" intro="How to report an error, ask for removal or reach the publisher.">
+    <TrustPage title="Contact" intro="How to report an error, ask for removal or reach us.">
       <Part title="Reach us">
         <p>
-          {site.name} is published by {site.publisher.name}. Write to us through the publisher&apos;s website:{" "}
-          <a href={site.publisher.url} rel="noopener">
-            {new URL(site.publisher.url).hostname}
+          Write to us at{" "}
+          <a href={`mailto:${site.contactEmail}`} data-testid="contact-email">
+            {site.contactEmail}
           </a>
           .
         </p>
+      </Part>
+      <Part title="Who to write to">
+        <Bullets
+          items={site.contactTopics.map((topic) => (
+            <>
+              <a href={`mailto:${site.contactEmail}?subject=${encodeURIComponent(topic.name)}`} data-testid="contact-topic">
+                <strong>{topic.name}.</strong>
+              </a>{" "}
+              {topic.text}
+            </>
+          ))}
+        />
       </Part>
       <Part title="What helps us act quickly">
         <Bullets

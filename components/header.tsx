@@ -26,7 +26,7 @@ const companyPages: MenuLink[] = site.sponsors.flatMap((s) => ("page" in s && s.
 function MenuGroup({ href, name, links, wideOnly = false }: { href: string; name: string; links: MenuLink[]; wideOnly?: boolean }) {
   return (
     <li className={`group/menu relative ${wideOnly ? "hidden lg:block" : ""}`} data-testid="menu-group">
-      <Link href={href} className="text-primary hover:underline" aria-haspopup="true">
+      <Link href={href} className="hover:text-primary" aria-haspopup="true">
         {name} <span aria-hidden="true" className="hidden text-[10px] lg:inline">&#9662;</span>
       </Link>
       <ul
@@ -76,13 +76,6 @@ export function Header() {
         <nav aria-label="Categories" className="border-y border-line border-b-[3px] border-b-ink">
           <Container className="scroll-row menu-row">
             <ul className="mx-auto flex w-max gap-x-7 gap-y-2 whitespace-nowrap py-3 text-sm font-semibold capitalize lg:w-auto lg:justify-center">
-              {companyPages.map((page) => (
-                <li key={page.href}>
-                  <Link href={page.href} className="hover:text-primary" data-testid="menu-company">
-                    {page.name}
-                  </Link>
-                </li>
-              ))}
               {/* On a wide screen the story categories fold into one menu. On a phone they stay in the row, which scrolls sideways. */}
               <MenuGroup href="/" name="News" links={site.categories.map((c) => ({ href: `/${c.slug}`, name: c.name }))} wideOnly />
               {sectionGroups.map((group) => (
@@ -92,7 +85,10 @@ export function Header() {
                     name={group.name}
                     links={[
                       ...(group.slug === "companies" ? companyPages : []),
-                      ...group.sections.map((section) => ({ href: sectionPath(group, section), name: section.name })),
+                      // A section with its own menu item is not repeated in the dropdown.
+                      ...group.sections
+                        .filter((section) => !menuSections.some((entry) => entry.group === group.slug && entry.slug === section.slug))
+                        .map((section) => ({ href: sectionPath(group, section), name: section.name })),
                     ]}
                   />
                   {menuSections.flatMap((entry) => {
@@ -100,7 +96,7 @@ export function Header() {
                     return section
                       ? [
                           <li key={section.slug}>
-                            <Link href={sectionPath(group, section)} className="text-primary hover:underline" data-testid="menu-section">
+                            <Link href={sectionPath(group, section)} className="hover:text-primary" data-testid="menu-section">
                               {section.name}
                             </Link>
                           </li>,
@@ -108,6 +104,13 @@ export function Header() {
                       : [];
                   })}
                 </Fragment>
+              ))}
+              {companyPages.map((page) => (
+                <li key={page.href}>
+                  <Link href={page.href} className="hover:text-primary" data-testid="menu-company">
+                    {page.name}
+                  </Link>
+                </li>
               ))}
               {site.categories.map((category) => (
                 <li key={category.slug} className="lg:hidden">

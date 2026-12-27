@@ -43,6 +43,14 @@ export const site = {
   crawler: { name: "NewsNationBot", contactPath: "/sources" },
   // Company newsrooms. A press report that links to one of these gives the story an official source.
   officialHosts: ["anthropic.com", "openai.com", "blog.google", "deepmind.google", "about.fb.com", "ai.meta.com", "aws.amazon.com", "blogs.microsoft.com", "news.microsoft.com", "nvidia.com", "mistral.ai", "huggingface.co", "newsroom.apple.com", "x.ai", "perplexity.ai"],
+  // The one address readers write to.
+  contactEmail: "hello@newsnation.ai",
+  // Each opens an email to the address above with its name as the subject.
+  contactTopics: [
+    { name: "Press", text: "Questions from reporters and requests for comment." },
+    { name: "Partners", text: "Ideas for working together." },
+    { name: "Advertising", text: "Placing your company in front of our readers." },
+  ],
   publisher: {
     name: "Designs By Dave O",
     url: "https://www.designsbydaveo.com",

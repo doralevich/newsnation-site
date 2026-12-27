@@ -31,7 +31,7 @@ describe("sections", () => {
       group.sections.map((section) => sectionPath(group, section)),
     );
     expect(new Set(paths).size).toBe(paths.length);
-    expect(paths).toHaveLength(16);
+    expect(paths).toHaveLength(15);
     const categories = new Set<string>(site.categories.map((c) => c.slug));
     for (const group of sectionGroups)
       expect(categories.has(group.slug)).toBe(false);
@@ -87,7 +87,6 @@ describe("headlines for a section", () => {
     ];
     for (const [group, slug] of [
       ["ai-for", "recruiters"],
-      ["trending", "vps"],
       ["ai-for", "law-firms"],
       ["companies", "perplexity"],
     ] as const) {

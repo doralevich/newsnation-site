@@ -241,3 +241,13 @@ David: "remove sponsor and remove advertisement throughout the entire site." And
 - The five feed addresses could not be tested before they were added. The first collect run after the merge is the test.
 - The banner uses one of our existing licensed photos. A photo of Israel itself needs a Pexels key or a picture from David.
 - With David's go-ahead, six feeds that delivered nothing on their first run were paused in the live database: The Register AI (robots.txt), Engadget AI, Healthcare IT News and Search Engine Land (403), Microsoft AI Blog (410) and Accounting Today (not a feed). VentureBeat AI (429) stays on.
+
+## 2026-12-27: footer ownership line removed, one contact address
+
+- David asked for the footer line "Published by ... which shares an owner with ..." to be removed. It is gone from the footer of every page. The About page and the Ownership page still state who publishes the site and what else the owner runs.
+- With the ad labels already gone, no page footer now states the ownership. This is on the attorney list with the labeling change.
+- The Contact page gives one address, set as `contactEmail` in `config/site.ts`, and no longer points to the publisher's website.
+- The Contact page also lists Press, Partners and Advertising. Each opens an email to the same address with that subject.
+- Apollo Claw is no longer first in the menu. It sits after AI for your profession on wide screens, and stays first in the AI companies dropdown.
+- Menu items are black and turn red on hover, at David's request. Israel Innovation appears once in the menu, as its own item, and not in the New and hot dropdown.
+- The VPS section is removed at David's request. Its old address forwards to New and hot.
