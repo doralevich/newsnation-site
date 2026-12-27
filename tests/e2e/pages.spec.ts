@@ -165,7 +165,7 @@ for (const path of ["/companies", "/trending", "/ai-for"]) {
   });
 }
 
-for (const path of ["/companies/anthropic", "/trending/whats-new", "/ai-for/law-firms"]) {
+for (const path of ["/companies/anthropic", "/trending/wearables", "/ai-for/law-firms"]) {
   test(`${path} loads with links to its sibling sections`, async ({ page }) => {
     await page.goto(path);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();

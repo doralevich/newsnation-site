@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 vi.mock("server-only", () => ({}));
 vi.mock("next/cache", () => ({ cacheLife: () => undefined }));
 
-import { sectionGroups, sectionBySlug, sectionPath } from "@/config/sections";
+import { groupBySlug, sectionGroups, sectionBySlug, sectionPath } from "@/config/sections";
 import { site } from "@/config/site";
 import {
   headlinesFor,
@@ -31,7 +31,7 @@ describe("sections", () => {
       group.sections.map((section) => sectionPath(group, section)),
     );
     expect(new Set(paths).size).toBe(paths.length);
-    expect(paths).toHaveLength(15);
+    expect(paths).toHaveLength(13);
     const categories = new Set<string>(site.categories.map((c) => c.slug));
     for (const group of sectionGroups)
       expect(categories.has(group.slug)).toBe(false);
@@ -64,8 +64,9 @@ describe("headlines for a section", () => {
   });
 
   it("splits company news from press coverage by the kind of source", () => {
-    const fresh = sectionBySlug("trending", "whats-new");
-    const hot = sectionBySlug("trending", "whats-hot");
+    const feed = groupBySlug("trending")!.feed!;
+    const fresh = { match: feed[0]! };
+    const hot = { match: feed[1]! };
     expect(fresh && headlinesFor(pool, fresh).map((h) => h.headline)).toEqual([
       "New model from a lab",
     ]);
@@ -73,7 +74,7 @@ describe("headlines for a section", () => {
   });
 
   it("respects the limit", () => {
-    const hot = sectionBySlug("trending", "whats-hot");
+    const hot = { match: groupBySlug("trending")!.feed![1]! };
     expect(hot && headlinesFor(pool, hot, 1)).toHaveLength(1);
   });
 
@@ -93,7 +94,7 @@ describe("headlines for a section", () => {
       const section = sectionBySlug(group, slug);
       expect(section && headlinesFor(loose, section), slug).toEqual([]);
     }
-    const hot = sectionBySlug("trending", "whats-hot");
+    const hot = { match: groupBySlug("trending")!.feed![1]! };
     expect(hot && headlinesFor(loose, hot).map((h) => h.headline)).toEqual([
       "Researchers say perplexity could put a speed limit on AI",
     ]);

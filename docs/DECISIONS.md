@@ -254,3 +254,4 @@ David: "remove sponsor and remove advertisement throughout the entire site." And
 - The Contact page also lists Corrections, Removal requests, Privacy and News tips. The separate "What helps us act quickly" list is folded into those lines.
 - The header is one row on a wide screen: logo on the left, menu on the right. The tagline and the weather moved into the black top bar. This brings the first story up by about 300 pixels.
 - New And Hot is one plain menu link with no dropdown. Wearables has its own menu item. The company page is no longer in the top menu and stays in the AI Companies dropdown. The logo is larger.
+- What's New and What's Hot are folded into the New And Hot page, which now lists both as one feed. Their old addresses forward there.

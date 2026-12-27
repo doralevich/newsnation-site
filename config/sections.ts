@@ -73,6 +73,8 @@ export type SectionGroup = {
   description: string;
   // Our licensed photograph behind the group's title, and behind any section without its own.
   image: { src: string; alt: string };
+  // Headlines shown on the group's own page, above its sections. A headline that fits any of these is listed.
+  feed?: SectionMatch[];
   sections: Section[];
 };
 
@@ -121,19 +123,9 @@ export const sectionGroups: SectionGroup[] = [
     image: { src: "/photos/s18.jpg", alt: "A desk with two monitors lit in blue light" },
     name: "New and hot",
     description: "What just came out, and what everyone is talking about",
+    // The page itself lists company announcements and the AI coverage in the press, as one feed.
+    feed: [{ tier: 1 }, { tier: 2, keywords: aiWords }],
     sections: [
-      {
-        slug: "whats-new",
-        name: "What's new?",
-        description: "The latest announcements, straight from the AI companies",
-        match: { tier: 1 },
-      },
-      {
-        slug: "whats-hot",
-        name: "What's hot?",
-        description: "What the technology press is covering right now",
-        match: { tier: 2, keywords: aiWords },
-      },
       {
         slug: "israel-innovation",
         image: { src: "/photos/s06.jpg", alt: "A team works on laptops and tablets around a wooden table, seen from above" },

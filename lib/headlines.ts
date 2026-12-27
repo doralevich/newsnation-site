@@ -121,6 +121,12 @@ export function headlinesFor(
     .slice(0, limit);
 }
 
+// The headlines that fit any one of several matches, newest first.
+export function headlinesForAny(pool: Headline[], matches: Section["match"][], limit = 18): Headline[] {
+  const keep = new Set(matches.flatMap((match) => headlinesFor(pool, { match }, pool.length).map((item) => item.url)));
+  return pool.filter((item) => keep.has(item.url)).slice(0, limit);
+}
+
 // What the collect job has saved. Empty when there is no database or nothing saved yet.
 async function savedPool(now: number): Promise<Headline[]> {
   const db = serviceClient();
