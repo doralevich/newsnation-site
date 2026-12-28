@@ -53,9 +53,7 @@ export const launchSources: SourceSeed[] = [
   { name: "HR Dive", feedUrl: "https://www.hrdive.com/feeds/news/", tier: 2, kind: "press" },
   // Israeli technology outlets, added by David on 2026-12-27 for the Israel
   // Innovation section. Untested, like the group above.
-  { name: "CTech", feedUrl: "https://www.calcalistech.com/ctechnews/rss", tier: 2, kind: "press" },
-  { name: "NoCamels", feedUrl: "https://nocamels.com/feed/", tier: 2, kind: "press" },
-  { name: "Geektime", feedUrl: "https://www.geektime.com/feed/", tier: 2, kind: "press" },
-  { name: "The Times of Israel Tech", feedUrl: "https://www.timesofisrael.com/tech-israel/feed/", tier: 2, kind: "press" },
-  { name: "ISRAEL21c", feedUrl: "https://www.israel21c.org/feed/", tier: 2, kind: "press" },
+  { name: "The Jerusalem Post Tech", feedUrl: "https://www.jpost.com/rss/rsstechandstartups", tier: 2, kind: "press" },
+  { name: "The Jerusalem Post Business", feedUrl: "https://www.jpost.com/rss/rssbusinessandinnovation", tier: 2, kind: "press" },
+  { name: "Globes", feedUrl: "https://en.globes.co.il/webservice/rss/rssfeeder.asmx/FeederNode?iID=1725", tier: 2, kind: "press" },
 ];
