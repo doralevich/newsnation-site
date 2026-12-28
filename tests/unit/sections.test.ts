@@ -100,7 +100,7 @@ describe("headlines for a section", () => {
     ]);
   });
 
-  it("fills the Israel section from its feeds and by name, and keeps the conflict out", () => {
+  it("fills the Israel section by name only, and keeps the conflict out", () => {
     const section = sectionBySlug("trending", "israel-innovation");
     const mixed = [
       item("A startup raises a seed round", { source: "The Jerusalem Post Tech" }),
@@ -111,7 +111,6 @@ describe("headlines for a section", () => {
       item("A chip designer opens a lab"),
     ];
     expect(section && headlinesFor(mixed, section).map((h) => h.headline)).toEqual([
-      "A startup raises a seed round",
       "An Israeli chip designer opens a lab",
       "Tel Aviv hosts a robotics fair",
     ]);

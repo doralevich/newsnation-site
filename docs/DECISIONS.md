@@ -261,3 +261,4 @@ David: "remove sponsor and remove advertisement throughout the entire site." And
 - None of the first five Israeli feeds worked. CTech has no feed and its robots file bars AI readers. Geektime is under construction. ISRAEL21c moved to another publisher. NoCamels would not connect. The Times of Israel answered 403.
 - They are replaced by three feeds tested from the build workspace: The Jerusalem Post Tech, The Jerusalem Post Business, and Globes.
 - The Israel Innovation section takes everything from The Jerusalem Post Tech. The other two are general business feeds, so only their headlines that name Israel or Tel Aviv appear there.
+- Later the same day David asked that the Israel Innovation section show only headlines that name Israel or Tel Aviv, because The Jerusalem Post Tech also carries global technology news. No feed is shown whole there now.
