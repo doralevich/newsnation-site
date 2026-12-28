@@ -100,7 +100,7 @@ describe("headlines for a section", () => {
     ]);
   });
 
-  it("fills the Israel section from its feeds and by name, and keeps the conflict out", () => {
+  it("fills the Israel section by name only, and keeps the conflict out", () => {
     const section = sectionBySlug("trending", "israel-innovation");
     const mixed = [
       item("A startup raises a seed round", { source: "The Jerusalem Post Tech" }),
@@ -111,7 +111,6 @@ describe("headlines for a section", () => {
       item("A chip designer opens a lab"),
     ];
     expect(section && headlinesFor(mixed, section).map((h) => h.headline)).toEqual([
-      "A startup raises a seed round",
       "An Israeli chip designer opens a lab",
       "Tel Aviv hosts a robotics fair",
     ]);
@@ -153,5 +152,18 @@ describe("the headline pool", () => {
 
   it("turns long dashes in other outlets' headlines into hyphens", () => {
     expect(tidy("One \u2014 two")).toBe("One - two");
+  });
+});
+
+describe("the front page feed", () => {
+  it("keeps only clear AI headlines from outlets that cover more than AI", async () => {
+    const { aiNewsOnly } = await import("@/lib/headlines");
+    const general = new Set(["Insurance Journal"]);
+    const mixed = [
+      item("A new model ships", { source: "TechCrunch AI" }),
+      item("Agents brace for a storm season", { source: "Insurance Journal" }),
+      item("Insurers test AI for claims", { source: "Insurance Journal" }),
+    ];
+    expect(aiNewsOnly(mixed, general).map((h) => h.headline)).toEqual(["A new model ships", "Insurers test AI for claims"]);
   });
 });

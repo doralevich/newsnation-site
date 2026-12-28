@@ -261,3 +261,13 @@ David: "remove sponsor and remove advertisement throughout the entire site." And
 - None of the first five Israeli feeds worked. CTech has no feed and its robots file bars AI readers. Geektime is under construction. ISRAEL21c moved to another publisher. NoCamels would not connect. The Times of Israel answered 403.
 - They are replaced by three feeds tested from the build workspace: The Jerusalem Post Tech, The Jerusalem Post Business, and Globes.
 - The Israel Innovation section takes everything from The Jerusalem Post Tech. The other two are general business feeds, so only their headlines that name Israel or Tel Aviv appear there.
+- Later the same day David asked that the Israel Innovation section show only headlines that name Israel or Tel Aviv, because The Jerusalem Post Tech also carries global technology news. No feed is shown whole there now.
+
+## 2026-12-28: Front page cleanup
+
+David asked for these on the front page:
+
+- Outlets that cover more than AI (the profession feeds, the Israeli business feeds, 404 Media, the search trade press) show only headlines that clearly name AI. The list is the `general` flag in `config/sources.ts`.
+- The side column shows AI For Your Profession first, then the Apollo Claw logo with a Schedule a Consultation button. The Apollo Claw ad picture and the Designs By Dave O ad are gone from the side column.
+- The More Articles list at the bottom of the feed is gone.
+- Headings read Latest Articles and AI For Your Profession.

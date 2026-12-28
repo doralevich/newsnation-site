@@ -121,6 +121,15 @@ export function headlinesFor(
     .slice(0, limit);
 }
 
+// Words that mark a headline as AI news with little room for doubt.
+const CLEAR_AI = /(^|[^A-Za-z0-9])(AI|A\.I\.|artificial intelligence|machine learning|LLMs?|chatbots?|OpenAI|ChatGPT|Anthropic|Claude|Gemini|Copilot|Nvidia|DeepMind)([^A-Za-z0-9]|$)/;
+
+// The front page feed: everything from the AI feeds, and only the clear AI
+// headlines from outlets that cover more than AI.
+export function aiNewsOnly(pool: Headline[], general: ReadonlySet<string>): Headline[] {
+  return pool.filter((item) => !general.has(item.source) || CLEAR_AI.test(item.headline));
+}
+
 // The headlines that fit any one of several matches, newest first.
 export function headlinesForAny(pool: Headline[], matches: Section["match"][], limit = 18): Headline[] {
   const keep = new Set(matches.flatMap((match) => headlinesFor(pool, { match }, pool.length).map((item) => item.url)));

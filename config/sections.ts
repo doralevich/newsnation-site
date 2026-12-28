@@ -10,8 +10,8 @@ export type SectionMatch =
   | { tier: 1 | 2; keywords?: string[] }
   | { sources: string[]; keywords: string[]; exact?: boolean; exclude?: string[] };
 
-// The feeds of Israeli technology outlets. The names match config/sources.ts.
-export const israelFeeds = ["The Jerusalem Post Tech"];
+// Feeds shown whole in the Israel section. Empty: every headline there must name Israel.
+export const israelFeeds: string[] = [];
 
 // Words that mark a headline as being about AI.
 const aiWords = [

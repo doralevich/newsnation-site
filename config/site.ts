@@ -19,6 +19,8 @@ export type Sponsor = {
   name: string;
   url: string;
   cta: { label: string; href: string };
+  // The button under the logo on the front page, when it should read differently.
+  homeCtaLabel?: string;
   // A light version of the logo for dark photo ads, or null to show the name as text.
   logo: { src: string; width: number; height: number; showHeight: number } | null;
   // A dark version of the logo for a white background.
@@ -90,6 +92,7 @@ export const site = {
       name: "Apollo Claw",
       url: "https://apolloclaw.ai",
       cta: { label: "Book a Discovery Call", href: "https://cal.com/therealdaveo/apollo-claw" },
+      homeCtaLabel: "Schedule a Consultation",
       logo: { src: "/sponsors/apollo-claw.svg", width: 2091, height: 264, showHeight: 24 },
       logoOnLight: { src: "/sponsors/apollo-claw-dark.svg", width: 2091, height: 264 },
       photo: { src: "/sponsors/apollo-claw.jpg", alt: "A small team working together at a laptop" },

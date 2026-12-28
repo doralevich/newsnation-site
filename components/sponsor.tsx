@@ -74,6 +74,24 @@ export function SponsorTile({ sponsor, placement }: { sponsor: Sponsor; placemen
   );
 }
 
+// The company's logo for a side column, with one button under it. The whole card is one link.
+export function SponsorLogoCard({ sponsor, placement }: { sponsor: Sponsor; placement: Placement }) {
+  return (
+    <aside aria-label={sponsor.name} data-testid="sponsor-tile">
+      <a href={sponsorHref(sponsor.cta.href, placement)} rel={REL} target="_blank" className="group block overflow-hidden rounded-card border border-line bg-white">
+        <span className="flex items-center justify-center px-6 py-8">
+          {sponsor.logoOnLight ? (
+            <Image src={sponsor.logoOnLight.src} alt={sponsor.name} width={sponsor.logoOnLight.width} height={sponsor.logoOnLight.height} unoptimized className="block h-auto w-full max-w-[240px]" data-testid="sponsor-logo" />
+          ) : (
+            <span className="font-display text-2xl font-semibold tracking-tight text-ink">{sponsor.name}</span>
+          )}
+        </span>
+        <span className="flex min-h-11 items-center justify-center bg-primary px-4 text-sm font-semibold text-white group-hover:opacity-90">{sponsor.homeCtaLabel ?? sponsor.cta.label}</span>
+      </a>
+    </aside>
+  );
+}
+
 // The company's own section on the front page. Every outside link in it is marked for search engines.
 export function SponsorFeature({ sponsor, placement }: { sponsor: Sponsor; placement: Placement }) {
   if (!sponsor.feature) return null;
