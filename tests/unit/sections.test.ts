@@ -154,3 +154,16 @@ describe("the headline pool", () => {
     expect(tidy("One \u2014 two")).toBe("One - two");
   });
 });
+
+describe("the front page feed", () => {
+  it("keeps only clear AI headlines from outlets that cover more than AI", async () => {
+    const { aiNewsOnly } = await import("@/lib/headlines");
+    const general = new Set(["Insurance Journal"]);
+    const mixed = [
+      item("A new model ships", { source: "TechCrunch AI" }),
+      item("Agents brace for a storm season", { source: "Insurance Journal" }),
+      item("Insurers test AI for claims", { source: "Insurance Journal" }),
+    ];
+    expect(aiNewsOnly(mixed, general).map((h) => h.headline)).toEqual(["A new model ships", "Insurers test AI for claims"]);
+  });
+});

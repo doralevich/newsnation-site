@@ -2,9 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { groupBySlug, sectionPath } from "@/config/sections";
 import { site } from "@/config/site";
-import { getHeadlinePool, getStoryLinks, type Headline } from "@/lib/headlines";
+import { generalFeeds } from "@/config/sources";
+import { aiNewsOnly, getHeadlinePool, getStoryLinks, type Headline } from "@/lib/headlines";
 import { photoFor } from "@/lib/photos";
-import { SponsorFeature, SponsorTile } from "./sponsor";
+import { SponsorFeature, SponsorLogoCard, SponsorTile } from "./sponsor";
 import { Photo } from "./story-card";
 
 // The front page is a blog feed of the newest AI news, newest first. Every
@@ -14,7 +15,6 @@ import { Photo } from "./story-card";
 const WRAP = "mx-auto w-full max-w-[1200px] px-[clamp(18px,4vw,40px)]";
 // Cards with a photograph. The library has twenty pictures, so no card repeats one.
 const CARDS = 18;
-const OLDER = 12;
 // Press and company news only. Research papers and early signals stay off the feed.
 const MAX_TIER = 2;
 
@@ -88,7 +88,7 @@ function Widget({ title, children }: { title: string; children: React.ReactNode 
 
 export async function FrontPage() {
   const [all, links] = await Promise.all([getHeadlinePool(), getStoryLinks()]);
-  const pool = all.filter((item) => item.tier <= MAX_TIER).map((item) => (links[item.url] ? { ...item, storyPath: links[item.url] } : item));
+  const pool = aiNewsOnly(all.filter((item) => item.tier <= MAX_TIER), generalFeeds).map((item) => (links[item.url] ? { ...item, storyPath: links[item.url] } : item));
   const [lead, ...rest] = pool;
   if (!lead) return null;
   // Read once here so every card on the page agrees on the time.
@@ -96,8 +96,7 @@ export async function FrontPage() {
   const used = new Set<string>();
   const leadPhoto = photoFor(lead.headline, used);
   const cards = rest.slice(0, CARDS);
-  const older = rest.slice(CARDS, CARDS + OLDER);
-  const [adOne, adTwo] = site.sponsors;
+  const [adOne] = site.sponsors;
   const professions = groupBySlug("ai-for");
 
   return (
@@ -126,37 +125,19 @@ export async function FrontPage() {
         <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_300px]">
           <section aria-labelledby="latest" data-testid="feed">
             <h2 id="latest" className="mb-5 border-b-2 border-primary pb-2 font-display text-xl font-semibold tracking-tight">
-              Latest articles
+              Latest Articles
             </h2>
             <div className="grid gap-6 sm:grid-cols-2">
               {cards.map((item) => (
                 <Card key={item.url} item={item} now={now} used={used} />
               ))}
             </div>
-            {older.length > 0 ? (
-              <>
-                <h2 className="mb-2 mt-12 border-b-2 border-primary pb-2 font-display text-xl font-semibold tracking-tight">More articles</h2>
-                <ol className="grid gap-x-8 sm:grid-cols-2" data-testid="headline-list">
-                  {older.map((item) => (
-                    <li key={item.url} className="group relative border-b border-line py-3">
-                      <h3>
-                        <Title item={item} className="text-[15px] font-medium leading-snug" />
-                      </h3>
-                      <p className="mt-1 text-xs text-muted">
-                        {item.source} &middot; <time dateTime={item.publishedAt}>{ago(item.publishedAt, now)}</time>
-                      </p>
-                    </li>
-                  ))}
-                </ol>
-              </>
-            ) : null}
           </section>
 
           <aside aria-label="More on this site" className="flex flex-col gap-6">
-            {adOne ? <SponsorTile sponsor={adOne} placement="home" /> : null}
             {professions ? (
               <div data-testid="professions">
-                <Widget title="AI for your profession">
+                <Widget title="AI For Your Profession">
                   <ul className="text-[15px]">
                     {professions.sections.map((section) => (
                       <li key={section.slug} className="border-b border-line last:border-b-0">
@@ -170,7 +151,7 @@ export async function FrontPage() {
                 </Widget>
               </div>
             ) : null}
-            {adTwo ? <SponsorTile sponsor={adTwo} placement="home" /> : null}
+            {adOne ? <SponsorLogoCard sponsor={adOne} placement="home" /> : null}
           </aside>
         </div>
       </div>
