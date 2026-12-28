@@ -103,10 +103,10 @@ describe("headlines for a section", () => {
   it("fills the Israel section from its feeds and by name, and keeps the conflict out", () => {
     const section = sectionBySlug("trending", "israel-innovation");
     const mixed = [
-      item("A startup raises a seed round", { source: "NoCamels" }),
+      item("A startup raises a seed round", { source: "The Jerusalem Post Tech" }),
       item("An Israeli chip designer opens a lab"),
       item("Tel Aviv hosts a robotics fair"),
-      item("Army tests a drone after a strike", { source: "NoCamels" }),
+      item("Army tests a drone after a strike", { source: "The Jerusalem Post Tech" }),
       item("Israel and Gaza talks resume"),
       item("A chip designer opens a lab"),
     ];

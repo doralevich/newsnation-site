@@ -255,3 +255,9 @@ David: "remove sponsor and remove advertisement throughout the entire site." And
 - The header is one row on a wide screen: logo on the left, menu on the right. The tagline and the weather moved into the black top bar. This brings the first story up by about 300 pixels.
 - New And Hot is one plain menu link with no dropdown. Wearables has its own menu item. The company page is no longer in the top menu and stays in the AI Companies dropdown. The logo is larger.
 - What's New and What's Hot are folded into the New And Hot page, which now lists both as one feed. Their old addresses forward there.
+
+## 2026-12-28: Israeli feeds replaced
+
+- None of the first five Israeli feeds worked. CTech has no feed and its robots file bars AI readers. Geektime is under construction. ISRAEL21c moved to another publisher. NoCamels would not connect. The Times of Israel answered 403.
+- They are replaced by three feeds tested from the build workspace: The Jerusalem Post Tech, The Jerusalem Post Business, and Globes.
+- The Israel Innovation section takes everything from The Jerusalem Post Tech. The other two are general business feeds, so only their headlines that name Israel or Tel Aviv appear there.

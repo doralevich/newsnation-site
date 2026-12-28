@@ -11,7 +11,7 @@ export type SectionMatch =
   | { sources: string[]; keywords: string[]; exact?: boolean; exclude?: string[] };
 
 // The feeds of Israeli technology outlets. The names match config/sources.ts.
-export const israelFeeds = ["CTech", "NoCamels", "Geektime", "The Times of Israel Tech", "ISRAEL21c"];
+export const israelFeeds = ["The Jerusalem Post Tech"];
 
 // Words that mark a headline as being about AI.
 const aiWords = [

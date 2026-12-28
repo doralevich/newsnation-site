@@ -118,11 +118,9 @@ These 19 addresses come from a [feed list checked in October 2026](https://feede
 | Healthcare IT News | 2 Press | https://www.healthcareitnews.com/home/feed |
 | EdSurge | 2 Press | https://www.edsurge.com/articles_rss |
 | HR Dive | 2 Press | https://www.hrdive.com/feeds/news/ |
-| CTech | 2 Press | https://www.calcalistech.com/ctechnews/rss |
-| NoCamels | 2 Press | https://nocamels.com/feed/ |
-| Geektime | 2 Press | https://www.geektime.com/feed/ |
-| The Times of Israel Tech | 2 Press | https://www.timesofisrael.com/tech-israel/feed/ |
-| ISRAEL21c | 2 Press | https://www.israel21c.org/feed/ |
+| The Jerusalem Post Tech | 2 Press | https://www.jpost.com/rss/rsstechandstartups |
+| The Jerusalem Post Business | 2 Press | https://www.jpost.com/rss/rssbusinessandinnovation |
+| Globes | 2 Press | https://en.globes.co.il/webservice/rss/rssfeeder.asmx/FeederNode?iID=1725 |
 
 ### Sources Claude Code should find and test
 
